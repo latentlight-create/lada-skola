@@ -26,6 +26,18 @@ Písemka: cvičení 22 přesně podle učebnice – bez nápověd, s opravou a z
 Vzhled: čtverečkovaný papír, písma Bitter a Caveat, ikony Lucide. Tahák se všemi pravidly a vyjmenovanými slovy.
 `?test&demo=pravidlo|serie|jarni|veta|odmena|zive|shoda|chytej|oprav|rychlovka|pisemka|opraveno|knizka|tahak` otevře danou obrazovku, `?test` zpřístupní `window.__iy`.
 
+## Cesta potravy (`cesta-potravy/`)
+
+Přírodověda: trávicí soustava podle sešitu (Cesta potravy naším tělem, str. 14) a textů z učebnice (úkol 2). Jádrem je vlastní SVG obrázek
+trávicí soustavy (hlava z profilu, trup zepředu jako v sešitě) s orgány, na které se dá ťukat, a sousto, které tělem putuje.
+Oddíly: Cesta sousta (výklad – 8 zastávek se soustem, živiny/voda/žluč jako částice), Těžká slova (slovníček), Kde to je? (poznej, ukaž,
+popiš obrázek jako cv. 1), Kdo co dělá? (práce orgánů, hádanky, tenké × tlusté), Přidává, nebo vstřebává? (úkol 2 z učebnice), Správné pořadí
+(seřaď cestu, chytačka, děje popořadě), Zprávy z těla (novinové zprávy s mezerou jako cv. 3), Pravda, nebo nesmysl?, Zkušební písemka,
+Písemka (cv. 1 a 2 ze sešitu + úkol 2 z učebnice, oprava červenou propiskou a známka; u „přesunu potravy“ platí hltan i jícen) a Zajímavosti navíc.
+Vzhled: papír s tečkami, písma Fraunces, Nunito a Caveat, ikony Lucide, žákovská knížka na konci. Tahák s popsaným obrázkem.
+`?test&demo=uvod|cesta1…cesta8|cela|slova|slova2|mapa|ukaz|popis|prace|kdo|latky|latky2|poradi|chytej|deje|noviny|pravda|zkusebni|pisemka|opraveno|knizka|fakta|tahak`
+otevře danou obrazovku, `?test` zpřístupní `window.__cp`.
+
 ## Marie Terezie (`marie-terezie/`)
 
 Vlastivěda pro 5. třídu postavená na Ladině školním sešitu (učebnice s. 14–17, PS s. 10–11). Sešit je osnova, ne kopie:

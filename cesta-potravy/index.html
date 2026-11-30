@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Cesta potravy">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Cesta potravy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{
+  --ink:#1f2a24; --muted:#66706a; --paper:#fffdf8; --line:#e5e0d2; --dot:#dcd5c2;
+  --zelena:#3f7d3a; --zelena2:#2c5a28; --cervena:#d3313a; --modra:#2858c2; --modra2:#1b3f93;
+  --m:#2858c2; --t:#b0532c;
+  --font:"Nunito","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif;
+  --head:"Fraunces",Georgia,"Times New Roman",serif;
+  --ruka:"Caveat","Bradley Hand","Segoe Print",cursive;
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);font-size:19px;line-height:1.4;
+  background-color:#f6f3ea;background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:22px 22px;background-attachment:fixed;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0;-webkit-appearance:none;appearance:none}
+button:focus-visible{outline:3px solid var(--modra);outline-offset:3px}
+.lic{width:1.15em;height:1.15em;stroke-width:1.9;vertical-align:-.2em;font-style:normal}
+
+#app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ttl{flex:1;min-width:0}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0}
+#sub{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:clamp(15px,1.9vw,18px)}
+.topR{display:flex;align-items:center;gap:8px}
+.pill,.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 6px rgba(40,40,60,.07);font-weight:900}
+.pill{padding:8px 14px;font-size:18px}
+.pill .hvz{color:#d9a21b}
+.iconbtn{min-width:48px;height:48px;padding:0 14px;font-size:20px}
+.iconbtn:active{transform:translateY(1px)}
+.txtbtn span{font-size:16px;font-weight:800}
+@media (max-width:600px){.top{flex-wrap:wrap}.ttl{order:3;flex-basis:100%}.topR{margin-left:auto}.iconbtn{min-width:44px;height:44px;padding:0 10px}h1{font-size:28px}.txtbtn span{display:none}}
+
+/* domů */
+.intro{display:flex;gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--zelena);border-radius:16px;padding:14px 18px;margin:0 0 20px;box-shadow:0 6px 18px rgba(40,40,60,.06)}
+.intro p{margin:0;font-weight:700;font-size:clamp(17px,2.1vw,20px);line-height:1.45}
+.ruka{font-family:var(--ruka);font-weight:700;color:var(--cervena)}
+.intro .ruka{font-size:1.4em;line-height:1;white-space:nowrap}
+.introIk{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#e8f2e3;color:var(--zelena)}
+.introIk .lic{width:32px;height:32px}
+@media (max-width:600px){.introIk{display:none}}
+.karty{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:720px){.karty{grid-template-columns:1fr 1fr}}
+.exCard{position:relative;display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:7px solid var(--c);border-radius:16px;padding:14px 14px 14px 16px;box-shadow:0 6px 18px rgba(40,40,60,.07);min-height:124px}
+.exCard:active{transform:translateY(2px)}
+.exCard .num{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-weight:900;font-size:17px;display:grid;place-items:center}
+.exCard .tx{flex:1;min-width:0}
+.exCard b{display:block;font-family:var(--head);font-weight:700;font-size:clamp(20px,2.4vw,23px);line-height:1.15}
+.exCard small{display:block;color:var(--muted);font-weight:700;font-size:15px;margin-top:4px;line-height:1.3}
+.exCard .hv{display:block;margin-top:6px;font-size:22px;color:#d9a21b;letter-spacing:2px}
+.hv .off{color:#e3e2dc}
+.exCard .mini{flex:none;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 30%,#fff)}
+.exCard .mini .lic{width:34px;height:34px;stroke-width:1.7}
+.exCard .zn{position:absolute;top:-14px;right:-8px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--cervena);display:grid;place-items:center;font-family:var(--ruka);font-weight:700;font-size:30px;line-height:1;color:var(--cervena);transform:rotate(-8deg)}
+.exCard.hotove::after{content:"✓";position:absolute;top:-11px;right:-9px;width:32px;height:32px;border-radius:50%;background:var(--zelena);color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px}
+.exCard.navic{border-left-style:dashed}
+.banner{margin-top:18px;background:#fff;border:2px dashed var(--cervena);border-radius:16px;padding:10px 18px;font-family:var(--ruka);font-weight:700;font-size:30px;color:var(--cervena);text-align:center;transform:rotate(-1deg)}
+.tipB{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;padding:12px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-weight:800;font-size:17px}
+.tipB .lic{color:var(--zelena)}
+
+/* cvičení */
+.exHead{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.dots i{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #cfd6e2}
+.dots i.cur{background:#ffd84d;box-shadow:0 0 0 3px #fff;animation:tep 1s ease-in-out infinite alternate}
+.dots i.done{background:#a8cdbd}
+.dots i.ok{background:var(--zelena)}
+@keyframes tep{from{transform:scale(1)}to{transform:scale(1.25)}}
+.pocet{font-weight:900;color:var(--muted);font-size:17px;white-space:nowrap}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px rgba(40,40,60,.08)}
+.card.vjezd{animation:vjezd .35s cubic-bezier(.25,1.4,.5,1)}
+@keyframes vjezd{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.ukol{font-weight:800;font-size:clamp(19px,2.4vw,23px);line-height:1.3;margin-bottom:12px}
+.ukol small{display:block;color:var(--muted);font-weight:700;font-size:16px;margin-top:3px}
+.gap{display:inline-block;min-width:1.05em;text-align:center;border-bottom:3px solid #9aa9c2;border-radius:6px 6px 0 0;line-height:1.15;margin:0 1px;color:var(--modra);font-weight:900}
+.gap.cur{background:#fff07a;border-color:#e0a800;animation:blik .9s ease-in-out infinite alternate}
+.gap.ok{background:#e6f3ee;border-color:var(--zelena)}
+@keyframes blik{from{background:#fff3a3}to{background:#ffe14d}}
+.fb{display:flex;align-items:center;gap:12px;min-height:2.6em;margin-top:16px;padding:10px 16px;border-radius:14px;font-weight:700;font-size:clamp(17px,2vw,20px);line-height:1.35;background:#f3f4f7;color:var(--muted)}
+.fb:empty{background:transparent}
+.fb.good{background:#eaf4ef;color:#1b5a43}
+.fb.bad{background:#fdeceb;color:#a1272e}
+.fb .fbt{flex:1}
+.chvala{font-family:var(--ruka);font-size:1.45em;color:var(--cervena);font-weight:700;line-height:1;margin-right:4px}
+.nav{display:flex;justify-content:flex-end;margin-top:14px;min-height:10px}
+.dalsi{display:inline-flex;align-items:center;gap:8px;background:var(--zelena);color:#fff;font-weight:900;font-size:clamp(21px,2.6vw,26px);padding:13px 30px;border-radius:16px;box-shadow:0 5px 0 var(--zelena2);animation:pulz 1.1s ease-in-out infinite alternate}
+.dalsi:active{transform:translateY(4px);box-shadow:0 1px 0 var(--zelena2);animation:none}
+.dalsi:disabled{opacity:.5;animation:none}
+@keyframes pulz{from{transform:scale(1)}to{transform:scale(1.04)}}
+.sek{background:#fff;border:1px solid var(--line);font-weight:900;font-size:20px;padding:12px 22px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.sek:active{transform:translateY(3px);box-shadow:none}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+
+/* odměna: červená propiska */
+.znamka{flex:none;width:56px;height:56px;display:block;transform:rotate(-6deg);animation:razitko .45s cubic-bezier(.2,1.5,.4,1)}
+.znamka svg,.velkaZn svg{width:100%;height:100%;overflow:visible}
+.tah{fill:none;stroke:var(--cervena);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:tah .45s .05s ease-out forwards}
+.kruh{fill:none;stroke:var(--cervena);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150;animation:tah .55s ease-out forwards}
+.zn{font:700 40px var(--ruka);fill:var(--cervena)}
+@keyframes tah{to{stroke-dashoffset:0}}
+@keyframes razitko{0%{transform:scale(1.6) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+
+/* výklad + otázka */
+.pribeh{display:flex;gap:18px;align-items:center;background:#fffaf0;border:1px solid var(--line);border-left:5px solid #f1c94b;border-radius:14px;padding:14px 18px;margin:0 0 16px}
+.pribeh p{margin:0;font-weight:700;font-size:clamp(18px,2.3vw,22px);line-height:1.5}
+.pribeh p b{color:var(--zelena2)}
+.obrE{flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#e8f2e3;color:var(--zelena);font-size:38px}
+.obrE .lic{width:40px;height:40px;stroke-width:1.6}
+@media (max-width:600px){.pribeh{flex-direction:column;text-align:center}}
+.otq{font-size:clamp(20px,2.6vw,25px);margin:4px 0 12px}
+.otq small{margin:0 0 4px}
+.opts{display:grid;gap:12px}
+@media (min-width:760px){.opts{grid-template-columns:repeat(var(--n,3),1fr)}}
+.opts.jeden{grid-template-columns:1fr!important}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:900;font-size:clamp(18px,2.2vw,22px);line-height:1.25;box-shadow:0 3px 0 var(--line);min-height:64px}
+.opt:active{transform:translateY(3px);box-shadow:none}
+.opt:disabled{opacity:.35}
+.opt.spravne,.opt.spravne:disabled{background:var(--zelena);border-color:var(--zelena);color:#fff;box-shadow:0 3px 0 var(--zelena2);opacity:1}
+
+/* tělo – obrázek trávicí soustavy */
+.dvoj{display:grid;gap:18px;align-items:start}
+@media (min-width:700px){.dvoj{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.cObr{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:6px}
+@media (min-width:700px){.cObr{position:sticky;top:8px}}
+.telo{display:block;width:100%;height:auto;margin:0 auto;overflow:visible}
+@media (max-width:699px){.cObr .telo{max-height:46vh}}
+.telo .org{transition:opacity .3s}
+.telo.dim .org:not(.on):not(.ok):not(.zle){opacity:.28}
+.telo .glow{fill:none;stroke:#ffd23f;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .25s}
+.telo .org.on .glow{opacity:.95;animation:zar 1s ease-in-out infinite alternate}
+.telo .org.ok .glow{opacity:.9;stroke:#5cc08a;animation:none}
+.telo .org.zle .glow{opacity:.95;stroke:#ef6b72;animation:none}
+@keyframes zar{from{stroke:#ffe68a}to{stroke:#ffbf00}}
+.telo .hits *{fill:transparent;stroke:transparent;pointer-events:none}
+.telo .hits .tb{fill:none}
+.telo.klik .hits *{pointer-events:auto;cursor:pointer}
+.telo .lbL{stroke:#3b3f45;stroke-width:1.3}
+.telo .lbD{fill:#3b3f45}
+.telo .lbR{fill:#fff;stroke:#c3cad6;stroke-width:1.4}
+.telo .lbl.klikat{cursor:pointer}
+.telo .lbl.cur .lbR{fill:#fff3a3;stroke:#e0a800;stroke-width:2.6}
+.telo .lbl.cur .lbL{stroke:#e0a800;stroke-width:2.4}
+.telo .lt{font-family:var(--ruka);font-weight:700;font-size:25px;fill:var(--modra)}
+.telo .lt.tisk{font-family:var(--font);font-weight:800;font-size:19px;fill:var(--ink)}
+.telo .lt.opr{fill:var(--cervena)}
+.telo .ltS{font-family:var(--ruka);font-weight:700;font-size:20px;fill:#7d8698}
+.telo .ltX{stroke:var(--cervena);stroke-width:2.4}
+.telo .lbl.spr .lbR{stroke:#9cc9b0}
+.telo .lbl.spatne .lbR{stroke:var(--cervena)}
+.stanice{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.stN{flex:none;width:48px;height:48px;border-radius:50%;background:var(--zelena);color:#fff;font:800 23px var(--head);display:grid;place-items:center}
+.stN .lic{width:26px;height:26px}
+.stanice small{display:block;color:var(--muted);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.stanice h2{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(26px,3.4vw,34px);line-height:1.05}
+.vyk{font-weight:700;font-size:clamp(18px,2.1vw,21px);line-height:1.5;margin:0 0 12px}
+.vyk b{color:var(--zelena2)}
+.fakt{display:flex;gap:10px;align-items:flex-start;background:#fff8e1;border-left:4px solid #f1c94b;border-radius:10px;padding:10px 12px;font-weight:700;font-size:16px;line-height:1.45;margin:0 0 14px}
+.fakt .lic{color:#b07d0e;flex:none;margin-top:2px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:800;font-size:15px;color:var(--muted);margin:0 0 12px}
+.legenda i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:0}
+.znovu{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:16px;color:var(--zelena2);background:#e8f2e3;border-radius:12px;padding:8px 14px;margin:0 0 12px}
+
+/* série */
+.srTop{display:flex;align-items:center;gap:12px;margin:4px 0 4px}
+.srTop .pocit{font-weight:900;color:var(--muted);font-size:17px;min-width:64px;margin:0;text-align:left}
+.srBar{flex:1;height:10px;border-radius:99px;background:#eef0f4;overflow:hidden}
+.srBar i{display:block;height:100%;width:0;background:var(--zelena);border-radius:99px;transition:width .3s}
+.srQ{text-align:center;font-weight:800;font-size:clamp(25px,3.8vw,38px);line-height:1.4;margin:18px 0 22px;min-height:1.5em}
+.srQ.dlouha{font-size:clamp(21px,2.9vw,29px)}
+.srQ .srW{font-family:var(--head);font-weight:700}
+.srQ.pop,.mQ.pop{animation:vjezd .3s}
+.srOpts{display:flex;gap:clamp(10px,2vw,16px);justify-content:center;flex-wrap:wrap}
+.sro{min-width:min(240px,42%);padding:14px 20px;border-radius:16px;background:#fff;border:2.5px solid var(--k);color:var(--k);font-weight:900;font-size:clamp(21px,2.7vw,26px);box-shadow:0 5px 0 var(--k);line-height:1.25}
+.srOpts.dlouhe .sro{flex:1 1 100%;font-size:clamp(18px,2.2vw,21px);text-align:left}
+.sro:active{transform:translateY(4px);box-shadow:0 1px 0 var(--k)}
+.sro:disabled{opacity:.3}
+.sro.spravne,.sro.spravne:disabled{background:var(--zelena);border-color:var(--zelena);color:#fff;box-shadow:0 5px 0 var(--zelena2);opacity:1}
+.mQ{font-weight:800;font-size:clamp(20px,2.6vw,25px);line-height:1.35;margin:14px 0 14px}
+.mQ b{color:var(--zelena2)}
+.mPr{display:block;margin-top:8px;font-family:var(--head);font-weight:600;font-size:1.05em;color:var(--ink);background:#f6f8f3;border-left:4px solid var(--zelena);border-radius:8px;padding:8px 12px}
+
+/* pořadí */
+.rada{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.rada li{display:flex;align-items:center;gap:10px;min-height:42px;border:2px dashed #cfd6e2;border-radius:12px;padding:4px 10px;font-weight:800;font-size:clamp(16px,2vw,19px);background:#fff}
+.rada li.ok{border-style:solid;border-color:#9cc9b0;background:#eef7f1}
+.rada li.cur{border-color:#e0a800;background:#fffbe0}
+.rN{flex:none;width:28px;height:28px;border-radius:50%;background:#eef0f4;color:var(--muted);font-weight:900;font-size:15px;display:grid;place-items:center}
+.rada li.ok .rN{background:var(--zelena);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#fff;border:2px solid #c9d3e3;border-radius:12px;padding:9px 14px;font-weight:800;font-size:clamp(17px,2.1vw,20px);box-shadow:0 3px 0 #c9d3e3;line-height:1.2}
+.chip:active{transform:translateY(3px);box-shadow:none}
+.chip:disabled{opacity:.3}
+.chip.pryc{visibility:hidden}
+.chip.vybrano{border-color:var(--modra);background:#eef3fd}
+.chips.dlouhe .chip{font-size:clamp(16px,1.9vw,18px);text-align:left}
+
+/* noviny */
+.noviny{background:#fbf8f0;border:1px solid #d9d2bf;border-radius:6px;padding:14px 18px 18px;box-shadow:0 3px 10px rgba(40,40,60,.06);margin:4px 0 16px}
+.nMast{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px double #2b2b2b;padding-bottom:6px;margin-bottom:10px}
+.nMast span{font-family:var(--head);font-weight:800;font-size:clamp(24px,3.4vw,32px);letter-spacing:.02em;text-transform:uppercase}
+.nMast small{font-weight:800;color:var(--muted);font-size:14px}
+.nTit{font-family:var(--head);font-weight:800;font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.15}
+.nTx{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,2.4vw,23px);line-height:1.6}
+.nTx .gap{min-width:6em;font-family:var(--ruka);font-size:1.25em;line-height:1.1}
+
+/* karty k otočení */
+.fakta{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.fk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 0 var(--line);min-height:120px}
+.fk:active{transform:translateY(2px)}
+.fkIk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e8f2e3;color:var(--zelena)}
+.fkQ{font-family:var(--head);font-weight:700;font-size:clamp(19px,2.3vw,22px);line-height:1.2}
+.fkQ.slovo{font-size:clamp(24px,3vw,30px)}
+.fkA{display:none;font-weight:700;font-size:16.5px;line-height:1.45;color:#2a3a30}
+.fkTap{font-weight:800;font-size:14px;color:var(--muted)}
+.fk.otoc{background:#f3f9f0;border-color:#a9cf9a}
+.fk.otoc .fkA{display:block;animation:vjezd .3s}
+.fk.otoc .fkTap{display:none}
+
+/* písemka */
+.papir{position:relative;background:#fff;border:1px solid #dfe3ea;border-radius:6px;box-shadow:0 3px 10px rgba(40,40,60,.06);padding:12px 16px 16px 46px;margin:10px 0 16px}
+.papir::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f2a9ad}
+.pHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:800;font-size:15px;border-bottom:1px solid #e6eaf0;padding-bottom:6px;margin-bottom:6px}
+.pHead .ruka{font-size:26px;color:var(--modra);line-height:.8}
+.tNad{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:clamp(18px,2.2vw,21px);line-height:1.3;margin:16px 0 8px}
+.tNad small{color:var(--muted);font-weight:700}
+.tCis{flex:none;width:30px;height:30px;background:var(--zelena);color:#fff;font-weight:900;display:grid;place-items:center;border-radius:4px;font-size:17px}
+.tObr{max-width:720px;margin:0 auto}
+.tRad{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tRad li{font-weight:700;font-size:clamp(17px,2.1vw,20px);line-height:1.5;padding:6px 0;border-bottom:1px solid #edf0f5}
+.tSlot{display:inline-block;min-width:7em;border-bottom:2.5px solid #9aa9c2;border-radius:6px 6px 0 0;font-family:var(--ruka);font-weight:700;font-size:1.4em;color:var(--modra);line-height:1.05;padding:0 8px;text-align:center;vertical-align:baseline}
+.tSlot.cur{background:#fff3a3;border-color:#e0a800}
+.tSlot.spr{border-color:#9cc9b0}
+.tSlot.spatne{border-color:var(--cervena)}
+.tSlot s{color:#7d8698;text-decoration-color:var(--cervena);text-decoration-thickness:3px;margin-right:6px}
+.tSlot .opr{color:var(--cervena)}
+.banka{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:5;background:rgba(255,253,248,.97);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 -4px 18px rgba(40,40,60,.12);margin-top:12px}
+.banka .bT{display:block;text-align:center;font-weight:800;font-size:14px;color:var(--muted);margin:0 0 8px}
+@media (max-width:600px){.banka{padding:8px}.banka .chips{gap:6px}.banka .chip{padding:6px 10px;font-size:16px}}
+.pStav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap;min-height:10px}
+.pStav span{font-weight:800;color:var(--muted)}
+.vysledek{display:flex;gap:18px;align-items:flex-start;margin-top:16px;background:#fffaf9;border:1px solid #f3d3d3;border-radius:16px;padding:14px 18px}
+.velkaZn{flex:none;width:92px;height:92px;transform:rotate(-6deg)}
+.vysledek h3{margin:4px 0 0;font-family:var(--head);font-size:24px}
+.vysledek p{margin:4px 0 0;font-weight:700}
+.pChyby{margin:6px 0 0;padding-left:22px;font-weight:700;font-size:17px;line-height:1.5}
+@media (max-width:600px){.vysledek{flex-direction:column;align-items:center;text-align:left}.papir{padding-left:30px}.papir::before{left:18px}}
+
+/* chytačka */
+.pocit{text-align:center;font-weight:900;font-size:22px;color:var(--zelena);margin:10px 0}
+.hriste{position:relative;height:clamp(300px,42vh,430px);border-radius:16px;overflow:hidden;background:#fbfcfa;background-image:radial-gradient(#e3e8dd 1px,transparent 1.3px);background-size:20px 20px;border:1px solid var(--line);touch-action:none}
+.pad{position:absolute;left:0;top:0;display:flex;align-items:center;background:#fff;border:2px solid #cfd8e6;border-radius:14px;padding:8px 14px;box-shadow:0 4px 0 rgba(0,0,0,.06);will-change:transform}
+.pl{font-weight:900;font-size:clamp(19px,2.4vw,24px);white-space:nowrap}
+.pad.chycen{animation:chycen .4s forwards;background:#eaf4ef;border-color:var(--zelena)}
+.pad.spatne{animation:spatne .45s forwards;background:#fdeceb;border-color:var(--cervena)}
+.pad.pryc{transition:opacity .3s;opacity:0}
+@keyframes chycen{to{scale:1.4;opacity:0}}
+@keyframes spatne{30%{rotate:-10deg}60%{rotate:10deg}100%{opacity:0}}
+
+/* efekty */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+.jiskra{position:fixed;width:10px;height:10px;border-radius:50%}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+
+/* žákovská knížka + tahák */
+.ovl{position:fixed;inset:0;z-index:50;background:rgba(20,24,36,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top) + 20px) 16px 30px}
+.fcard,.tcard{position:relative;background:var(--paper);border-radius:22px;padding:22px 26px 24px;max-width:600px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.25);animation:vyskoc .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes vyskoc{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.zavri{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:#f0f2f6;font-weight:900;font-size:22px}
+.zk{background:#f4f8fd;border:1px solid #c9d6ea;text-align:center;padding:0 0 22px;overflow:hidden}
+.zkHead{background:var(--modra2);color:#fff;font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;padding:12px 16px}
+.zk h2{font-family:var(--head);font-size:clamp(34px,5.5vw,48px);margin:16px 0 0;line-height:1.05}
+.zk .fsub{margin:2px 16px 0;color:var(--muted);font-weight:800}
+.zkTab{width:calc(100% - 40px);margin:16px auto 6px;border-collapse:collapse;background:#fff;font-weight:700;font-size:16px}
+.zkTab th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:6px 8px;border:1px solid #c9d6ea;background:#eaf0f9}
+.zkTab td{padding:8px;border:1px solid #c9d6ea;vertical-align:middle;line-height:1.3}
+.zkTab td small{color:var(--muted);font-size:14px}
+.zkTab .zkZn{font-family:var(--ruka);font-size:58px;line-height:1;color:var(--cervena);font-weight:700;width:96px}
+.fhv{font-size:50px;line-height:1;margin:10px 0 2px;letter-spacing:6px}
+.fhv span{color:#dfe3ea;display:inline-block}
+.fhv span.on{color:#d9a21b;animation:hvezda .55s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes hvezda{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.fch{font-family:var(--ruka);font-size:32px;color:var(--cervena);font-weight:700;margin:6px 20px 16px;line-height:1.1}
+.fbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
+.fbtns .dalsi{font-size:22px;padding:12px 24px}
+.tcard{text-align:left;max-width:820px}
+.tcard h2{margin:0 0 4px;font-family:var(--head);font-size:28px}
+.tcard h3{margin:18px 0 6px;font-family:var(--head);font-size:20px;color:var(--zelena2)}
+.tGrid{display:grid;gap:10px}
+.tGrid .telo{max-width:620px}
+.vs{width:100%;border-collapse:collapse;font-size:16px;font-weight:700}
+.vs td{padding:6px 8px;border-bottom:1px solid #eceae2;vertical-align:top;line-height:1.4}
+.vs td:first-child{font-weight:900;color:var(--zelena2);white-space:nowrap}
+.vs td i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:0}
+.pozn{color:var(--muted);font-weight:700;font-size:15px;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){.dalsi,.gap.cur,.dots i.cur,.telo .org.on .glow{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button id="back" class="iconbtn" hidden aria-label="Zpět domů">← Domů</button>
+    <div class="ttl"><h1 id="h1">Cesta potravy</h1><p id="sub"></p></div>
+    <div class="topR">
+      <span class="pill" title="Hvězdičky"><span class="hvz">★</span> <b id="hvezdy">0</b></span>
+      <button id="tahakB" class="iconbtn txtbtn" aria-label="Tahák"><i data-lucide="book-open" class="lic">📖</i><span>Tahák</span></button>
+      <button id="mute" class="iconbtn" aria-label="Zvuk">🔊</button>
+    </div>
+  </header>
+  <main id="home"></main>
+  <main id="ex" hidden>
+    <div class="exHead"><div class="dots" id="dots"></div><span class="pocet" id="pocet"></span></div>
+    <section class="card" id="card"></section>
+  </main>
+</div>
+
+<canvas id="fw" hidden></canvas>
+<div id="fx"></div>
+<div id="finale" class="ovl" hidden></div>
+<div id="tahak" class="ovl" hidden><div class="tcard" id="tahakC"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const TEST=/[?&]test\b/.test(location.search), DEMO=TEST&&/[?&]demo=/.test(location.search);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const r1=v=>Math.round(v*10)/10;
+
+/* ---------- zvuky ---------- */
+const Snd={ctx:null,muted:false,
+  init(){ if(!this.ctx){ try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume().catch(()=>{}); },
+  tone(f,dur,o={}){ if(!this.ctx||this.muted) return; const c=this.ctx,t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain(); os.type=o.type||'sine'; os.frequency.setValueAtTime(f,t); if(o.slide) os.frequency.exponentialRampToValueAtTime(o.slide,t+dur); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(o.vol||0.12,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); os.connect(g).connect(c.destination); os.start(t); os.stop(t+dur+0.05); },
+  noise(dur,o={}){ if(!this.ctx||this.muted) return; const c=this.ctx,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5); const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type=o.type||'highpass'; f.frequency.value=o.f||1800; const g=c.createGain(); g.gain.value=o.vol||.15; s.connect(f).connect(g).connect(c.destination); s.start(c.currentTime+(o.at||0)); },
+  tick(){ this.tone(880,.06,{type:'triangle',vol:.08}); },
+  ok(){ this.tone(660,.09,{type:'triangle',vol:.1}); this.tone(990,.16,{type:'triangle',vol:.08,at:.07}); },
+  ding(){ [[784,0],[988,.08],[1319,.16]].forEach(([f,d])=>this.tone(f,.24,{type:'triangle',vol:.09,at:d})); },
+  buzz(){ this.tone(170,.22,{type:'sawtooth',vol:.05,slide:110}); },
+  fanfare(){ [[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(([f,d])=>this.tone(f,.3,{type:'triangle',vol:.09,at:d})); },
+  pop(){ this.tone(140,.25,{vol:.07,slide:60}); this.noise(.22,{type:'lowpass',f:1300,vol:.09}); },
+  pero(){ this.noise(.07,{f:3200,vol:.12}); this.noise(.09,{f:2600,vol:.1,at:.08}); },
+  glg(){ this.tone(320,.12,{vol:.07,slide:180}); this.tone(260,.14,{vol:.06,slide:140,at:.1}); },
+  zvonek(){ [[1568,0],[1319,.16],[1568,.32],[1319,.48]].forEach(([f,d])=>this.tone(f,.22,{type:'triangle',vol:.07,at:d})); }
+};
+document.addEventListener('pointerdown',()=>Snd.init(),{passive:true});
+
+/* ikony: 'i:název|náhradní emoji' → ikona Lucide (když se knihovna nenačte, zůstane emoji) */
+function ikona(x){ if(typeof x==='string'&&x.startsWith('i:')){ const [n,f]=x.slice(2).split('|'); return `<i data-lucide="${n}" class="lic">${f||''}</i>`; } return x||''; }
+function ikony(){ try{ if(window.lucide) lucide.createIcons(); }catch(e){} }
+
+/* ---------- odměna: červená propiska ---------- */
+const POCHVALY=['Výborně!','Správně!','Paráda!','Přesně tak!','Skvěle!','Tak je to!','Bravo!'];
+const FAJFKA='<svg viewBox="0 0 60 60" aria-hidden="true"><path class="tah" d="M10 32 L24 46 L52 12"/></svg>';
+const ZN_SVG=z=>`<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse class="kruh" cx="30" cy="31" rx="24" ry="22"/><text x="30" y="45" text-anchor="middle" class="zn">${z}</text></svg>`;
+function odmena(){ const f=$('#fb'); if(!f) return; const cista=st&&st.ck===0;
+  f.insertAdjacentHTML('afterbegin',`<span class="znamka">${cista?ZN_SVG(1):FAJFKA}</span>`);
+  const tx=f.querySelector('.fbt'); if(tx) tx.insertAdjacentHTML('afterbegin',`<b class="chvala">${cista&&Math.random()<.3?'Jednička!':pick(POCHVALY)}</b> `);
+  Snd.pero(); }
+
+/* ---------- efekty ---------- */
+function jiskry(el,n=10){ const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, fx=$('#fx'); const B=['#d3313a','#3f7d3a','#f1c94b','#2858c2','#b88ad2'];
+  for(let i=0;i<n;i++){ const s=document.createElement('i'); s.className='jiskra'; s.style.background=B[i%B.length]; s.style.left=(x-5)+'px'; s.style.top=(y-5)+'px'; fx.appendChild(s);
+    const a=Math.random()*Math.PI*2, d=40+Math.random()*55;
+    if(s.animate) s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`,opacity:0}],{duration:600+Math.random()*250,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});
+    setTimeout(()=>s.remove(),900); } }
+function shake(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+const FW={cv:null,cx:null,raf:0,end:0,rk:[],pt:[],W:0,H:0,
+  start(ms){ this.cv=$('#fw'); this.cx=this.cv.getContext('2d'); this.cv.hidden=false; this.fit(); this.end=performance.now()+ms; if(!this.raf) this.raf=requestAnimationFrame(t=>this.loop(t)); },
+  fit(){ if(!this.cv) return; const d=Math.min(2,window.devicePixelRatio||1); this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.cx.setTransform(d,0,0,d,0,0); },
+  stop(){ this.end=0; this.rk=[]; this.pt=[]; },
+  loop(t){ const c=this.cx,W=this.W,H=this.H;
+    if(t<this.end&&Math.random()<.065) this.rk.push({x:W*(.12+Math.random()*.76),y:H,vx:(Math.random()-.5)*1.6,vy:-(H*.012+Math.random()*H*.006),h:pick([355,120,45,200,280])});
+    c.clearRect(0,0,W,H);
+    for(const r of this.rk){ r.x+=r.vx; r.y+=r.vy; r.vy+=H*.00018; c.fillStyle=`hsl(${r.h},90%,58%)`; c.beginPath(); c.arc(r.x,r.y,3.2,0,7); c.fill(); if(r.vy>=-1){ r.dead=1; this.boom(r); } }
+    this.rk=this.rk.filter(r=>!r.dead);
+    c.lineWidth=3.6; c.lineCap='round';
+    for(const p of this.pt){ const px=p.x,py=p.y; p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy=p.vy*.985+.06; p.a-=p.d; c.strokeStyle=`hsla(${p.h},90%,${p.l}%,${Math.max(0,p.a)})`; c.beginPath(); c.moveTo(px,py); c.lineTo(p.x,p.y); c.stroke(); }
+    this.pt=this.pt.filter(p=>p.a>0);
+    if(t<this.end||this.rk.length||this.pt.length) this.raf=requestAnimationFrame(t2=>this.loop(t2)); else { this.raf=0; c.clearRect(0,0,W,H); this.cv.hidden=true; } },
+  boom(r){ const n=48+Math.floor(Math.random()*26), sp=2.2+Math.random()*2.6, h2=(r.h+40+Math.random()*90)%360;
+    for(let i=0;i<n;i++){ const a=Math.PI*2*i/n, s=sp*(.55+Math.random()*.6); this.pt.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,d:.011+Math.random()*.01,h:i%3?r.h:h2,l:48+Math.random()*16}); }
+    Snd.pop(); }
+};
+
+/* =====================================================================
+   OBRÁZEK: trávicí soustava (hlava z profilu, trup zepředu – jako v sešitě)
+   ===================================================================== */
+const NAZEV={dutina:'ústní dutina',hltan:'hltan',jicen:'jícen',zaludek:'žaludek',jatra:'játra',tenke:'tenké střevo',tluste:'tlusté střevo',konecnik:'konečník'};
+const LOK={dutina:'ústní dutině',hltan:'hltanu',jicen:'jícnu',zaludek:'žaludku',jatra:'játrech',tenke:'tenkém střevě',tluste:'tlustém střevě',konecnik:'konečníku'};
+const ORG=Object.keys(NAZEV);
+const CESTA=['dutina','hltan','jicen','zaludek','tenke','tluste','konecnik']; // kudy jídlo opravdu projde
+const ABC=ORG.slice().sort((a,b)=>NAZEV[a].localeCompare(NAZEV[b],'cs'));
+const BARVA={dutina:'#f7b9bc',hltan:'#f3b78e',jicen:'#95c0e6',zaludek:'#a9d47f',jatra:'#dc8f55',tenke:'#f3a7a3',tluste:'#bb8fd4',konecnik:'#b4875f'};
+const toJe=o=>o==='jatra'?'To jsou játra.':`To je ${NAZEV[o]}.`;
+const neni=o=>o==='jatra'?'Ne, to nejsou játra.':`Ne, to není ${NAZEV[o]}.`;
+
+function hladka(p){ let d=`M${p[0][0]} ${p[0][1]}`;
+  for(let i=0;i<p.length-1;i++){ const p0=p[i-1]||p[i],p1=p[i],p2=p[i+1],p3=p[i+2]||p2;
+    d+=` C${r1(p1[0]+(p2[0]-p0[0])/6)} ${r1(p1[1]+(p2[1]-p0[1])/6)} ${r1(p2[0]-(p3[0]-p1[0])/6)} ${r1(p2[1]-(p3[1]-p1[1])/6)} ${p2[0]} ${p2[1]}`; }
+  return d; }
+const G={
+  jicen:[[205,168],[205,210],[205,250],[206,278],[214,296],[230,308]],
+  duo:[[199,384],[189,394],[182,408],[182,424],[192,435],[212,440],[240,441],[262,446]],
+  tluste:[[121,512],[116,486],[115,456],[118,432],[128,418],[146,412],[175,416],[205,421],[238,417],[266,411],[285,414],[294,430],[294,458],[292,488],[285,510],[266,524],[244,527],[224,531],[210,539]],
+  konec:[[208,540],[206,556],[205,574]],
+};
+G.tenke=(()=>{ const p=G.duo.slice(), rows=[452,465,478,491,504], xL=148, xR=262;
+  rows.forEach((y,i)=>{ const L=i%2===0; for(let s=0;s<=18;s++){ const t=s/18; p.push([r1(L?xR-(xR-xL)*t:xL+(xR-xL)*t), r1(y+4*Math.sin(t*Math.PI*(4+i%3)+i*1.7))]); } });
+  p.push([136,506],[127,507]); return p; })();
+const D={
+  jatra:'M100 318 C98 296 128 284 170 284 C206 284 236 290 252 298 C240 310 224 322 210 338 C192 360 164 374 136 374 C112 374 100 352 100 318 Z',
+  zlucnik:'M171 362 C168 373 172 383 180 383 C188 383 191 373 187 362 Z',
+  zaludek:'M232 306 C244 290 276 288 288 314 C299 344 292 390 258 404 C234 412 210 402 194 390 L199 378 C214 388 230 384 236 368 C241 352 237 330 232 312 Z',
+  hltan:'M196 96 C204 91 214 95 214 104 L211 172 L199 172 L199 132 C199 118 198 106 196 96 Z',
+  dutina:'M143 111 C158 102 184 102 198 108 L199 129 C184 137 160 137 145 128 Z',
+  jazyk:'M150 127 C158 115 186 113 198 120 L199 129 C184 135 162 135 150 127 Z',
+  nos:'M146 90 C160 86 186 88 198 95 L197 104 C182 101 160 101 147 104 Z',
+  obrys:'M200 16 C230 14 262 34 266 72 C269 100 262 126 250 146 C244 160 240 180 240 204 C262 214 308 218 328 236 C342 248 348 272 350 300 L356 600 M200 16 C170 16 148 34 144 62 C143 70 144 76 141 82 L128 101 C126 105 129 108 134 108 L140 109 C137 113 136 116 139 118 C137 121 137 124 140 126 C136 132 137 140 141 146 C146 156 158 163 174 165 C176 178 176 192 174 204 C152 214 104 218 78 234 C62 246 56 270 54 300 L48 600 M92 300 C95 380 96 480 94 600 M310 300 C307 380 306 480 308 600',
+  silueta:'M200 16 C230 14 262 34 266 72 C269 100 262 126 250 146 C244 160 240 180 240 204 C262 214 308 218 328 236 C342 248 348 272 350 300 L356 600 L48 600 L54 300 C56 270 62 246 78 234 C104 218 152 214 174 204 C176 192 176 178 174 165 C158 163 146 156 141 146 C137 140 136 132 140 126 C137 124 137 121 139 118 C136 116 137 113 140 109 L134 108 C129 108 126 105 128 101 L141 82 C144 76 143 70 144 62 C148 34 170 16 200 16 Z',
+};
+// popisky jako v sešitě: [orgán, bod x, bod y, strana]
+const LBL=[['dutina',166,121,'L'],['hltan',208,140,'R'],['jicen',205,236,'L'],['jatra',150,330,'L'],['zaludek',274,350,'R'],['tluste',294,468,'R'],['tenke',196,478,'L'],['konecnik',206,562,'L']];
+const LBL_PORADI=LBL.map(l=>l[0]);
+
+function teloSVG(o={}){
+  const P=!!o.popisky, vb=P?'-112 4 626 602':'40 6 324 598';
+  const dJ=hladka(G.jicen), dT=hladka(G.tenke), dL=hladka(G.tluste), dK=hladka(G.konec);
+  const tube=(d,w,f,e)=>`<path d="${d}" fill="none" stroke="${e}" stroke-width="${w+3.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const shape=(d,f,e,w=1.6)=>`<path d="${d}" fill="${f}" stroke="${e}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  const gT=(d,w)=>`<path class="glow" d="${d}" stroke-width="${w+13}"/>`, gS=d=>`<path class="glow" d="${d}" stroke-width="11"/>`;
+  const org=(id,inner)=>`<g class="org" data-o="${id}">${inner}</g>`;
+  let s=`<svg class="telo${P?' sPopisky':''}${o.cls?' '+o.cls:''}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trávicí soustava člověka">`;
+  s+=`<path d="${D.silueta}" fill="#fbefe3"/>`+shape(D.nos,'#eef0f3','#b9bec6',1.2);
+  s+=`<path d="M182 148 L198 148 L197 172 L185 172 Z" fill="#e3e7ec" stroke="#9aa1ab" stroke-width="1.2"/><rect x="185" y="170" width="11" height="96" rx="5" fill="#e3e7ec" stroke="#9aa1ab" stroke-width="1.2"/><path d="${Array.from({length:11},(_,i)=>`M185.5 ${178+i*8} H195.5`).join(' ')}" stroke="#aab1bb" stroke-width="1.4"/>`;
+  s+=org('jatra',gS(D.jatra)+shape(D.jatra,BARVA.jatra,'#9a5a2c')+`<path d="M206 288 C200 306 196 324 196 344" fill="none" stroke="#a8673a" stroke-width="1.3"/>`);
+  s+=org('tluste',gT(dL,24)+`<circle class="glow" cx="121" cy="513" r="15" stroke-width="13"/>`+tube(dL,24,BARVA.tluste,'#7d4f98')+`<path d="${dL}" fill="none" stroke="#9c6fbb" stroke-width="21" stroke-dasharray="1.6 9"/><circle cx="121" cy="513" r="14" fill="${BARVA.tluste}" stroke="#7d4f98" stroke-width="1.7"/><path d="M127 525 C133 533 128 543 136 549" fill="none" stroke="#7d4f98" stroke-width="7.4" stroke-linecap="round"/><path d="M127 525 C133 533 128 543 136 549" fill="none" stroke="${BARVA.tluste}" stroke-width="4" stroke-linecap="round"/>`);
+  s+=org('tenke',gT(dT,10)+`<path d="M150 442 C190 436 236 436 266 442 C274 460 272 492 262 512 C220 518 180 518 140 512 C134 490 136 462 150 442 Z" fill="#e48f8d" stroke="#b35e63" stroke-width="1.4"/>`+tube(dT,10,BARVA.tenke,'#b35e63'));
+  s+=org('jatra',gS(D.zlucnik)+shape(D.zlucnik,'#7db35d','#4d7d38',1.4)+`<path d="M181 382 C182 391 183 398 184 405" fill="none" stroke="#4d7d38" stroke-width="2.6" stroke-linecap="round"/>`);
+  s+=org('zaludek',gS(D.zaludek)+shape(D.zaludek,BARVA.zaludek,'#5c8a3a')+`<path d="M252 318 C264 340 266 362 254 386 M268 314 C280 338 282 366 270 392" fill="none" stroke="#86b35f" stroke-width="1.4"/>`);
+  s+=org('jicen',gT(dJ,11)+tube(dJ,11,BARVA.jicen,'#4c7aa8'));
+  s+=org('hltan',gS(D.hltan)+shape(D.hltan,BARVA.hltan,'#b9784a'));
+  s+=org('dutina',gS(D.dutina)+shape(D.dutina,BARVA.dutina,'#b8646c')+shape(D.jazyk,'#ea8c97','#b8646c',1.2)+`<rect x="141" y="109" width="6.5" height="6.5" rx="1.6" fill="#fff" stroke="#9aa1ab"/><rect x="141" y="121.5" width="6.5" height="6.5" rx="1.6" fill="#fff" stroke="#9aa1ab"/>`);
+  s+=org('konecnik',gT(dK,15)+tube(dK,15,BARVA.konecnik,'#6f4d33'));
+  s+=`<path d="${D.obrys}" fill="none" stroke="#3b3f45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 82 C244 76 250 96 243 106 C239 112 233 110 231 105 M160 72 C164 69 169 69 172 72" fill="none" stroke="#3b3f45" stroke-width="1.8" stroke-linecap="round"/>`;
+  s+=`<g class="hits"><path data-o="tluste" class="tb" d="${dL}" stroke-width="34"/><circle data-o="tluste" cx="121" cy="513" r="20"/><path data-o="tenke" d="M140 436 H270 V512 H140 Z"/><path data-o="tenke" class="tb" d="${hladka(G.duo)}" stroke-width="20"/><path data-o="jatra" d="${D.jatra}" stroke-width="10"/><path data-o="jatra" d="${D.zlucnik}" stroke-width="8"/><path data-o="zaludek" d="${D.zaludek}" stroke-width="10"/><path data-o="konecnik" class="tb" d="${dK}" stroke-width="30"/><path data-o="jicen" class="tb" d="${dJ}" stroke-width="28"/><path data-o="hltan" d="${D.hltan}" stroke-width="16"/><path data-o="dutina" d="${D.dutina}" stroke-width="14"/></g>`;
+  if(P) s+=LBL.map(([id,px,py,side])=>{ const L=side==='L', x2=L?26:376, rx=L?-104:376, si=o.sloty&&o.sloty[id]!=null?` data-s="${o.sloty[id]}"`:'';
+    return `<g class="lbl${o.klikLbl?' klikat':''}" data-o="${id}"${si}><line class="lbL" x1="${px}" y1="${py}" x2="${x2}" y2="${py}"/><circle class="lbD" cx="${px}" cy="${py}" r="3.2"/><rect class="lbR" x="${rx}" y="${py-18}" width="130" height="36" rx="7"/><text class="lt${o.plne?' tisk':''}" x="${rx+65}" y="${py+(o.plne?6:8)}" text-anchor="middle">${o.plne?NAZEV[id]:''}</text></g>`; }).join('');
+  if(o.sousto) s+=`<g class="castice"></g><g class="sousto" transform="translate(138 118)"><circle class="sC" r="8" fill="#e2b066" stroke="#7a4f22" stroke-width="1.4"/><circle r="2.6" cx="-2.4" cy="-2.6" fill="#fff" opacity=".55"/></g>`;
+  return s+'</svg>';
+}
+function oznac(svg,os,cls='on'){ [].concat(os).forEach(x=>svg.querySelectorAll(`.org[data-o="${x}"]`).forEach(g=>g.classList.add(cls))); }
+function vycisti(svg,cls=['on','ok','zle']){ svg.querySelectorAll('.org').forEach(g=>g.classList.remove(...cls)); }
+function blikni(svg,o,cls){ oznac(svg,o,cls); setTimeout(()=>svg.querySelectorAll(`.org[data-o="${o}"]`).forEach(g=>g.classList.remove(cls)),800); }
+
+/* ---------- sousto: cesta tělem ---------- */
+const STOP={dutina:[172,117],hltan:[205,146],jicen:[206,262],zaludek:[262,362],jatra:[182,418],tenke:[205,478],tluste:[294,452],konecnik:[205,568]};
+const RT=(()=>{ const T=(pts,tag)=>pts.map(p=>[p[0],p[1],tag]);
+  const c=[...T([[136,118],[156,116],[174,117],[191,119]],'dutina'),...T([[202,126],[205,144],[205,158]],'hltan'),...T(G.jicen,'jicen'),...T([[248,317],[264,332],[270,354],[262,378],[240,392],[214,390]],'zaludek'),...T(G.tenke,'tenke'),...T(G.tluste.slice(1),'tluste'),...T(G.konec,'konecnik')];
+  const dense=[]; for(let i=0;i<c.length-1;i++){ const p0=c[i-1]||c[i],p1=c[i],p2=c[i+1],p3=c[i+2]||p2; const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+    for(let s=0;s<8;s++){ const t=s/8,u=1-t; dense.push([u*u*u*p1[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*p2[0],u*u*u*p1[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*p2[1],p1[2]]); } }
+  dense.push(c[c.length-1]);
+  const p=[dense[0]]; for(const q of dense){ const a=p[p.length-1]; if(Math.hypot(q[0]-a[0],q[1]-a[1])>=2.2) p.push(q); }
+  const S={}; let from=0; for(const [k,[x,y]] of Object.entries(STOP)){ let b=from,bd=1e9; const tag=k==='jatra'?'tenke':k; for(let i=from;i<p.length;i++){ if(p[i][2]!==tag) continue; const d=Math.hypot(p[i][0]-x,p[i][1]-y); if(d<bd){bd=d;b=i;} } S[k]=b; from=b; }
+  return {p,S};
+})();
+const FAZE={jidlo:[9,'#e2b066'],sousto:[7.5,'#d9a35a'],kase:[8,'#ead08a'],zluc:[7.5,'#c9c463'],tenke:[6.5,'#c8b36c'],tluste:[6,'#93704b'],konec:[6.5,'#7a5536']};
+const FAZE_ORG={dutina:'jidlo',hltan:'sousto',jicen:'sousto',zaludek:'kase',jatra:'zluc',tenke:'tenke',tluste:'tluste',konecnik:'konec'};
+function soustoVzhled(svg,f){ const c=svg.querySelector('.sC'); if(!c) return; c.setAttribute('r',FAZE[f][0]); c.setAttribute('fill',FAZE[f][1]); }
+function soustoNa(svg,i){ const s=svg.querySelector('.sousto'); if(!s) return; const [x,y]=RT.p[Math.max(0,Math.min(RT.p.length-1,i))]; s.setAttribute('transform',`translate(${r1(x)} ${r1(y)})`); }
+function jed(svg,a,b,ms,kazdy){ return new Promise(res=>{ if(DEMO||a===b){ soustoNa(svg,b); if(kazdy) kazdy(b); res(); return; } const t0=performance.now();
+  const f=t=>{ if(!svg.isConnected){ res(); return; } const q=Math.min(1,(t-t0)/ms), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2, i=Math.round(a+(b-a)*e); soustoNa(svg,i); if(kazdy) kazdy(i); if(q<1) requestAnimationFrame(f); else res(); };
+  requestAnimationFrame(f); }); }
+function castice(svg,typ){ // živiny do krve (červené), voda do krve (modré), žluč do střeva (zelené)
+  const L=svg.querySelector('.castice'), S=svg.querySelector('.sousto'); if(!L||!S) return ()=>{};
+  let konec=false, parts=[], last=0, acc=0; const barva={krev:'#d3313a',voda:'#3b82f6',zluc:'#4f9a33'}[typ];
+  const loop=t=>{ if(konec||!svg.isConnected) return; const dt=Math.min(.05,last?(t-last)/1000:0); last=t; acc+=dt;
+    if(acc>.16){ acc=0; const m=S.getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)\)/); const zl=typ==='zluc', x0=zl?182:+m[1], y0=zl?381:+m[2];
+      const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r',typ==='voda'?2.8:2.3); c.setAttribute('fill',barva); L.appendChild(c);
+      const a=Math.random()*Math.PI*2; parts.push({c,x:x0,y:y0,vx:zl?0:Math.cos(a)*30,vy:zl?20:Math.sin(a)*30,life:zl?1.2:1}); }
+    parts=parts.filter(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt*.85; if(p.life<=0){ p.c.remove(); return false; } p.c.setAttribute('cx',r1(p.x)); p.c.setAttribute('cy',r1(p.y)); p.c.setAttribute('opacity',r1(Math.min(1,p.life*1.6))); return true; });
+    requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  return ()=>{ konec=true; parts.forEach(p=>p.c.remove()); };
+}
+
+/* =====================================================================
+   OBSAH – podle sešitu (str. 14) a učebnice (texty k orgánům, úkol 2)
+   ===================================================================== */
+const PRACE_K={dutina:'zuby rozmělní potravu a sliny z ní udělají kluzká sousta',hltan:'potrava se jím přesunuje dál k jícnu; kříží se v něm cesta jídla a vzduchu',jicen:'přesouvá rozmělněnou potravu do žaludku',zaludek:'žaludeční kyseliny z potravy udělají jemnou kaši – tráveninu',jatra:'vytvářejí žluč, která pomáhá rozkládat tuky',tenke:'vstřebává živiny do krve',tluste:'odvádí vodu z tráveniny do krve',konecnik:'shromažďuje zbytky tráveniny před odchodem z těla'};
+const PRACE={ // jiná slova pro totéž (do procvičování)
+  dutina:['Zuby tu potravu rozmělní a sliny z ní udělají kluzké sousto.','Rozmělní velké kusy potravy na malé kousky.','Tady trávení začíná – zuby, jazyk a sliny.'],
+  hltan:['Křižovatka jídla a vzduchu – tudy polykáme.','Sousto jím projde při polknutí z úst do jícnu.'],
+  jicen:['Svalová trubice, která posouvá sousto do žaludku.','Přesune rozkousanou potravu dál – až do žaludku.'],
+  zaludek:['Žaludeční kyseliny tu z potravy udělají jemnou kaši – tráveninu.','Vak, ve kterém se potrava pár hodin mísí s kyselinami.'],
+  jatra:['Vytváří žluč, která pomáhá rozkládat tuky.','Orgán mnoha funkcí: zpracovává sacharidy a tuky a vyrábí žluč.'],
+  tenke:['Úzká trubice plná drobných cév – tady jdou živiny do krve.','Vstřebává živiny z tráveniny do krve.'],
+  tluste:['Vrací vodu z tráveniny zpátky do krve.','Přichází do něj trávenina bez živin, ale s hodně vodou – tu odvede do krve.'],
+  konecnik:['Shromažďuje zbytky tráveniny, než odejdou z těla.','Zakončení trávicí soustavy – když je plný, musí se vyprázdnit.'] };
+const TIP={dutina:'Ústní dutina je v hlavě – tam, kde jsou zuby a jazyk.',hltan:'Hltan je za ústy, kde se kříží cesta jídla a vzduchu.',jicen:'Jícen je dlouhá trubice, která vede krkem a hrudí dolů do žaludku.',jatra:'Játra jsou velký hnědooranžový orgán pod žebry – na obrázku vlevo.',zaludek:'Žaludek je vak ve tvaru písmene J – na obrázku vpravo pod játry.',tenke:'Tenké střevo je dlouhé stočené střevo uprostřed břicha.',tluste:'Tlusté střevo je široké a obíhá kolem tenkého střeva jako rámeček.',konecnik:'Konečník je úplně dole – na konci trávicí trubice.'};
+
+/* sešit str. 14, cvičení 2 – přesně */
+const CV2=[
+  ['zajišťuje rozmělnění větších kusů potravy a vytvoření kluzkých soust.','dutina'],
+  ['zajišťuje přesun rozmělněné potravy k dalšímu zpracování.',['jicen','hltan']],
+  ['zajišťuje pomocí trávicích kyselin vznik jemné kaše – tráveniny.','zaludek'],
+  ['mimo jiné vytváří látku k trávení tuků, tedy žluč.','jatra'],
+  ['zajišťuje vstřebávání živin do krve.','tenke'],
+  ['zajišťuje odvádění vody z tráveniny do krve.','tluste'],
+  ['zajišťuje shromažďování zbytků tráveniny před odchodem z těla.','konecnik'],
+];
+/* učebnice, úkol 2: co se k potravě přidává a co se vstřebává */
+const LATKY=[ // [látka, přidává/vstřebává, orgán, otázka „kde“, vysvětlení]
+  ['sliny','pridava','dutina','Kde se k potravě přidávají sliny?','Sliny se přidávají v ústní dutině – potrava se začne trávit a dobře klouže.'],
+  ['žaludeční kyseliny','pridava','zaludek','Kde se k potravě přidávají žaludeční kyseliny?','Žaludeční kyseliny se přidávají v žaludku – rozloží potravu na tráveninu.'],
+  ['žluč','pridava','jatra','Který orgán vytváří žluč?','Žluč vytvářejí játra. Vyplavuje se do tenkého střeva a pomáhá rozkládat tuky.'],
+  ['živiny','vstreba','tenke','Kde se živiny vstřebávají do krve?','Živiny se vstřebávají do krve v tenkém střevě.'],
+  ['voda','vstreba','tluste','Kde se voda vstřebává do krve?','Voda z tráveniny přechází do krve v tlustém střevě.'],
+];
+const LATKY_TEST=[ // [před, látka, po, vysvětlení]
+  ['V ústní dutině se k potravě přidávají ','sliny','.','ústní dutina → sliny'],
+  ['V žaludku se k potravě přidávají ','žaludeční kyseliny','.','žaludek → žaludeční kyseliny'],
+  ['Z jater se do tenkého střeva vyplavuje ','žluč',', která pomáhá rozkládat tuky.','játra → žluč'],
+  ['V tenkém střevě se do krve vstřebávají ','živiny','.','tenké střevo → živiny do krve'],
+  ['V tlustém střevě se do krve vstřebává ','voda','.','tlusté střevo → voda do krve'],
+];
+const POJMY=[ // [slovo, krátce, na kartu]
+  ['trávení','rozložení potravy na živiny a jejich vstřebání do krve','Tělo rozloží potravu na drobné živiny a ty se vstřebají do krve. Zbytky odejdou ven.'],
+  ['živiny','užitečné látky z potravy','To, co tělo z jídla potřebuje: energie a stavební materiál na růst.'],
+  ['sousto','rozkousané jídlo smíchané se slinami','Kousek jídla rozkousaný zuby a zvlhčený slinami – připravený na polknutí.'],
+  ['rozmělnit','rozdrobit na malé kousky','Zuby rozmělní velký kus rohlíku na malé kousky.'],
+  ['kluzký','hladký, aby dobře klouzal','Díky slinám je sousto kluzké a snadno klouže dál trávicí trubicí.'],
+  ['trávenina','jemná kaše z natrávené potravy','Vznikne v žaludku, když žaludeční kyseliny rozloží potravu.'],
+  ['žluč','tekutina z jater na rozklad tuků','Vytvářejí ji játra, vyplavuje se do tenkého střeva a pomáhá rozkládat tuky.'],
+  ['vstřebávání','přecházení látek ze střeva do krve','Živiny a voda projdou stěnou střeva do krve – jako když houba nasaje vodu.'],
+  ['cévy','trubičky, kterými proudí krev','Tenké střevo je protkané spoustou drobných cév. Krev v nich odnáší živiny po těle.'],
+  ['sacharidy','cukry a škroby – hlavní zdroj energie','Jsou v pečivu, těstovinách, rýži, bramborách i ovoci. Zpracovávají je i játra.'],
+  ['zbytky tráveniny','to, co tělo nepotřebuje','Nestravitelné zbytky se shromáždí v konečníku a odejdou z těla ven.'],
+];
+const STANICE=[
+  {o:'dutina',nazev:'Ústní dutina',text:'V <b>ústní dutině</b> se potrava <b>rozmělňuje</b> pomocí <b>zubů</b> na malé kousky a současně se mísí se <b>slinami</b>. Díky slinám se potrava začíná <b>trávit</b> a dobře <b>klouže</b> dál – vznikne kluzké sousto.',
+    fakt:'Za den vyrobíš asi litr slin. Zkus dlouho žvýkat kousek rohlíku – začne sládnout, jak ho sliny tráví.',q:'Co se v ústní dutině přidává k potravě?',ok:'sliny',ne:['žluč','žaludeční kyseliny'],proc:'V ústní dutině se potrava mísí se slinami – začne se trávit a dobře klouže.'},
+  {o:'hltan',nazev:'Hltan',text:'Polkneš – a sousto projde <b>hltanem</b>. Skrze <b>hltan a jícen</b> se potrava <b>přesunuje dál směrem k žaludku</b>. Hltan je zároveň <b>křižovatka</b>: kříží se tu cesta jídla a cesta vzduchu. Při polknutí se průdušnice na chvilku přiklopí.',
+    fakt:'Když se při jídle směješ nebo mluvíš, průdušnice se nestihne přiklopit – a <i>zaskočí ti</i>. Tělo pak sousto vykašle.',q:'Co se kříží v hltanu?',ok:'cesta jídla a cesta vzduchu',ne:['jícen a žaludek','krev a voda'],proc:'Hltan je křižovatka jídla a vzduchu.'},
+  {o:'jicen',nazev:'Jícen',text:'Z hltanu vede k žaludku <b>jícen</b> – svalová trubice dlouhá asi 25 cm. Jeho svaly se vlní a sousto posouvají dolů. Zajišťuje <b>přesun rozmělněné potravy</b> k dalšímu zpracování – do žaludku.',
+    fakt:'Jícen funguje, i když ležíš nebo stojíš na hlavě. Sousto do žaludku netlačí gravitace, ale svaly.',q:'Kam jícen přesune sousto?',ok:'do žaludku',ne:['do plic','do jater'],proc:'Jícen přesouvá potravu do žaludku.'},
+  {o:'zaludek',nazev:'Žaludek',text:'<b>Žaludek</b> má tvar <b>vaku</b>. Potrava se v něm mísí se <b>žaludečními kyselinami</b>. Ty pomáhají rozložit potravu na velmi jemnou kaši – <b>tráveninu</b>. Jídlo tu zůstane pár hodin.',
+    fakt:'Kyselina v žaludku je tak silná, že by poškodila i jeho stěnu. Chrání ji vrstva hlenu.',q:'Jak se jmenuje jemná kaše, která vznikne v žaludku?',ok:'trávenina',ne:['sousto','žluč'],proc:'V žaludku vzniká trávenina – jemná kaše z potravy.'},
+  {o:'jatra',nazev:'Játra',text:'Trávenina vteče do tenkého střeva. Tady pomáhají <b>játra</b> – orgán mnoha funkcí. Zpracovávají <b>sacharidy a tuky</b> a vytvářejí mnoho látek. Jednou z nich je <b>žluč</b>: vyplavuje se do <b>tenkého střeva</b> a pomáhá rozkládat <b>tuky</b>. Potrava játry neprochází!',
+    fakt:'Než je žluč potřeba, čeká v malém zeleném váčku – žlučníku. Játra jsou největší žláza v těle.',q:'K čemu je žluč?',ok:'pomáhá rozkládat tuky',ne:['dělá z potravy kluzká sousta','odvádí vodu do krve'],proc:'Žluč z jater pomáhá v tenkém střevě rozkládat tuky.'},
+  {o:'tenke',nazev:'Tenké střevo',text:'<b>Tenké střevo</b> je úzká trubice dlouhá několik metrů, protkaná spoustou <b>drobných cév</b> s krví. Při pomalém průchodu se <b>živiny</b> dostávají stěnou střeva <b>do krve</b> a krev je rozvádí po celém těle.',
+    fakt:'Uvnitř má tenké střevo miliony drobných výběžků – klků. Nasávají živiny jako houba.',q:'Co se v tenkém střevě vstřebává do krve?',ok:'živiny',ne:['vzduch','žluč'],proc:'Tenké střevo vstřebává živiny do krve.'},
+  {o:'tluste',nazev:'Tlusté střevo',text:'Do <b>tlustého střeva</b> přichází trávenina <b>ochuzená o živiny</b>, ale s velkým množstvím <b>vody</b>. <b>Voda</b> přechází stěnou tlustého střeva <b>do krve</b> a zbytky zhoustnou. Tlusté střevo je širší, ale kratší (asi 1,5 m) a obíhá tenké střevo jako rámeček.',
+    fakt:'Na začátku tlustého střeva je slepé střevo s červovitým přívěskem. Když se zanítí, musí ho lékař vyoperovat.',q:'Co se v tlustém střevě vstřebává do krve?',ok:'voda',ne:['žaludeční kyseliny','žluč'],proc:'Tlusté střevo odvádí vodu z tráveniny do krve.'},
+  {o:'konecnik',nazev:'Konečník',text:'<b>Konečník</b> je zakončení trávicí soustavy. Postupně se v něm <b>shromažďují zbytky tráveniny</b>. Když je konečník plný, musí se <b>vyprázdnit</b> – jdeš na záchod. Celá cesta jídla trvá asi jeden až tři dny.',
+    fakt:'Nestravitelné zbytky potravy odcházejí z těla ven – i to patří k trávení.',q:'Co se shromažďuje v konečníku?',ok:'zbytky tráveniny',ne:['živiny','sliny'],proc:'Konečník shromažďuje zbytky tráveniny před odchodem z těla.'},
+];
+const NOVINY=[ // [titulek, text s {odpovědí}, špatné možnosti ve stejném tvaru, vysvětlení]
+  ['Poplach hned u vchodu!','Dnes v 7:15 dorazil do {ústní dutiny} rohlík s máslem. Zuby ho rozmělnily na malé kousky a sliny z něj udělaly kluzké sousto.',['žaludku','konečníku','tlustého střeva'],'Zuby a sliny pracují v ústní dutině.'],
+  ['Zaskočilo!','Lada se při obědě smála a polévka jí málem vklouzla do průdušnice. V {hltanu} se totiž kříží cesta jídla a vzduchu.',['jícnu','žaludku','tenkém střevě'],'Křižovatka jídla a vzduchu je v hltanu.'],
+  ['Kluzká jízda','Sousto proklouzlo {jícnem} až do žaludku. Cesta svalovou trubicí dlouhou asi 25 centimetrů mu trvala jen pár vteřin.',['konečníkem','tlustým střevem','játry'],'Svalová trubice z hltanu do žaludku je jícen.'],
+  ['Kyselá lázeň','V {žaludku} se sousto několik hodin mísilo s žaludečními kyselinami. Vyšla z něj jemná kaše – trávenina.',['jícnu','konečníku','hltanu'],'Tráveninu dělají žaludeční kyseliny v žaludku.'],
+  ['Zelená posila','Z {jater} se do tenkého střeva vyplavila žluč. Tuky z máslového rohlíku tak neměly šanci.',['žaludku','jícnu','konečníku'],'Žluč na rozklad tuků vytvářejí játra.'],
+  ['Rekordní délka','Nejdelší část trávicí trubice – {tenké střevo} – měří několik metrů. Právě tady se živiny vstřebávají do krve.',['tlusté střevo','jícen','žaludek'],'Živiny jdou do krve v tenkém střevě.'],
+  ['Sucho na konci trasy','V {tlustém střevě} přešla voda z tráveniny zpátky do krve. Zbytky zhoustly.',['tenkém střevě','žaludku','jícnu'],'Vodu odvádí do krve tlusté střevo.'],
+  ['Konečná stanice','Zbytky tráveniny se shromáždily v {konečníku}. Až bude plný, musí se vyprázdnit – a půjdeš na záchod.',['žaludku','hltanu','jícnu'],'Zbytky se shromažďují v konečníku.'],
+];
+const KDO=[ // hádanky „Kdo jsem?“
+  ['Mám zuby, jazyk a sliny. Z rohlíku udělám kluzké sousto.','dutina'],
+  ['Jsem křižovatka: kříží se ve mně cesta jídla a vzduchu.','hltan'],
+  ['Jsem svalová trubice dlouhá asi 25 cm. Sousto přesunu do žaludku – i když stojíš na hlavě.','jicen'],
+  ['Mám tvar vaku. Žaludeční kyseliny ve mně udělají z potravy kaši.','zaludek'],
+  ['Potrava mnou neprojde, ale vytvářím žluč na rozklad tuků.','jatra'],
+  ['Jsem úzká, ale nejdelší – několik metrů. Moje drobné cévy nasávají živiny do krve.','tenke'],
+  ['Jsem širší a kratší. Odvádím vodu z tráveniny do krve.','tluste'],
+  ['Jsem zakončení trávicí soustavy. Shromažďuji zbytky, a když jsem plný, musím se vyprázdnit.','konecnik'],
+];
+const TT=[ // tenké, nebo tlusté?
+  ['vstřebává živiny do krve','tenke'],['odvádí vodu z tráveniny do krve','tluste'],['měří několik metrů','tenke'],['je širší a měří asi 1,5 metru','tluste'],
+  ['je protkané spoustou drobných cév','tenke'],['začíná slepým střevem','tluste'],['vyplavuje se do něj žluč','tenke'],['obíhá kolem jako rámeček','tluste'],
+  ['přichází do něj trávenina bez živin, ale s hodně vodou','tluste'],['má uvnitř miliony klků','tenke'],
+];
+const PRAVDA=[ // [tvrzení, pravda?, vysvětlení]
+  ['Potrava prochází i játry.',0,'Játra jsou pomocník – potrava jimi neprochází, jen vyplavují žluč do tenkého střeva.'],
+  ['Žaludek dělá z potravy jemnou kaši – tráveninu.',1,'Pomáhají mu žaludeční kyseliny.'],
+  ['Živiny se vstřebávají do krve v tlustém střevě.',0,'Živiny jdou do krve v tenkém střevě. Tlusté střevo odvádí vodu.'],
+  ['Tlusté střevo odvádí vodu z tráveniny do krve.',1,'Proto zbytky v tlustém střevě zhoustnou.'],
+  ['Jícen je delší než tenké střevo.',0,'Jícen měří asi 25 cm, tenké střevo několik metrů.'],
+  ['V hltanu se kříží cesta jídla a vzduchu.',1,'Proto ti může zaskočit.'],
+  ['Díky slinám potrava dobře klouže.',1,'A sliny ji začnou i trávit.'],
+  ['Žluč se vyrábí v žaludku.',0,'Žluč vytvářejí játra. V žaludku jsou žaludeční kyseliny.'],
+  ['Jícen přesune sousto do žaludku, i když stojíš na hlavě.',1,'Sousto posouvají svaly jícnu, ne gravitace.'],
+  ['Tenké střevo je nejdelší část trávicí trubice.',1,'Měří několik metrů, proto je v břiše stočené.'],
+  ['Konečník rozkládá tuky.',0,'Konečník jen shromažďuje zbytky. Tuky pomáhá rozkládat žluč z jater.'],
+  ['Trávení začíná až v žaludku.',0,'Trávení začíná už v ústech – díky slinám.'],
+  ['Krev rozvádí živiny z tenkého střeva po celém těle.',1,'Proto je tenké střevo protkané drobnými cévami.'],
+  ['Nestravitelné zbytky potravy zůstanou v těle navždy.',0,'Zbytky se shromáždí v konečníku a odejdou z těla ven.'],
+  ['Když jíš pomalu a dobře kousáš, ulehčíš žaludku práci.',1,'Dobře rozmělněná potrava se tráví snáz.'],
+];
+const DEJE=[['Zuby potravu rozmělní, sliny ji zvlhčí','dutina'],['Polknutí – sousto projde křižovatkou','hltan'],['Svaly posunou sousto do žaludku','jicen'],['Žaludeční kyseliny udělají tráveninu','zaludek'],['Žluč z jater pomůže rozložit tuky','jatra'],['Živiny se vstřebají do krve','tenke'],['Voda přejde do krve','tluste'],['Zbytky čekají na vyprázdnění','konecnik']];
+const CHYT_OK=[['ústní dutina','Ústní dutinou potrava projde – tady začíná.'],['hltan','Hltanem sousto projde při polknutí.'],['jícen','Jícen přesune sousto do žaludku.'],['žaludek','Žaludkem potrava projde – udělá se z ní trávenina.'],['tenké střevo','Tenkým střevem potrava projde – živiny jdou do krve.'],['tlusté střevo','Tlustým střevem potrava projde – voda jde do krve.'],['konečník','Konečníkem zbytky odejdou z těla.']];
+const CHYT_NE=[['játra','Játry potrava neprojde – jen vyplavují žluč.'],['žlučník','Žlučník jen schovává žluč, potrava jím neprojde.'],['průdušnice','Průdušnicí jde vzduch do plic, ne jídlo!'],['plíce','Plíce dýchají – potrava tam nesmí.'],['srdce','Srdce pumpuje krev, potrava jím neprojde.'],['ledviny','Ledviny čistí krev, potrava jimi neprojde.'],['mozek','Mozek řídí tělo, ale potrava jím neprojde.']];
+const ZAJIMAVOSTI=[
+  ['Kolik slin vyrobíš za den?','Asi litr až litr a půl – skoro velkou láhev od minerálky.','i:droplets|💧'],
+  ['Jak dlouho je jídlo v žaludku?','Obvykle 2 až 4 hodiny. Tučné jídlo ještě déle.','i:hourglass|⏳'],
+  ['Jak dlouho trvá celá cesta?','Asi jeden až tři dny – od snídaně až po záchod.','i:calendar-days|📅'],
+  ['Proč ti kručí v břiše?','Žaludek a střeva se pořád svírají a posouvají vzduch a šťávy. Když jsou prázdné, je to slyšet nejvíc.','i:volume-2|🔊'],
+  ['Proč ti někdy „zaskočí“?','V hltanu se kříží cesta jídla a vzduchu. Když sousto vklouzne ke vchodu do průdušnice, tělo ho hned vykašle.','i:wind|💨'],
+  ['Proč žaludek nestráví sám sebe?','Jeho stěnu chrání vrstva hlenu, takže mu žaludeční kyseliny neublíží.','i:shield|🛡️'],
+  ['Kolik máš zubů?','Mléčných zubů je 20, trvalých až 32. Řezáky ukusují, špičáky trhají, stoličky drtí.','i:smile|😁'],
+  ['Co je slepé střevo?','Začátek tlustého střeva s červovitým přívěskem. Když se přívěsek zanítí, musí ho lékař vyoperovat.','i:stethoscope|🩺'],
+  ['Co jsou klky?','Miliony drobných výběžků uvnitř tenkého střeva. Díky nim má střevo uvnitř obrovskou plochu – asi jako malý byt.','i:waves|〰️'],
+  ['Umějí játra dorůst?','Ano! Játra dokážou dorůst, i když jejich část chybí. Váží asi kilo a půl.','i:refresh-cw|🔄'],
+  ['K čemu je jazyk?','Míchá sousto a má chuťové pohárky. Ty poznají, když má jídlo divnou chuť – třeba je zkažené.','i:utensils|🍴'],
+  ['Jak trávení pomoct?','Jíst pomalu a dobře kousat, pít vodu, jíst ovoce a zeleninu a čistit si zuby ráno i večer.','i:heart-pulse|❤️'],
+];
+
+/* ---------- kroky oddílů ---------- */
+const opt3=(ok,pool)=>shuffle([ok,...shuffle(pool.filter(x=>x!==ok)).slice(0,2)]);
+const slotyPopis=()=>LBL_PORADI.map(o=>({o,ok:NAZEV[o],opts:ABC.map(x=>NAZEV[x]),proc:`${NAZEV[o]} – ${PRACE_K[o]}`}));
+const slotOrg=(pred,o,po='')=>{ const os=[].concat(o); return {pred,po,ok:os.map(x=>NAZEV[x]),opts:ABC.map(x=>NAZEV[x]),proc:`${os.map(x=>NAZEV[x]).join(' (nebo ')}${os.length>1?')':''} – ${PRACE_K[os[0]]}`}; };
+const slotNoviny=n=>{ const ok=n[1].match(/\{([^}]+)\}/)[1], [pred,po]=n[1].split(/\{[^}]+\}/); return {pred:`${n[0]}: ${pred}`,po,ok,opts:shuffle([ok,...n[2]]),proc:n[3]}; };
+const EX=[
+  {id:'a',title:'Cesta sousta',desc:'Výklad: projdi s jedním soustem celou cestu tělem – co se kde děje',ik:'i:route|🛤️',barva:'#3f7d3a',kroky:()=>[
+    {typ:'quiz',cast:'Úvod · co je trávení',obr:'i:utensils|🍽️',text:'Trávicí soustava zajišťuje <b>rozložení potravy</b> na drobné <b>živiny</b> a jejich <b>vstřebání do krve</b> – tomu se říká <b>trávení</b>. Nestravitelné <b>zbytky</b> odcházejí z těla ven. V každé části trávicí soustavy se s potravou děje něco jiného. Teď s jedním soustem projdeš celou cestu.',
+      q:'Co je trávení?',ok:'rozložení potravy na živiny a jejich vstřebání do krve',ne:['ohřívání jídla v břiše','jen kousání jídla zuby'],proc:'Trávení = potrava se rozloží na živiny a ty se vstřebají do krve.'},
+    ...STANICE.map((s,i)=>({typ:'cesta',cast:`Zastávka ${i+1} z 8 · ${s.nazev}`,n:i+1,...s,od:i?STANICE[i-1].o:null,fx:{jatra:'zluc',tenke:'krev',tluste:'voda'}[s.o]})),
+    {typ:'cesta',cela:true,cast:'Celá cesta',nazev:'Celá cesta',o:null,text:'Sleduj sousto ještě jednou celou cestou: <b>ústní dutina → hltan → jícen → žaludek → tenké střevo → tlusté střevo → konečník</b>. Játra stojí stranou a do tenkého střeva vyplavují žluč.',
+      q:'Kterou částí potrava NEPROJDE?',ok:'játry',ne:['jícnem','tenkým střevem'],proc:'Játra jsou pomocník – potrava jimi neprojde, jen do tenkého střeva vyplavují žluč.'}]},
+  {id:'b',title:'Těžká slova',desc:'Trávenina, žluč, vstřebávání, rozmělnit… co to vlastně znamená?',ik:'i:book-a|🔤',barva:'#2f6f8f',kroky:()=>[
+    {typ:'fakta',cast:'Slovníček',zadani:'Ťukni na každé slovo a přečti si, co znamená.',pod:'Tahle slova jsou v sešitě i v učebnici.',slova:true,karty:POJMY.map(([w,,v])=>[w,v,'i:book-a|🔤']),konec:'Všechna slova přečtená. Teď je vyzkoušíme!'},
+    {typ:'serie',cast:'Co to znamená?',zadani:'Vyber, co slovo znamená',pod:'',items:shuffle(POJMY).slice(0,7).map(([w,k])=>({q:`„${w}“`,opts:opt3(k,POJMY.map(p=>p[1])),ok:k,proc:`${w} = ${k}`}))},
+    {typ:'serie',cast:'Které slovo to je?',zadani:'Které slovo patří k vysvětlení?',pod:'',items:shuffle(POJMY).slice(0,7).map(([w,k])=>({q:k,opts:opt3(w,POJMY.map(p=>p[0])),ok:w,proc:`${k} = ${w}`}))}]},
+  {id:'c',title:'Kde to je?',desc:'Orgány na obrázku – jako cvičení 1 v sešitě',ik:'i:scan-search|🔍',barva:'#b0532c',kroky:()=>[
+    {typ:'mapa',mod:'nazev',cast:'Jak se jmenuje?',zadani:'Jak se jmenuje zvýrazněný orgán?',pod:'Vyber správný název.',items:shuffle(ORG).map(o=>({o,proc:`${NAZEV[o]} – ${PRACE_K[o]}`})),konec:'Všech osm orgánů poznáno!'},
+    {typ:'mapa',mod:'ukaz',cast:'Ukaž na obrázku',zadani:'Najdi orgán na obrázku a ťukni na něj.',pod:'',items:shuffle(ORG).map(o=>({o,q:`Ťukni na: <b>${NAZEV[o]}</b>`,proc:toJe(o)})),konec:'Všechno jsi našla!'},
+    {typ:'popis',cast:'Popiš obrázek',zadani:'Popiš obrázek jako v sešitě',pod:'Ťukni na prázdnou kartičku (nebo jdi popořadě) a vyber název orgánu.',konec:'Celý obrázek je popsaný!'}]},
+  {id:'d',title:'Kdo co dělá?',desc:'Práce jednotlivých orgánů – jako cvičení 2 v sešitě',ik:'i:wrench|🔧',barva:'#7a4fb5',kroky:()=>[
+    {typ:'mapa',mod:'prace',cast:'Který orgán to dělá?',zadani:'Který orgán to dělá? Ťukni na něj na obrázku.',pod:'',items:shuffle(ORG).map(o=>({o,q:`Který orgán to dělá?<span class="mPr">„${pick(PRACE[o])}“</span>`,proc:`${NAZEV[o]} – ${PRACE_K[o]}`})),konec:'Víš, co který orgán dělá!'},
+    {typ:'serie',cast:'Kdo jsem?',zadani:'Hádanka: kdo jsem?',pod:'Orgán mluví sám o sobě.',items:shuffle(KDO).map(([q,o])=>({q,opts:opt3(NAZEV[o],ORG.map(x=>NAZEV[x])),ok:NAZEV[o],proc:`${NAZEV[o]} – ${PRACE_K[o]}`}))},
+    {typ:'serie',cast:'Tenké, nebo tlusté?',zadani:'Tenké, nebo tlusté střevo?',pod:'Tenké = živiny do krve, tlusté = voda do krve.',fix:true,items:shuffle(TT).slice(0,8).map(([q,o])=>({q,opts:['tenké střevo','tlusté střevo'],ok:NAZEV[o],proc:`${NAZEV[o]} ${q}`}))}]},
+  {id:'e',title:'Přidává, nebo vstřebává?',desc:'Úkol 2 z učebnice: sliny, kyseliny, žluč · živiny a voda do krve',ik:'i:flask-conical|⚗️',barva:'#0f766e',kroky:()=>[
+    {typ:'quiz',cast:'Výklad · přidává se, nebo vstřebává?',obr:'i:flask-conical|⚗️',text:'K potravě se cestou <b>přidávají</b> látky, které pomáhají trávení: v ústní dutině <b>sliny</b>, v žaludku <b>žaludeční kyseliny</b> a do tenkého střeva <b>žluč</b> z jater. Naopak <b>do krve se vstřebávají</b> <b>živiny</b> (v tenkém střevě) a <b>voda</b> (v tlustém střevě).',
+      q:'Co se v žaludku přidává k potravě?',ok:'žaludeční kyseliny',ne:['sliny','voda'],proc:'V žaludku se potrava mísí se žaludečními kyselinami.'},
+    {typ:'serie',cast:'Přidává se, nebo vstřebává?',zadani:'Přidává se to k potravě, nebo se to vstřebává do krve?',pod:'',fix:true,items:shuffle(LATKY).map(([l,typ,,,proc])=>({q:l,opts:['přidává se k potravě','vstřebává se do krve'],ok:typ==='pridava'?'přidává se k potravě':'vstřebává se do krve',proc}))},
+    {typ:'mapa',mod:'prace',cast:'Ukaž, kde se to děje',zadani:'Ťukni na orgán na obrázku.',pod:'',items:shuffle([...LATKY.map(([,,o,q,proc])=>({o,q,proc})),{o:'tenke',q:'Do kterého orgánu se vyplavuje žluč?',proc:'Žluč z jater se vyplavuje do tenkého střeva.'}]),konec:'Víš, kde se co přidává a kde se co vstřebává!'},
+    {typ:'serie',cast:'Kde se to děje?',zadani:'Vyber správný orgán',pod:'',items:shuffle(LATKY).map(([,,o,q,proc])=>({q,opts:opt3(NAZEV[o],['ústní dutina','žaludek','játra','tenké střevo','tlusté střevo']),ok:NAZEV[o],proc}))}]},
+  {id:'f',title:'Správné pořadí',desc:'Kudy jídlo jde – a kudy ne',ik:'i:list-ordered|🔢',barva:'#c98a12',kroky:()=>[
+    {typ:'poradi',cast:'Seřaď cestu',zadani:'Ťukej na orgány v pořadí, jak jimi jde potrava.',pod:'Pozor, jeden z nich na cestě není!',items:CESTA.map(o=>({t:NAZEV[o],o,proc:`${NAZEV[o]} – ${PRACE_K[o]}`})),navic:[{t:'játra',o:'jatra',proc:'Játra ne! Potrava jimi neprojde – jen vyplavují žluč do tenkého střeva.'},{t:'průdušnice',o:null,proc:'Průdušnice ne! Tou jde vzduch do plic – kdyby tam vklouzlo jídlo, zaskočí ti.'}],konec:'Cesta potravy je seřazená!'},
+    {typ:'chytej',cast:'Chytačka',zadani:'Chytej jen části, kterými potrava <b>opravdu projde</b>!',pod:'Ostatní nech spadnout.',dobre:CHYT_OK,spatne:CHYT_NE,cil:10,konec:'Deset správně chycených – trávicí trubici znáš!'},
+    {typ:'poradi',cast:'Co se děje popořadě',zadani:'Seřaď, co se s potravou děje.',pod:'Ťukej od začátku do konce.',dlouhe:true,items:DEJE.map(([t,o])=>({t,o,proc:`${NAZEV[o]}: ${t.toLowerCase()}`})),konec:'Celý příběh sousta popořadě!'}]},
+  {id:'g',title:'Zprávy z těla',desc:'Novinové zprávy z břicha – doplň název orgánu (jako cvičení 3)',ik:'i:newspaper|📰',barva:'#4b5563',kroky:()=>
+    shuffle(NOVINY).map((n,i)=>({typ:'noviny',cast:'Tělesný deník',c:i+1,tit:n[0],t:n[1],ne:n[2],proc:n[3]}))},
+  {id:'h',title:'Pravda, nebo nesmysl?',desc:'Poznáš, co je pravda?',ik:'i:scale|⚖️',barva:'#d3313a',kroky:()=>[
+    {typ:'serie',cast:'Pravda, nebo nesmysl?',zadani:'Je to pravda, nebo nesmysl?',pod:'',fix:true,items:shuffle(PRAVDA).slice(0,10).map(([q,p,proc])=>({q,opts:['Pravda','Nesmysl'],ok:p?'Pravda':'Nesmysl',proc}))}]},
+  {id:'i',title:'Zkušební písemka',akuz:'zkušební písemku',desc:'Nanečisto: obrázek, práce orgánů, novinové zprávy. Pokaždé trochu jiná.',ik:'i:file-pen-line|📝',barva:'#4b6584',kroky:()=>[
+    {typ:'test',cast:'Zkušební písemka · nanečisto',zahlavi:'Zkušební písemka · Přírodověda',casti:[
+      {nadpis:'Pojmenuj jednotlivé orgány trávicí soustavy na obrázku.',typ:'obr',sloty:slotyPopis()},
+      {nadpis:'Který orgán to dělá?',typ:'radky',sloty:shuffle(ORG).slice(0,6).map(o=>slotOrg(pick(PRACE[o])+' → ',o))},
+      {nadpis:'Doplň do zprávy název orgánu.',typ:'radky',sloty:shuffle(NOVINY).slice(0,3).map(slotNoviny)},
+      {nadpis:'Kde se to děje?',typ:'radky',sloty:shuffle(LATKY).slice(0,3).map(([l,typ,o,,proc])=>({pred:typ==='pridava'?(o==='jatra'?'Žluč se vytváří v ':`${l[0].toUpperCase()+l.slice(1)} se k potravě přidávají v `):`${l[0].toUpperCase()+l.slice(1)} se do krve vstřebává${l==='živiny'?'jí':''} v `,po:'.',ok:LOK[o],opts:shuffle([LOK[o],...shuffle(['ústní dutině','žaludku','játrech','tenkém střevě','tlustém střevě'].filter(x=>x!==LOK[o])).slice(0,3)]),proc}))}]}]},
+  {id:'j',title:'Písemka: Cesta potravy',akuz:'písemku z trávicí soustavy',desc:'Jako v sešitě (str. 14, cv. 1 a 2) + úkol 2 z učebnice. Oprava červenou propiskou a známka.',ik:'i:graduation-cap|🎓',barva:'#1b3f93',kroky:()=>[
+    {typ:'test',cast:'Písemka · Cesta potravy naším tělem',zahlavi:'Písemka · Přírodověda · Cesta potravy naším tělem',casti:[
+      {nadpis:'Pojmenuj jednotlivé orgány trávicí soustavy na obrázku.',typ:'obr',sloty:slotyPopis()},
+      {nadpis:'Vybarvi orgán trávicí soustavy, který… <small>(tady ho vyber)</small>',typ:'radky',sloty:CV2.map(([t,o])=>slotOrg('… '+t+' → ',o))},
+      {nadpis:'Které látky se k potravě přidávají a kde se vstřebávají živiny a voda?',typ:'radky',sloty:LATKY_TEST.map(([pred,l,po,proc])=>({pred,po,ok:l,opts:LATKY.map(x=>x[0]),proc}))}]}]},
+  {id:'k',title:'Zajímavosti navíc',desc:'Kručení v břiše, slepé střevo, klky, zuby… (do písemky nemusíš)',ik:'i:sparkles|✨',barva:'#8a6d3b',navic:true,kroky:()=>[
+    {typ:'fakta',cast:'Zajímavosti navíc',zadani:'Ťukni na otázku a otoč kartičku.',pod:'Tohle do písemky nemusíš – ale je to dobré vědět.',karty:ZAJIMAVOSTI,konec:'Všechny zajímavosti přečtené!'}]},
+];
+
+/* ---------- stav ---------- */
+const KEY='cesta-potravy-v1';
+let store={hv:{},zn:{},muted:false};
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') store=Object.assign(store,s); }catch(e){} if(!store.hv||typeof store.hv!=='object') store.hv={}; if(!store.zn||typeof store.zn!=='object') store.zn={}; Snd.muted=!!store.muted; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+let st=null, cleanupFn=null;
+function cleanup(){ if(cleanupFn){ const f=cleanupFn; cleanupFn=null; f(); } }
+function updateHvezdy(){ $('#hvezdy').textContent=EX.reduce((a,e)=>a+(+store.hv[e.id]||0),0); }
+function updateMute(){ $('#mute').innerHTML=ikona(store.muted?'i:volume-x|🔇':'i:volume-2|🔊'); ikony(); }
+function show(id){ cleanup(); $('#home').hidden=id!=='home'; $('#ex').hidden=id!=='ex'; $('#back').hidden=id==='home'; window.scrollTo(0,0); }
+const FOOT='<div class="fb" id="fb"></div><div class="nav" id="nav"></div>';
+function fb(t,cls){ const f=$('#fb'); if(!f) return; f.innerHTML=t?`<span class="fbt">${t}</span>`:''; f.className='fb '+(cls||''); }
+
+function renderHome(){
+  st=null; $('#h1').textContent='Cesta potravy'; $('#sub').textContent='Přírodověda · trávicí soustava · příprava na písemku';
+  const vse=EX.filter(e=>!e.navic).every(e=>store.hv[e.id]);
+  $('#home').innerHTML=`<div class="intro"><span class="introIk">${ikona('i:utensils|🍽️')}</span><p><b>Písemka z přírodovědy: Cesta potravy naším tělem.</b> Nejdřív projdeš s jedním soustem celou cestu tělem a zjistíš, co se kde děje. Pak se naučíš orgány na obrázku, co který dělá a v jakém pořadí jdou. Nakonec písemka jako v sešitě. <span class="ruka">Lado, to dáš!</span></p></div>
+    <div class="karty">${EX.map((e,i)=>{ const h=store.hv[e.id]||0, zn=store.zn[e.id];
+      return `<button class="exCard${h&&!zn?' hotove':''}${e.navic?' navic':''}" data-i="${i}" style="--c:${e.barva}">${zn?`<span class="zn" title="Nejlepší známka">${zn}</span>`:''}<span class="num">${i+1}</span><span class="tx"><b>${e.title}</b><small>${e.desc}</small><span class="hv">${'★'.repeat(h)}<span class="off">${'★'.repeat(3-h)}</span></span></span><span class="mini">${ikona(e.ik)}</span></button>`; }).join('')}</div>
+    ${vse?'<div class="banner">Všechno procvičeno – na písemku jsi připravená!</div>':''}<button class="tipB" id="tipTahak">${ikona('i:book-open|📖')} Tahák: obrázek a co který orgán dělá</button>`;
+  updateHvezdy(); show('home'); ikony();
+}
+function startEx(i){ zavriFinale(); const ex=EX[i]; st={idx:i,ex,kroky:ex.kroky(),i:0,chyby:0,ck:0,done:false,perf:[]}; $('#h1').textContent=ex.title; show('ex'); renderKrok(); }
+function renderKrok(){ cleanup(); const k=st.kroky[st.i]; st.done=false; st.ck=0; $('#sub').textContent=k.cast; renderDots();
+  const c=$('#card'); c.className='card typ-'+k.typ; c.innerHTML=''; R[k.typ](k,c); ikony(); void c.offsetWidth; c.classList.add('vjezd'); window.scrollTo(0,0); }
+function renderDots(){ $('#dots').innerHTML=st.kroky.map((k,i)=>`<i class="${i<st.i||(i===st.i&&st.done)?(st.perf[i]?'ok':'done'):i===st.i?'cur':''}"></i>`).join(''); $('#pocet').textContent=`${st.i+1} / ${st.kroky.length}`; }
+function chyba(msg){ st.chyby++; st.ck++; Snd.buzz(); fb(msg,'bad'); }
+function hotovo(msg,opt={}){ if(!st||st.done) return; st.done=true; st.perf[st.i]=st.ck===0; if(!opt.tichy) Snd.ding(); if(msg) fb(msg,opt.cls||'good'); if(!opt.bezOdmeny) odmena(); renderDots();
+  const last=st.i===st.kroky.length-1; $('#nav').innerHTML=`<button class="dalsi" id="dalsiB">${last?'Dokončit':'Další →'}</button>`; $('#dalsiB').addEventListener('click',dalsi); }
+function dalsi(){ if(!st||!st.done) return; if(st.i>=st.kroky.length-1) finale(); else { st.i++; renderKrok(); } }
+
+/* ---------- jednotlivé typy úkolů ---------- */
+const R={};
+function moznosti(c,sel,k,okText){ c.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return;
+  if(b.textContent===okText){ c.querySelectorAll(sel).forEach(x=>{ x.disabled=true; if(x===b) x.classList.add('spravne'); }); jiskry(b,10); hotovo(esc(k.proc)); }
+  else { b.disabled=true; shake(b); chyba(k.text?'Ještě ne. Přečti si text ještě jednou.':'Ještě ne. Zkus jinou odpověď.'); } })); }
+R.quiz=(k,c)=>{
+  const opts=shuffle([k.ok,...k.ne]);
+  const info=k.text?`<div class="pribeh"><span class="obrE">${ikona(k.obr||'i:lightbulb|💡')}</span><p>${k.text}</p></div>`:'';
+  c.innerHTML=`${info}<div class="ukol otq"><small>${k.text?'Přečti si to a odpověz':'Vyber správnou odpověď'}</small>${esc(k.q)}</div>
+    <div class="opts" style="--n:${opts.length}">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>${FOOT}`;
+  moznosti(c,'.opt',k,k.ok);
+};
+/* výklad: sousto putuje tělem, u každé zastávky text a otázka */
+R.cesta=(k,c)=>{
+  const opts=shuffle([k.ok,...k.ne]);
+  const leg={krev:'<span><i style="background:#d3313a"></i>živiny míří do krve</span>',voda:'<span><i style="background:#3b82f6"></i>voda míří do krve</span>',zluc:'<span><i style="background:#4f9a33"></i>žluč teče do tenkého střeva</span>'}[k.fx]||'';
+  c.innerHTML=`<div class="dvoj"><div class="cObr">${teloSVG({sousto:true})}</div><div class="cTx">
+    <div class="stanice"><span class="stN">${k.cela?ikona('i:route|🛤️'):k.n}</span><div><small>${k.cela?'shrnutí':`zastávka ${k.n} z 8`}</small><h2>${k.nazev}</h2></div></div>
+    ${k.cela?`<button class="znovu" id="znovuB">${ikona('i:rotate-ccw|↺')} Přehrát cestu znovu</button>`:''}
+    <p class="vyk">${k.text}</p>${leg?`<p class="legenda">${leg}</p>`:''}${k.fakt?`<p class="fakt">${ikona('i:lightbulb|💡')}<span>${k.fakt}</span></p>`:''}
+    <div class="ukol otq"><small>Otázka</small>${esc(k.q)}</div>
+    <div class="opts jeden">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>${FOOT}</div></div>`;
+  const svg=c.querySelector('.telo'); svg.classList.add('dim');
+  let zivy=true, stopFx=null; cleanupFn=()=>{ zivy=false; if(stopFx) stopFx(); };
+  if(k.cela){
+    const prehraj=()=>{ vycisti(svg); let last=''; soustoNa(svg,0);
+      return jed(svg,0,RT.p.length-1,DEMO?0:10000,i=>{ const tg=RT.p[i][2]; if(tg!==last){ vycisti(svg,['on']); oznac(svg,tg,'on'); soustoVzhled(svg,FAZE_ORG[tg]); if(tg==='tenke') oznac(svg,'jatra','on'); last=tg; } })
+        .then(()=>{ if(!zivy) return; vycisti(svg); oznac(svg,CESTA,'ok'); }); };
+    prehraj(); $('#znovuB').addEventListener('click',()=>{ Snd.tick(); prehraj(); });
+  } else {
+    oznac(svg,k.o); soustoVzhled(svg,FAZE_ORG[k.o]);
+    const a=k.od?RT.S[k.od]:0, b=RT.S[k.o]; soustoNa(svg,a); if(k.od) Snd.glg();
+    jed(svg,a,b,Math.min(3400,Math.max(1200,(b-a)*10))).then(()=>{ if(zivy&&k.fx) stopFx=castice(svg,k.fx); });
+  }
+  moznosti(c,'.opt',k,k.ok);
+};
+R.serie=(k,c)=>{
+  const items=k.items, N=items.length, ja=st; let i=0, lock=false;
+  c.innerHTML=`<div class="ukol">${k.zadani}${k.pod?`<small>${k.pod}</small>`:''}</div>
+    <div class="srTop"><span class="pocit" id="srN"></span><div class="srBar"><i id="srBar"></i></div></div>
+    <div class="srQ" id="srQ"></div><div id="srO"></div>${FOOT}`;
+  const ukaz=()=>{ const it=items[i]; lock=false;
+    const Q=$('#srQ'); Q.innerHTML=`<span class="srW">${esc(it.q)}</span>`; Q.classList.toggle('dlouha',it.q.length>28);
+    Q.classList.remove('pop'); void Q.offsetWidth; Q.classList.add('pop');
+    $('#srN').textContent=`${i+1} / ${N}`; $('#srBar').style.width=(i/N*100)+'%';
+    const opts=k.fix?it.opts:shuffle(it.opts), dl=opts.some(o=>o.length>20);
+    $('#srO').innerHTML=`<div class="srOpts${dl?' dlouhe':''}">${opts.map((o,j)=>`<button class="sro" data-o="${esc(o)}" style="--k:${['#2858c2','#b0532c','#3f7d3a'][j%3]}">${esc(o)}</button>`).join('')}</div>`;
+    $$('#srO button').forEach(b=>b.addEventListener('click',()=>{ if(st!==ja||st.done||lock||b.disabled) return; const o=b.dataset.o;
+      if(o===it.ok){ lock=true; b.classList.add('spravne'); jiskry(b,8);
+        Snd.ok(); fb('✓ '+esc(it.proc),'good'); i++; $('#srBar').style.width=(i/N*100)+'%';
+        setTimeout(()=>{ if(st!==ja||st.done||st.kroky[st.i]!==k) return; if(i>=N) hotovo(esc(k.konec||'Celá série je hotová!')); else { fb(''); ukaz(); } },1200); }
+      else { b.disabled=true; shake(b); chyba('Ještě ne – '+esc(it.proc)); } })); };
+  ukaz();
+};
+/* obrázek: poznej / ukaž / který orgán to dělá */
+R.mapa=(k,c)=>{
+  const items=k.items, N=items.length, ja=st, klik=k.mod!=='nazev'; let i=0, lock=false;
+  c.innerHTML=`<div class="ukol">${k.zadani}${k.pod?`<small>${k.pod}</small>`:''}</div><div class="dvoj"><div class="cObr">${teloSVG({cls:klik?'klik':'dim'})}</div><div class="cTx">
+    <div class="srTop"><span class="pocit" id="srN"></span><div class="srBar"><i id="srBar"></i></div></div><div class="mQ" id="mQ"></div><div id="mO"></div>${FOOT}</div></div>`;
+  const svg=c.querySelector('.telo');
+  const spravne=b=>{ lock=true; const it=items[i]; vycisti(svg); oznac(svg,it.o,'ok'); if(b){ b.classList.add('spravne'); jiskry(b,8); }
+    Snd.ok(); fb('✓ '+esc(it.proc),'good'); i++; $('#srBar').style.width=(i/N*100)+'%';
+    setTimeout(()=>{ if(st!==ja||st.done||st.kroky[st.i]!==k) return; if(i>=N){ vycisti(svg); hotovo(esc(k.konec)); } else { fb(''); ukaz(); } },1200); };
+  const ukaz=()=>{ const it=items[i]; lock=false; vycisti(svg); $('#srN').textContent=`${i+1} / ${N}`; $('#srBar').style.width=(i/N*100)+'%';
+    const Q=$('#mQ');
+    if(!klik){ oznac(svg,it.o); Q.innerHTML='Jak se jmenuje <b>zvýrazněný</b> orgán?';
+      const opts=shuffle([it.o,...shuffle(ORG.filter(x=>x!==it.o)).slice(0,3)]);
+      $('#mO').innerHTML=`<div class="opts jeden">${opts.map(x=>`<button class="opt" data-o="${x}">${NAZEV[x]}</button>`).join('')}</div>`;
+      $$('#mO .opt').forEach(b=>b.addEventListener('click',()=>{ if(st!==ja||st.done||lock||b.disabled) return;
+        if(b.dataset.o===it.o){ $$('#mO .opt').forEach(x=>x.disabled=true); spravne(b); } else { b.disabled=true; shake(b); chyba(`${neni(b.dataset.o)} ${TIP[it.o]}`); } })); }
+    else { Q.innerHTML=it.q; $('#mO').innerHTML=''; }
+    Q.classList.remove('pop'); void Q.offsetWidth; Q.classList.add('pop'); };
+  if(klik) svg.addEventListener('click',e=>{ const h=e.target.closest('.hits [data-o]'); if(!h||st!==ja||st.done||lock) return; const it=items[i], o=h.dataset.o;
+    if(o===it.o) spravne(null); else { blikni(svg,o,'zle'); chyba(`${toJe(o)} ${TIP[it.o]}`); } });
+  ukaz();
+};
+/* popiš obrázek – s nápovědou */
+R.popis=(k,c)=>{
+  const hotove=new Set(); let cur=LBL_PORADI[0];
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div><div class="tObr">${teloSVG({popisky:true,klikLbl:true,cls:'dim'})}</div>
+    <div class="banka"><span class="bT">Jak se jmenuje orgán u žluté kartičky?</span><div class="chips">${ABC.map(o=>`<button class="chip" data-o="${o}">${NAZEV[o]}</button>`).join('')}</div></div>${FOOT}`;
+  const svg=c.querySelector('.telo');
+  const mark=()=>{ svg.querySelectorAll('.lbl').forEach(g=>g.classList.toggle('cur',g.dataset.o===cur)); vycisti(svg,['on']); if(cur) oznac(svg,cur,'on'); };
+  mark();
+  svg.querySelectorAll('.lbl').forEach(g=>g.addEventListener('click',()=>{ if(st.done||hotove.has(g.dataset.o)) return; cur=g.dataset.o; mark(); fb(''); Snd.tick(); }));
+  c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(st.done||!cur||b.disabled) return;
+    if(b.dataset.o===cur){ const g=svg.querySelector(`.lbl[data-o="${cur}"]`); g.querySelector('.lt').textContent=NAZEV[cur]; g.classList.remove('cur'); oznac(svg,cur,'ok');
+      hotove.add(cur); b.disabled=true; Snd.ok(); jiskry(b,6);
+      const msg=`✓ ${NAZEV[cur]} – ${PRACE_K[cur]}`; cur=LBL_PORADI.find(o=>!hotove.has(o))||null; mark();
+      if(!cur) hotovo(esc(k.konec)); else fb(esc(msg),'good'); }
+    else { shake(b); chyba(`${neni(b.dataset.o)} ${TIP[cur]}`); } }));
+};
+/* seřaď */
+R.poradi=(k,c)=>{
+  const N=k.items.length; let i=0, pos=0; const chips=shuffle([...k.items.map((x,j)=>({...x,j})),...(k.navic||[]).map(x=>({...x,j:-1}))]);
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div><div class="dvoj"><div class="cObr">${teloSVG({sousto:true,cls:'dim'})}</div><div class="cTx">
+    <ol class="rada" id="rada">${k.items.map((x,j)=>`<li data-j="${j}"${j===0?' class="cur"':''}><span class="rN">${j+1}</span><span class="rT"></span></li>`).join('')}</ol>
+    <div class="chips${k.dlouhe?' dlouhe':''}">${chips.map((x,ci)=>`<button class="chip" data-c="${ci}">${esc(x.t)}</button>`).join('')}</div>${FOOT}</div></div>`;
+  const svg=c.querySelector('.telo'), sous=svg.querySelector('.sousto'); sous.style.opacity=0;
+  let zivy=true; cleanupFn=()=>{ zivy=false; };
+  c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return; const x=chips[+b.dataset.c];
+    if(x.j===i){ const li=c.querySelector(`#rada li[data-j="${i}"]`); li.querySelector('.rT').textContent=x.t; li.classList.remove('cur'); li.classList.add('ok');
+      b.disabled=true; b.classList.add('pryc'); oznac(svg,x.o,'ok'); Snd.ok(); jiskry(li,6);
+      sous.style.opacity=1; soustoVzhled(svg,FAZE_ORG[x.o]); const cil=RT.S[x.o]; jed(svg,pos,cil,Math.min(1600,Math.max(500,(cil-pos)*6))); pos=cil;
+      i++; const dalsiLi=c.querySelector(`#rada li[data-j="${i}"]`); if(dalsiLi) dalsiLi.classList.add('cur');
+      if(i>=N) hotovo(esc(k.konec)); else fb('✓ '+esc(x.proc),'good'); }
+    else if(x.j<0){ b.disabled=true; shake(b); chyba(esc(x.proc)); }
+    else { shake(b); chyba(i===0?'Ještě ne. Kde potrava začíná svou cestu?':`Ještě ne. Co přijde po: <b>${esc(k.items[i-1].t)}</b>?`); } }));
+};
+/* novinová zpráva s mezerou */
+R.noviny=(k,c)=>{
+  const ok=k.t.match(/\{([^}]+)\}/)[1], [pred,po]=k.t.split(/\{[^}]+\}/), opts=shuffle([ok,...k.ne]), d=new Date();
+  c.innerHTML=`<div class="ukol">Doplň do zprávy název orgánu trávicí soustavy.<small>Jako cvičení 3 v sešitě – jen jsou to zprávy přímo z břicha.</small></div>
+    <article class="noviny"><header class="nMast"><span>Tělesný deník</span><small>Zprávy z břicha · ${d.getDate()}. ${d.getMonth()+1}. · č. ${k.c}</small></header>
+    <h3 class="nTit">${esc(k.tit)}</h3><p class="nTx">${esc(pred)}<span class="gap cur" id="nG">&nbsp;</span>${esc(po)}</p></article>
+    <div class="opts" style="--n:2">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>${FOOT}`;
+  c.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return;
+    if(b.textContent===ok){ const g=$('#nG'); g.textContent=ok; g.classList.remove('cur'); g.classList.add('ok'); c.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x===b) x.classList.add('spravne'); }); jiskry(g,10); hotovo(esc(k.proc)); }
+    else { b.disabled=true; shake(b); chyba('Ještě ne – přečti si zprávu ještě jednou. Co se v ní děje?'); } }));
+};
+/* kartičky k otočení */
+R.fakta=(k,c)=>{
+  const N=k.karty.length, otevreno=new Set();
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div><div class="fakta">${k.karty.map(([q,a,ik],j)=>`<button class="fk" data-j="${j}"><span class="fkIk">${ikona(ik)}</span><span class="fkQ${k.slova?' slovo':''}">${esc(q)}</span><span class="fkTap">ťukni a otoč</span><span class="fkA">${a}</span></button>`).join('')}</div>${FOOT}`;
+  fb(`Otočeno 0 z ${N}`);
+  c.querySelectorAll('.fk').forEach(b=>b.addEventListener('click',()=>{ b.classList.toggle('otoc'); Snd.tick(); otevreno.add(b.dataset.j);
+    if(st.done) return; if(otevreno.size>=N) hotovo(esc(k.konec)); else fb(`Otočeno ${otevreno.size} z ${N}`); }));
+};
+R.chytej=(k,c)=>{
+  const CIL=k.cil||10;
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div><div class="pocit" id="chN">0 / ${CIL}</div><div class="hriste" id="hr"></div>${FOOT}`;
+  const hr=$('#hr'); let n=0, konec=false, raf=0, last=0, odSpawnu=99, items=[];
+  cleanupFn=()=>{ konec=true; cancelAnimationFrame(raf); };
+  const spawn=()=>{ const ok=Math.random()<.55, d=ok?pick(k.dobre):pick(k.spatne);
+    const el=document.createElement('button'); el.className='pad'; el.dataset.ok=ok?1:0;
+    el.innerHTML=`<span class="pl">${esc(d[0])}</span>`;
+    hr.appendChild(el); const it={el,ok,d,x:Math.random()*Math.max(10,hr.clientWidth-el.offsetWidth),y:-el.offsetHeight-4,v:hr.clientHeight/(6.2-Math.min(2,n*.2))};
+    el.style.transform=`translate(${it.x}px,${it.y}px)`; items.push(it);
+    el.addEventListener('pointerdown',e=>{ e.preventDefault(); if(konec||it.hit) return; it.hit=true;
+      if(it.ok){ n++; el.classList.add('chycen'); Snd.ok(); jiskry(el,8); $('#chN').textContent=`${n} / ${CIL}`; fb('✓ '+esc(d[1]),'good');
+        if(n>=CIL){ konec=true; cancelAnimationFrame(raf); items.forEach(o=>{ if(!o.hit) o.el.classList.add('pryc'); }); setTimeout(()=>hotovo(esc(k.konec)),350); } }
+      else { el.classList.add('spatne'); shake(hr); chyba(esc(d[1])); }
+      setTimeout(()=>el.remove(),450); }); };
+  const loop=t=>{ if(konec) return; const dt=Math.min(.05,last?(t-last)/1000:0); last=t; odSpawnu+=dt;
+    if(odSpawnu>Math.max(.85,1.25-n*.03)){ odSpawnu=0; spawn(); }
+    const H=hr.clientHeight;
+    items=items.filter(it=>{ if(it.hit) return false; it.y+=it.v*dt; it.el.style.transform=`translate(${it.x}px,${it.y}px)`; if(it.y>H+10){ it.el.remove(); return false; } return true; });
+    raf=requestAnimationFrame(loop); };
+  raf=requestAnimationFrame(loop);
+};
+/* písemka: obrázek s kartičkami + řádky s mezerami, odevzdat → oprava a známka */
+function znamka(ch,n){ const p=(n-ch)/n; return p>=.9?1:p>=.75?2:p>=.5?3:p>=.25?4:5; }
+const ZN_SLOVY={1:'výborně',2:'chvalitebně',3:'dobře',4:'dostatečně',5:'nedostatečně'};
+R.test=(k,c)=>{
+  const S=[]; let html='';
+  k.casti.forEach((p,pi)=>{ html+=`<h4 class="tNad"><span class="tCis">${pi+1}</span><span>${p.nadpis}</span></h4>`;
+    if(p.typ==='obr'){ const sl={}; p.sloty.forEach(s=>{ sl[s.o]=S.length; S.push({...s,obr:true}); }); html+=`<div class="tObr">${teloSVG({popisky:true,sloty:sl,klikLbl:true})}</div>`; }
+    else html+='<ol class="tRad">'+p.sloty.map(s=>{ const j=S.length; S.push(s); return `<li>${esc(s.pred||'')}<button class="tSlot" data-s="${j}">&nbsp;</button>${esc(s.po||'')}</li>`; }).join('')+'</ol>'; });
+  const N=S.length; let cur=0, odevzdano=false;
+  c.innerHTML=`<div class="ukol">Písemka – jako ve škole<small>Nápovědy tu nejsou. Ťukni na prázdné místo a vyber odpověď dole. Když se spleteš, ťukni na místo znovu a změň to.</small></div>
+    <div class="papir"><div class="pHead"><span>${k.zahlavi}</span><span>Jméno: <span class="ruka">Lada</span></span></div>${html}</div>
+    <div class="banka" id="banka"></div>
+    <div class="pStav"><span id="pN">Hotovo 0 z ${N}</span><button class="dalsi" id="odevzdat" hidden>Odevzdat písemku</button></div>
+    <div id="pV"></div>${FOOT}`;
+  const svg=c.querySelector('.telo');
+  S.forEach((s,j)=>{ s.el=s.obr?svg.querySelector(`.lbl[data-s="${j}"]`):c.querySelector(`.tSlot[data-s="${j}"]`); });
+  const oks=s=>[].concat(s.ok);
+  const mark=()=>{ S.forEach((s,j)=>s.el.classList.toggle('cur',j===cur));
+    const b=$('#banka'); if(cur<0||odevzdano){ b.hidden=true; return; } b.hidden=false;
+    b.innerHTML=`<span class="bT">${S[cur].obr?'Jak se jmenuje orgán u žluté kartičky?':'Vyber, co patří do žlutého místa:'}</span><div class="chips">${S[cur].opts.map(o=>`<button class="chip${S[cur].v===o?' vybrano':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; };
+  const stav=()=>{ const v=S.filter(s=>s.v).length; $('#pN').textContent=v<N?`Hotovo ${v} z ${N}`:'Všechno vyplněné – zkontroluj si to a odevzdej.'; $('#odevzdat').hidden=v<N; };
+  const zapis=(j,v)=>{ S[j].v=v; if(S[j].obr) S[j].el.querySelector('.lt').textContent=v; else S[j].el.textContent=v; };
+  S.forEach((s,j)=>s.el.addEventListener('click',()=>{ if(odevzdano) return; cur=j; mark(); Snd.tick(); }));
+  $('#banka').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b||odevzdano||cur<0) return; zapis(cur,b.dataset.v); Snd.tick();
+    let nx=-1; for(let s=1;s<=N;s++){ const j=(cur+s)%N; if(!S[j].v){ nx=j; break; } } cur=nx; mark(); stav();
+    if(cur>=0&&!DEMO) S[cur].el.scrollIntoView({behavior:'smooth',block:'center'}); });
+  mark();
+  $('#odevzdat').addEventListener('click',()=>{ if(odevzdano) return; odevzdano=true; cur=-1; mark(); $('#odevzdat').hidden=true; $('#pN').textContent='';
+    const chyby=[]; S.forEach((s,j)=>{ s.el.classList.remove('cur'); const dobre=oks(s).includes(s.v);
+      if(dobre){ s.el.classList.add('spr'); return; }
+      chyby.push(j); s.el.classList.add('spatne');
+      if(s.obr){ const t=s.el.querySelector('.lt'), r=s.el.querySelector('.lbR'), x=+t.getAttribute('x'), y=+r.getAttribute('y');
+        t.textContent=oks(s)[0]; t.classList.add('opr');
+        s.el.insertAdjacentHTML('beforeend',`<text class="ltS" x="${x}" y="${y-5}" text-anchor="middle">${esc(s.v)}</text>`);
+        const ts=s.el.querySelector('.ltS'); let w=60; try{ w=ts.getComputedTextLength(); }catch(e){}
+        s.el.insertAdjacentHTML('beforeend',`<line class="ltX" x1="${r1(x-w/2-3)}" x2="${r1(x+w/2+3)}" y1="${y-11}" y2="${y-11}"/>`); }
+      else s.el.innerHTML=`<s>${esc(s.v)}</s><span class="opr">${esc(oks(s)[0])}</span>`; });
+    const ch=chyby.length, z=znamka(ch,N); st.chyby=ch; st.ck=ch; st.znamka=z; st.hvOverride=z===1?3:z===2?2:1; st.vysledek=`chyb: ${ch} z ${N}`;
+    $('#pV').innerHTML=`<div class="vysledek"><span class="velkaZn">${ZN_SVG(z)}</span><div><h3>${ch===0?'Bez jediné chyby!':`Chyb: ${ch} z ${N}`}</h3><p>Známka <b>${z}</b> – ${ZN_SLOVY[z]}.${ch?' Červeně je opravené, co mělo být jinak:':''}</p>${ch?`<ol class="pChyby">${chyby.map(j=>`<li>${esc(S[j].proc)}</li>`).join('')}</ol>`:''}</div></div>`;
+    Snd.zvonek(); Snd.pero();
+    hotovo(ch===0?'Paráda – celá písemka bez jediné chyby!':z<=2?'Skoro bez chyb! Projdi si červené opravy.':'Projdi si červené opravy a tahák – a zkus to znovu.',{bezOdmeny:true,tichy:true,cls:z<=2?'good':'bad'});
+    if(!DEMO) $('#pV').scrollIntoView({behavior:'smooth',block:'nearest'}); });
+};
+
+/* ---------- finále: žákovská knížka ---------- */
+function finale(){
+  cleanup(); const ex=st.ex, ch=st.chyby, idx=st.idx; let h=ch<=1?3:ch<=4?2:1; if(st.hvOverride) h=st.hvOverride;
+  const zn=st.znamka||({3:1,2:2,1:3})[h];
+  store.hv[ex.id]=Math.max(store.hv[ex.id]||0,h); if(st.znamka) store.zn[ex.id]=Math.min(store.zn[ex.id]||5,st.znamka); save(); updateHvezdy();
+  const dalsiEx=EX[idx+1], d=new Date(), datum=`${d.getDate()}. ${d.getMonth()+1}.`;
+  const kom=st.komentar||(zn===1?(ch===0?'Výborně, bez jediné chyby!':'Výborně, Lado!'):zn===2?'Chvalitebně – jen pár chybiček.':zn===3?'Dobře. Ještě to potrénuj!':'Nevadí – projdi si tahák a zkus to znovu.');
+  $('#finale').innerHTML=`<div class="fcard zk"><div class="zkHead">Žákovská knížka · Přírodověda</div>
+    <h2>Lada</h2><p class="fsub">${ex.akuz?`napsala <b>${esc(ex.akuz)}</b>`:`zvládla oddíl <b>${esc(ex.title)}</b>`}</p>
+    <table class="zkTab"><tr><th>Datum</th><th>Co</th><th>Známka</th></tr><tr><td>${datum}</td><td>${esc(ex.title)}${st.vysledek?`<br><small>${esc(st.vysledek)}</small>`:''}</td><td class="zkZn">${zn}</td></tr></table>
+    <div class="fhv">${[0,1,2].map(i=>`<span class="${i<h?'on':''}" style="animation-delay:${.3+i*.3}s">★</span>`).join('')}</div>
+    <p class="fch">${kom}</p>
+    <div class="fbtns">${dalsiEx?`<button class="dalsi" data-f="next">Další oddíl →</button>`:''}<button class="sek" data-f="again">Znovu</button><button class="sek" data-f="home">Domů</button></div></div>`;
+  $('#finale').hidden=false; Snd.fanfare(); if(zn<=2) FW.start(4500);
+}
+function zavriFinale(){ if($('#finale').hidden) return; $('#finale').hidden=true; FW.stop(); }
+$('#finale').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(!b) return; const f=b.dataset.f, idx=st?st.idx:0;
+  zavriFinale(); if(f==='next') startEx(idx+1); else if(f==='again') startEx(idx); else renderHome(); });
+
+/* ---------- tahák ---------- */
+function renderTahak(){
+  $('#tahakC').innerHTML=`<button class="zavri" id="tahakX" aria-label="Zavřít">✕</button><h2>Tahák – cesta potravy</h2>
+    <p class="pozn" style="margin-top:0">Trávení = rozložení potravy na živiny a jejich vstřebání do krve. Nestravitelné zbytky odcházejí z těla ven.</p>
+    <div class="tGrid"><div>${teloSVG({popisky:true,plne:true})}</div><div>
+    <h3>Co který orgán dělá</h3><table class="vs">${['dutina','hltan','jicen','zaludek','jatra','tenke','tluste','konecnik'].map(o=>`<tr><td><i style="background:${BARVA[o]}"></i>${NAZEV[o]}</td><td>${PRACE_K[o]}</td></tr>`).join('')}</table></div></div>
+    <h3>Cesta potravy</h3><p class="pozn" style="color:var(--ink);font-size:17px">ústní dutina → hltan → jícen → žaludek → tenké střevo → tlusté střevo → konečník <br><small>Játry potrava neprojde – jen vyplavují žluč do tenkého střeva.</small></p>
+    <h3>Co se přidává a co se vstřebává</h3><table class="vs">
+      <tr><td>přidává se</td><td><b>sliny</b> (ústní dutina) · <b>žaludeční kyseliny</b> (žaludek) · <b>žluč</b> (z jater do tenkého střeva)</td></tr>
+      <tr><td>do krve</td><td><b>živiny</b> (tenké střevo) · <b>voda</b> (tlusté střevo)</td></tr></table>
+    <p class="pozn">Podle sešitu (Cesta potravy naším tělem, str. 14) a Ladiny učebnice přírodovědy.</p>`;
+  $('#tahakX').addEventListener('click',()=>{ $('#tahak').hidden=true; });
+}
+
+/* ---------- ovládání ---------- */
+$('#home').addEventListener('click',e=>{ const b=e.target.closest('.exCard'); if(b) startEx(+b.dataset.i); if(e.target.closest('#tipTahak')) $('#tahak').hidden=false; });
+$('#back').addEventListener('click',()=>{ zavriFinale(); renderHome(); });
+$('#mute').addEventListener('click',()=>{ store.muted=!store.muted; Snd.muted=store.muted; save(); updateMute(); if(!store.muted){ Snd.init(); Snd.ok(); } });
+$('#tahakB').addEventListener('click',()=>{ $('#tahak').hidden=false; });
+$('#tahak').addEventListener('click',e=>{ if(e.target.id==='tahak') $('#tahak').hidden=true; });
+let rT=0; addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>{ if(FW.raf) FW.fit(); },150); });
+load(); updateMute(); renderTahak(); renderHome();
+addEventListener('load',ikony);
+
+/* ---------- test: ?test&demo=… ukáže konkrétní obrazovku ---------- */
+if(TEST){ const demo=new URLSearchParams(location.search).get('demo');
+  if(demo){ const s=document.createElement('style'); s.textContent='*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}'; document.head.appendChild(s); }
+  const ix=id=>EX.findIndex(e=>e.id===id), jdi=(id,i)=>{ startEx(ix(id)); if(i){ st.i=i; renderKrok(); } };
+  const vyplnTest=(spatne=[])=>{ const k=st.kroky[st.i]; let j=0; k.casti.forEach(p=>p.sloty.forEach(s=>{ $$(`#card [data-s="${j}"]`)[0].dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      const ok=[].concat(s.ok)[0], v=spatne.includes(j)?s.opts.find(o=>o!==ok):ok; [...$$('#banka .chip')].find(b=>b.dataset.v===v).click(); j++; })); };
+  setTimeout(()=>{
+    const m=demo&&demo.match(/^cesta(\d+)$/); if(m) jdi('a',+m[1]);
+    if(demo==='uvod') jdi('a');
+    if(demo==='cela') jdi('a',9);
+    if(demo==='slova') jdi('b');
+    if(demo==='slova2') jdi('b',1);
+    if(demo==='mapa') jdi('c');
+    if(demo==='ukaz') jdi('c',1);
+    if(demo==='popis'){ jdi('c',2); ['dutina','hltan','jicen'].forEach(o=>[...$$('#card .chip')].find(b=>b.dataset.o===o).click()); }
+    if(demo==='prace') jdi('d');
+    if(demo==='kdo') jdi('d',1);
+    if(demo==='latky') jdi('e');
+    if(demo==='latky2') jdi('e',2);
+    if(demo==='poradi'){ jdi('f'); ['ústní dutina','hltan','jícen'].forEach(t=>[...$$('#card .chip')].find(b=>b.textContent===t).click()); }
+    if(demo==='chytej') jdi('f',1);
+    if(demo==='deje') jdi('f',2);
+    if(demo==='noviny') jdi('g');
+    if(demo==='pravda') jdi('h');
+    if(demo==='zkusebni') jdi('i');
+    if(demo==='pisemka'){ jdi('j'); }
+    if(demo==='opraveno'){ jdi('j'); vyplnTest([1,6,9,16]); $('#odevzdat').click(); }
+    if(demo==='knizka'){ jdi('j'); vyplnTest([9]); $('#odevzdat').click(); finale(); }
+    if(demo==='fakta') jdi('k');
+    if(demo==='tahak') $('#tahak').hidden=false;
+  },300);
+  window.__cp={st:()=>st,startEx,dalsi,finale,renderKrok,R,EX,RT,NAZEV,ORG,vyplnTest};
+}
+</script>
+</body>
+</html>
