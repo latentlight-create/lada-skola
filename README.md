@@ -38,6 +38,22 @@ Vzhled: papír s tečkami, písma Fraunces, Nunito a Caveat, ikony Lucide, žák
 `?test&demo=uvod|cesta1…cesta8|cela|slova|slova2|mapa|ukaz|popis|prace|kdo|latky|latky2|poradi|chytej|deje|noviny|pravda|zkusebni|pisemka|opraveno|knizka|fakta|tahak`
 otevře danou obrazovku, `?test` zpřístupní `window.__cp`.
 
+## Národní obrození (`obrozeni/`)
+
+Vlastivěda: národní obrození a 19. století podle učebnice O životě Čechů v 19. století (str. 18–23), příprava na písemku.
+Oddíly: Vítej v 19. století (němčina na úřadech, kdo byli obrozenci, pravda/nesmysl), Ulice před divadlem (vlastní siluetová scéna –
+objevuj a najdi slova z obrázku v učebnici: cylindr, paraplíčko, kandelábr…), Slavní obrozenci (skutečné portréty na kartičkách,
+myšlenková mapa jako v učebnici, kdo jsem, dílo → autor), Slova, která se (ne)ujala (hvězdárna × prstobřinkoklap, obrozenecká dílna na
+vlastní slova), Pohádky, pověsti, přísloví (Němcová, Palacký, Aleš, Kopecký), Národ sobě (sbírka, základní kameny do základů divadla,
+noviny z let 1868 a 1881), Stroje místo rukou (začátek × konec století, tabulka stroje – průmysl – město s mapkou, česká výroba,
+chytání novinek), Telegraf pana Morse (rozlušti telegramy, telegrafní klíč – odvysílej SOS), Rakousko-Uhersko (mapa říše, 1867, 1918,
+časová osa), Zkoušení u tabule (otázky čte hlas, Lada odpovídá nahlas a sama se ohodnotí), Zkušební písemka, Písemka (oprava červenou
+propiskou a známka) a Zajímavosti navíc. Obrazárna se skutečnými obrazy a fotkami z Wikimedia Commons, mapa podle volné mapy
+Rakouska-Uherska z Commons. Vzhled: krémový papír, vínová a zlatá, písma Playfair Display, Nunito a Caveat, ikony Lucide,
+žákovská knížka na konci. Tahák se všemi obrozenci a pojmy.
+`?test&demo=uvod|scena|scena2|ukaz|osoby|mmapa|mmapa2|kdo|dilna|dilna2|prislovi|kameny|kameny2|noviny|predpo|tab|tab2|tab3|chytej|morse|morse2|klic|politika|ru|osa|osa2|zkouseni|zkouseni2|zkusebni|pisemka|opraveno|knizka|fakta|tahak|galerie|lightbox`
+otevře danou obrazovku (a další podle oddílů), `?test` zpřístupní `window.__cp`.
+
 ## Marie Terezie (`marie-terezie/`)
 
 Vlastivěda pro 5. třídu postavená na Ladině školním sešitu (učebnice s. 14–17, PS s. 10–11). Sešit je osnova, ne kopie:

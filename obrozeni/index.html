@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Obrození">
+<meta name="theme-color" content="#f4ecda">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Národní obrození</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{
+  --ink:#251d18; --muted:#6f655a; --paper:#fffcf4; --line:#e4d9c3; --dot:#dccfb2;
+  --zelena:#3f7d3a; --zelena2:#2c5a28; --cervena:#d3313a; --modra:#2858c2; --modra2:#1b3f93;
+  --vin:#8c1c2b; --vin2:#651320; --navy:#1f3a68; --navy2:#142848; --zlato:#b8892b; --zlato2:#8f6a1d; --sepia:#efe3c8;
+  --font:"Nunito","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif;
+  --head:"Playfair Display",Georgia,"Times New Roman",serif;
+  --ruka:"Caveat","Bradley Hand","Segoe Print",cursive;
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:var(--font);color:var(--ink);font-size:19px;line-height:1.4;
+  background-color:#f4ecda;background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);background-size:22px 22px;background-attachment:fixed;
+  -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0;-webkit-appearance:none;appearance:none}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.lic{width:1.15em;height:1.15em;stroke-width:1.9;vertical-align:-.2em;font-style:normal}
+.ik{display:inline-block;width:1.6em;height:1.1em;vertical-align:-.2em}
+
+#app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ttl{flex:1;min-width:0}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(26px,4vw,40px);line-height:1.08;margin:0}
+#sub{margin:4px 0 0;color:var(--muted);font-weight:700;font-size:clamp(15px,1.9vw,18px)}
+.topR{display:flex;align-items:center;gap:8px}
+.pill,.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 2px 6px rgba(60,40,20,.08);font-weight:900}
+.pill{padding:8px 14px;font-size:18px}
+.pill .hvz{color:var(--zlato)}
+.iconbtn{min-width:48px;height:48px;padding:0 14px;font-size:20px}
+.iconbtn:active{transform:translateY(1px)}
+.txtbtn span{font-size:16px;font-weight:800}
+@media (max-width:600px){.top{flex-wrap:wrap}.ttl{order:3;flex-basis:100%}.topR{margin-left:auto}.iconbtn{min-width:44px;height:44px;padding:0 10px}h1{font-size:28px}.txtbtn span{display:none}}
+
+/* domů */
+.titul{position:relative;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;margin:0 0 18px;box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px #d8c59c,0 8px 22px rgba(60,40,20,.08)}
+.titul .rok{font-family:var(--head);font-style:italic;font-weight:700;color:var(--zlato2);letter-spacing:.2em;font-size:15px}
+.titul h2{font-family:var(--head);font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1;margin:6px 0 4px;color:var(--vin)}
+.titul .orn{color:var(--zlato);font-size:22px;letter-spacing:.5em;margin:4px 0}
+.titul p{margin:6px auto 0;max-width:720px;font-weight:700;font-size:clamp(17px,2.1vw,20px);line-height:1.45}
+.ruka{font-family:var(--ruka);font-weight:700;color:var(--cervena)}
+.titul .ruka{font-size:1.4em;line-height:1;white-space:nowrap}
+.karty{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:720px){.karty{grid-template-columns:1fr 1fr}}
+.exCard{position:relative;display:flex;align-items:center;gap:14px;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:7px solid var(--c);border-radius:16px;padding:14px 14px 14px 16px;box-shadow:0 6px 18px rgba(60,40,20,.08);min-height:124px}
+.exCard:active{transform:translateY(2px)}
+.exCard .num{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-weight:900;font-size:17px;display:grid;place-items:center;font-family:var(--head)}
+.exCard .tx{flex:1;min-width:0}
+.exCard b{display:block;font-family:var(--head);font-weight:700;font-size:clamp(20px,2.4vw,23px);line-height:1.15}
+.exCard small{display:block;color:var(--muted);font-weight:700;font-size:15px;margin-top:4px;line-height:1.3}
+.exCard .hv{display:block;margin-top:6px;font-size:22px;color:var(--zlato);letter-spacing:2px}
+.hv .off{color:#e6dfcf}
+.exCard .mini{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 30%,#fff);overflow:hidden}
+.exCard .mini .lic{width:34px;height:34px;stroke-width:1.7}
+.exCard .mini img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:sepia(.25)}
+.exCard .mini.mfoto{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato)}
+.exCard .zn{position:absolute;top:-14px;right:-8px;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--cervena);display:grid;place-items:center;font-family:var(--ruka);font-weight:700;font-size:30px;line-height:1;color:var(--cervena);transform:rotate(-8deg)}
+.exCard.hotove::after{content:"✓";position:absolute;top:-11px;right:-9px;width:32px;height:32px;border-radius:50%;background:var(--zelena);color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px}
+.exCard.navic{border-left-style:dashed}
+.skup{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:8px 0 -4px;font-family:var(--head);font-style:italic;font-weight:700;color:var(--zlato2);font-size:18px}
+.skup::before,.skup::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#cdb98a,transparent)}
+.banner{margin-top:18px;background:#fff;border:2px dashed var(--cervena);border-radius:16px;padding:10px 18px;font-family:var(--ruka);font-weight:700;font-size:30px;color:var(--cervena);text-align:center;transform:rotate(-1deg)}
+.homeBtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.tipB{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-weight:800;font-size:17px}
+.tipB .lic{color:var(--vin)}
+
+/* cvičení */
+.exHead{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.dots i{width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #d8ccb2}
+.dots i.cur{background:#ffd84d;box-shadow:0 0 0 3px #fff;animation:tep 1s ease-in-out infinite alternate}
+.dots i.done{background:#bcd3b4}
+.dots i.ok{background:var(--zelena)}
+@keyframes tep{from{transform:scale(1)}to{transform:scale(1.25)}}
+.pocet{font-weight:900;color:var(--muted);font-size:17px;white-space:nowrap}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px #ece0c6,0 10px 30px rgba(60,40,20,.09)}
+.card.vjezd{animation:vjezd .35s cubic-bezier(.25,1.4,.5,1)}
+@keyframes vjezd{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.ukol{font-weight:800;font-size:clamp(19px,2.4vw,23px);line-height:1.3;margin-bottom:12px}
+.ukol small{display:block;color:var(--muted);font-weight:700;font-size:16px;margin-top:3px}
+.gap{display:inline-block;min-width:1.05em;text-align:center;border-bottom:3px solid #b9a98a;border-radius:6px 6px 0 0;line-height:1.15;margin:0 1px;color:var(--navy);font-weight:900}
+.gap.cur{background:#fff07a;border-color:#e0a800;animation:blik .9s ease-in-out infinite alternate}
+.gap.ok{background:#e6f3e4;border-color:var(--zelena)}
+@keyframes blik{from{background:#fff3a3}to{background:#ffe14d}}
+.fb{display:flex;align-items:center;gap:12px;min-height:2.6em;margin-top:16px;padding:10px 16px;border-radius:14px;font-weight:700;font-size:clamp(17px,2vw,20px);line-height:1.35;background:#f4efe4;color:var(--muted)}
+.fb:empty{background:transparent}
+.fb.good{background:#eaf4e8;color:#1f5a2a}
+.fb.bad{background:#fdeceb;color:#a1272e}
+.fb .fbt{flex:1}
+.chvala{font-family:var(--ruka);font-size:1.45em;color:var(--cervena);font-weight:700;line-height:1;margin-right:4px}
+.nav{display:flex;justify-content:flex-end;margin-top:14px;min-height:10px}
+.dalsi{display:inline-flex;align-items:center;gap:8px;background:var(--vin);color:#fff;font-weight:900;font-size:clamp(21px,2.6vw,26px);padding:13px 30px;border-radius:16px;box-shadow:0 5px 0 var(--vin2);animation:pulz 1.1s ease-in-out infinite alternate}
+.dalsi:active{transform:translateY(4px);box-shadow:0 1px 0 var(--vin2);animation:none}
+.dalsi:disabled{opacity:.5;animation:none}
+@keyframes pulz{from{transform:scale(1)}to{transform:scale(1.04)}}
+.sek{background:#fff;border:1px solid var(--line);font-weight:900;font-size:20px;padding:12px 22px;border-radius:14px;box-shadow:0 3px 0 var(--line)}
+.sek:active{transform:translateY(3px);box-shadow:none}
+.sek:disabled{opacity:.4}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+
+/* odměna: červená propiska */
+.znamka{flex:none;width:56px;height:56px;display:block;transform:rotate(-6deg);animation:razitko .45s cubic-bezier(.2,1.5,.4,1)}
+.znamka svg,.velkaZn svg{width:100%;height:100%;overflow:visible}
+.tah{fill:none;stroke:var(--cervena);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:tah .45s .05s ease-out forwards}
+.kruh{fill:none;stroke:var(--cervena);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150;animation:tah .55s ease-out forwards}
+.zn{font:700 40px var(--ruka);fill:var(--cervena)}
+@keyframes tah{to{stroke-dashoffset:0}}
+@keyframes razitko{0%{transform:scale(1.6) rotate(-14deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+
+/* fotky */
+.foto{position:relative;display:block;width:100%;padding:0;border-radius:10px;overflow:hidden;background:#eee3c8;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato),0 6px 14px rgba(0,0,0,.15)}
+.foto img{display:block;width:100%;max-height:240px;object-fit:cover;object-position:50% 20%}
+.foto .lupa{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;background:rgba(255,253,248,.92);display:grid;place-items:center;color:var(--ink);font-size:15px}
+.foto .lupa .lic{width:18px;height:18px}
+
+/* výklad + otázka */
+.pribeh{display:flex;gap:18px;align-items:center;background:#fffaf0;border:1px solid var(--line);border-left:5px solid var(--zlato);border-radius:14px;padding:14px 18px;margin:0 0 16px}
+.pribeh p{margin:0;font-weight:700;font-size:clamp(18px,2.3vw,22px);line-height:1.5}
+.pribeh p b{color:var(--vin)}
+.pribeh .pFoto{flex:none;width:clamp(130px,24vw,210px)}
+.pribeh .pFoto .foto img{max-height:260px}
+.pribeh .pFoto small{display:block;text-align:center;font-weight:800;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.25}
+.pribeh .pMapa{flex:none;width:clamp(240px,42%,420px)}
+.obrE{flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#f6ead0;color:var(--vin);font-size:38px}
+.obrE .lic{width:40px;height:40px;stroke-width:1.6}
+@media (max-width:600px){.pribeh{flex-direction:column;text-align:center}.pribeh .pFoto{width:min(220px,70%)}.pribeh .pMapa{width:100%}}
+.fakt{display:flex;gap:10px;align-items:flex-start;margin:-6px 0 16px;background:#f3f6fb;border-radius:12px;padding:10px 14px;font-weight:700;font-size:16.5px;line-height:1.45;color:#26324a}
+.fakt .lic{flex:none;color:var(--navy);margin-top:2px}
+.otq{font-size:clamp(20px,2.6vw,25px);margin:4px 0 12px}
+.otq small{margin:0 0 4px}
+.opts{display:grid;gap:12px}
+@media (min-width:760px){.opts{grid-template-columns:repeat(var(--n,3),1fr)}}
+.opts.jeden{grid-template-columns:1fr!important}
+.opt{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:900;font-size:clamp(18px,2.2vw,22px);line-height:1.25;box-shadow:0 3px 0 var(--line);min-height:64px}
+.opt:active{transform:translateY(3px);box-shadow:none}
+.opt:disabled{opacity:.35}
+.opt.spravne,.opt.spravne:disabled{background:var(--zelena);border-color:var(--zelena);color:#fff;box-shadow:0 3px 0 var(--zelena2);opacity:1}
+
+/* série */
+.srTop{display:flex;align-items:center;gap:12px;margin:4px 0 4px}
+.srTop .pocit{font-weight:900;color:var(--muted);font-size:17px;min-width:64px;margin:0;text-align:left}
+.srBar{flex:1;height:10px;border-radius:99px;background:#efe8da;overflow:hidden}
+.srBar i{display:block;height:100%;width:0;background:var(--zelena);border-radius:99px;transition:width .3s}
+.srQ{text-align:center;font-weight:800;font-size:clamp(25px,3.8vw,38px);line-height:1.4;margin:18px 0 22px;min-height:1.5em}
+.srQ.dlouha{font-size:clamp(21px,2.9vw,29px)}
+.srQ .srW{font-family:var(--head);font-weight:700}
+.srQ.pop,.mQ.pop{animation:vjezd .3s}
+.srFoto{width:min(240px,60%);margin:6px auto 0}
+.srOpts{display:flex;gap:clamp(10px,2vw,16px);justify-content:center;flex-wrap:wrap}
+.sro{min-width:min(240px,42%);padding:14px 20px;border-radius:16px;background:#fff;border:2.5px solid var(--k);color:var(--k);font-weight:900;font-size:clamp(21px,2.7vw,26px);box-shadow:0 5px 0 var(--k);line-height:1.25}
+.srOpts.dlouhe .sro{flex:1 1 100%;font-size:clamp(18px,2.2vw,21px);text-align:left}
+.sro:active{transform:translateY(4px);box-shadow:0 1px 0 var(--k)}
+.sro:disabled{opacity:.3}
+.sro.spravne,.sro.spravne:disabled{background:var(--zelena);border-color:var(--zelena);color:#fff;box-shadow:0 5px 0 var(--zelena2);opacity:1}
+.mQ{font-weight:800;font-size:clamp(20px,2.6vw,25px);line-height:1.35;margin:14px 0 14px}
+.mQ b{color:var(--vin)}
+/* portréty jako odpovědi */
+.porty{display:flex;gap:clamp(10px,2vw,18px);justify-content:center;flex-wrap:wrap}
+.port{width:min(200px,30%);background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 8px 12px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:2px}
+.port img{width:min(120px,100%);aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato);margin:4px 0 8px;filter:sepia(.2);background:#eee3c8}
+.port b{font-family:var(--head);font-size:clamp(16px,2vw,20px);font-weight:700;line-height:1.15;text-align:center}
+.port small{color:var(--muted);font-weight:700;font-size:14px}
+.port:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.port:disabled{opacity:.35}
+.port.spravne,.port.spravne:disabled{border-color:var(--zelena);background:#eaf4e8;box-shadow:0 4px 0 var(--zelena);opacity:1}
+@media (max-width:600px){.port{width:31%;padding:6px 4px 8px}.port small{display:none}}
+
+/* chipy */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#fff;border:2px solid #d6c8a8;border-radius:12px;padding:9px 14px;font-weight:800;font-size:clamp(17px,2.1vw,20px);box-shadow:0 3px 0 #d6c8a8;line-height:1.2}
+.chip:active{transform:translateY(3px);box-shadow:none}
+.chip:disabled{opacity:.3}
+.chip.pryc{visibility:hidden}
+.chip.vybrano{border-color:var(--navy);background:#eef2fa}
+.chips.dlouhe .chip{font-size:clamp(16px,1.9vw,18px);text-align:left}
+.banka{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:5;background:rgba(255,252,244,.97);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 -4px 18px rgba(60,40,20,.13);margin-top:12px}
+.banka{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
+.typ-mmapa .banka .chip.pryc{display:none}
+.banka .bT{display:block;text-align:center;font-weight:800;font-size:14px;color:var(--muted);margin:0 0 8px}
+@media (max-width:600px){.banka{padding:8px}.banka .chips{gap:6px}.banka .chip{padding:6px 10px;font-size:16px}}
+
+/* ulice 19. století */
+.scenaW{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato),0 8px 20px rgba(60,40,20,.15);margin:0 0 6px}
+.scena{display:block;width:100%;height:auto}
+.scena .hs{cursor:pointer}
+.scena .hit{fill:transparent}
+.scena .ring{fill:none;stroke:var(--zlato);stroke-width:3;stroke-dasharray:8 6;opacity:0}
+.scena.objev .hs:not(.ok) .ring{opacity:.9;animation:ringP 1.2s ease-in-out infinite alternate}
+.scena .hs.ok .ring{opacity:1;stroke-dasharray:none;stroke:#fff8e0;stroke-width:4;filter:drop-shadow(0 0 3px var(--zlato))}
+.scena .hs.zle .ring{opacity:1;stroke:var(--cervena);stroke-dasharray:none}
+@keyframes ringP{from{stroke-width:2.5;opacity:.45}to{stroke-width:4.5;opacity:1}}
+.scena .tag{opacity:0;pointer-events:none;transition:opacity .3s}
+.scena .hs.ok .tag{opacity:1}
+.scena .tag rect{fill:#fffaf0;stroke:var(--zlato);stroke-width:2}
+.scena .tag text{font:italic 700 21px var(--head);fill:var(--vin)}
+.slovoK{display:flex;gap:14px;align-items:flex-start;background:#fffaf0;border:1px solid var(--line);border-left:5px solid var(--vin);border-radius:12px;padding:10px 14px;margin-top:12px;min-height:64px}
+.slovoK b{font-family:var(--head);font-size:clamp(22px,3vw,28px);color:var(--vin)}
+.slovoK span{font-weight:700;font-size:clamp(17px,2vw,19px);line-height:1.4}
+
+/* časová osa */
+.osa{list-style:none;margin:0 0 16px;padding:0 0 0 8px;position:relative}
+.osa::before{content:"";position:absolute;left:44px;top:10px;bottom:10px;width:4px;border-radius:2px;background:linear-gradient(var(--zlato),var(--vin))}
+.osa li{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:4px 0}
+.osa .oR{flex:none;width:76px;height:42px;border-radius:21px;background:#fff;border:2px dashed #d0c09c;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:20px;color:var(--muted);position:relative;z-index:1}
+.osa .oT{flex:1;border:2px dashed #d8ccb2;border-radius:12px;padding:8px 12px;min-height:44px;font-weight:800;font-size:clamp(16px,2vw,19px);background:#fff;line-height:1.3}
+.osa li.cur .oT,.osa li.cur .oR{border-color:#e0a800;background:#fffbe0}
+.osa li.ok .oR{border-style:solid;border-color:var(--vin);background:var(--vin);color:#fff}
+.osa li.ok .oT{border-style:solid;border-color:#cfe0c8;background:#f2f8ef}
+
+/* myšlenková mapa */
+.mm{display:grid;gap:10px}
+.mmC{justify-self:center;background:var(--vin);color:#fff;font-family:var(--head);font-weight:800;font-size:clamp(22px,3vw,30px);padding:10px 26px;border-radius:14px;box-shadow:0 4px 0 var(--vin2);text-align:center;line-height:1.1}
+.mmV{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative;padding-top:18px}
+.mmV::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:14px;border:3px solid #cdb98a;border-bottom:0;border-radius:10px 10px 0 0}
+.mmK{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.mmH{display:flex;flex-direction:column;align-items:center;gap:6px;background:#f6ecd6;border:2px solid #d8c59c;border-radius:12px;padding:8px 6px;font-weight:800;font-size:15px;line-height:1.2;text-align:center;min-height:118px;justify-content:center}
+.mmH img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 18%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--zlato);filter:sepia(.2)}
+.mmH .lic{width:40px;height:40px;color:var(--zlato2)}
+.mmA{align-self:center;color:#b9a477;font-size:20px;line-height:1;margin:2px 0}
+.mmS{min-height:78px;border:2px dashed #cbbd9f;border-radius:12px;background:#fff;padding:6px 8px;font-family:var(--ruka);font-weight:700;font-size:22px;line-height:1.05;color:var(--navy);text-align:center}
+.mmS.cur{border-color:#e0a800;background:#fffbe0;animation:blik2 .9s ease-in-out infinite alternate}
+.mmS.ok{border-style:solid;border-color:#a9cf9a;background:#f2f8ef;color:var(--ink)}
+@keyframes blik2{from{box-shadow:0 0 0 0 rgba(224,168,0,.0)}to{box-shadow:0 0 0 4px rgba(224,168,0,.35)}}
+@media (max-width:700px){.mmV{grid-template-columns:1fr 1fr}.mmV::before{display:none}}
+
+/* obrozenecká dílna */
+.dil{display:grid;gap:12px}
+.dilVec{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.dilVec .vbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px;border-radius:14px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:800;font-size:16px;min-width:92px}
+.dilVec .vbtn .lic{width:34px;height:34px;color:var(--navy)}
+.dilVec .vbtn.on{border-color:var(--vin);background:#fbf0ef;box-shadow:0 3px 0 var(--vin)}
+.dilVec .vbtn.hot{opacity:.55}
+.dilVec .vbtn.hot::after{content:"✓";color:var(--zelena);font-weight:900}
+.dilRad{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.dilRad span{font-weight:800;color:var(--muted);font-size:15px;width:100%;text-align:center}
+.dilSlovo{text-align:center;font-family:var(--head);font-style:italic;font-weight:700;font-size:clamp(34px,6vw,54px);color:var(--vin);min-height:1.3em;line-height:1.2;word-break:break-word}
+.dilSlovo .pl{color:#c9b998}
+.slovnik{background:linear-gradient(#fbf3df,#f4e6c4);border:1px solid #d9c18a;border-radius:6px;padding:12px 18px;box-shadow:inset 0 0 0 4px #fbf3df,inset 0 0 0 5px #e3cf9c}
+.slovnik h4{margin:0 0 6px;font-family:var(--head);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--zlato2);text-align:center}
+.slovnik ol{margin:0;padding-left:22px;font-size:18px;font-weight:700;line-height:1.6}
+.slovnik ol i{font-family:var(--head);font-weight:700;color:var(--vin)}
+.slovnik .prazdny{color:var(--muted);font-weight:700;text-align:center;margin:4px 0}
+
+/* noviny + sešit přísloví */
+.noviny{background:#fbf6ea;border:1px solid #d6caa9;border-radius:6px;padding:14px 18px 18px;box-shadow:0 3px 10px rgba(60,40,20,.07);margin:4px 0 16px}
+.nMast{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px double #2b2b2b;padding-bottom:6px;margin-bottom:10px}
+.nMast span{font-family:var(--head);font-weight:800;font-size:clamp(24px,3.4vw,34px);letter-spacing:.02em}
+.nMast small{font-weight:800;color:var(--muted);font-size:14px}
+.nTit{font-family:var(--head);font-weight:800;font-size:clamp(22px,3vw,28px);margin:0 0 6px;line-height:1.15}
+.nTx{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,2.4vw,23px);line-height:1.6}
+.nTx .gap{min-width:6em;font-family:var(--ruka);font-size:1.25em;line-height:1.1}
+.noviny.sesit{background:#fffdf6 repeating-linear-gradient(transparent 0 37px,#d9e3ef 37px 38px);border-color:#dfe3ea;padding-left:46px;position:relative}
+.noviny.sesit::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f2a9ad}
+.noviny.sesit .nMast{border-bottom:0}
+.noviny.sesit .nMast span{font-family:var(--ruka);font-size:clamp(30px,4vw,40px);color:var(--navy)}
+.noviny.sesit .nTx{font-family:var(--ruka);font-size:clamp(30px,4.2vw,40px);line-height:1.3;color:#24324d}
+.noviny.sesit .nTx .gap{font-size:1em}
+
+/* základní kameny */
+.kamW{border-radius:14px;overflow:hidden;background:linear-gradient(#f7eedb,#ead8b0);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato);margin:0 0 12px}
+.kamW svg{display:block;width:100%;height:auto}
+.kamW .kmen{fill:#bdb09a;stroke:#9a8c74;stroke-width:2}
+.kamW .kslot{fill:#fff8e6;stroke:#c7b58c;stroke-width:2.5;stroke-dasharray:7 5}
+.kamW .kslot.cur{stroke:#e0a800;fill:#fffbe0}
+.kamW .kslot.ok{fill:#cbbfa6;stroke:#7d6f57;stroke-dasharray:none}
+.kamW .ktx{font:800 17px var(--font);fill:#3a3024;text-anchor:middle}
+.kamW .ndS{opacity:0;transition:opacity 1.2s}
+.kamW.hotovo .ndS{opacity:1}
+.kamW .padne{animation:padne .45s cubic-bezier(.4,1.6,.6,1)}
+@keyframes padne{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+
+/* před a po */
+.pp{display:grid;gap:12px}
+.ppR{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;text-align:left}
+.ppK{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;font-size:clamp(17px,2.1vw,20px);line-height:1.2;min-height:72px}
+.ppK small{display:block;font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.ppK .ppI{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#f6ead0;color:var(--zlato2)}
+.ppK .ppI .lic{width:28px;height:28px}.ppK .ppI .ik{width:38px;height:26px}
+.ppK.po{border-style:dashed;justify-content:center;color:var(--muted)}
+.ppK.po.otoc{border-style:solid;border-color:#a9cf9a;background:#f2f8ef;color:var(--ink);justify-content:flex-start;animation:vjezd .35s}
+.ppK.po.otoc .ppI{background:#e3efdc;color:var(--zelena2)}
+.ppS{align-self:center;color:var(--vin);font-size:26px;font-weight:900}
+@media (max-width:560px){.ppR{grid-template-columns:1fr}.ppS{justify-self:center;transform:rotate(90deg)}}
+
+/* tabulka průmysl */
+.tabW{display:grid;gap:14px}
+@media (min-width:800px){.tabW{grid-template-columns:1.5fr 1fr;align-items:start}}
+.tab{width:100%;border-collapse:separate;border-spacing:0 6px;font-weight:800;font-size:clamp(15px,1.9vw,18px)}
+.tab th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 6px}
+.tab td{background:#fff;border:1px solid var(--line);padding:6px 8px;line-height:1.25;vertical-align:middle}
+.tab td:first-child{border-radius:10px 0 0 10px;background:#f8f1e1}
+.tab td:last-child{border-radius:0 10px 10px 0}
+.tSl{display:block;width:100%;min-height:40px;border:2px dashed #cbbd9f;border-radius:10px;font-family:var(--ruka);font-weight:700;font-size:22px;line-height:1.05;color:var(--navy);padding:4px 6px}
+.tSl.cur{border-color:#e0a800;background:#fffbe0}
+.tSl.ok{border-style:solid;border-color:#a9cf9a;background:#f2f8ef;color:var(--ink)}
+.miniMapa{background:#fbf6ea;border-radius:12px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato);padding:6px}
+
+/* mapa Rakouska-Uherska */
+.ru{display:block;width:100%;height:auto}
+.ru .z{stroke:#fffaf0;stroke-width:1.1;stroke-linejoin:round;transition:fill .25s}
+.ru .z.r{fill:#e8c7b8}
+.ru .z.u{fill:#c9d7a6}
+.ru .z.cz{fill:#a690c6}
+.ru.jednob .z{fill:#e6d7bd}
+.ru.jednob .z.cz{fill:#e6d7bd}
+.ru .z.on{fill:#ffd84d!important}
+.ru .z.ok{fill:var(--zelena)!important}
+.ru .z.zle{fill:#f19a9f!important}
+.ru.klik .z{cursor:pointer}
+.ru .mPop{font:800 13px var(--font);fill:#3a2e24;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffaf0;stroke-width:3px}
+.ru .mPop.vel{font:italic 700 34px var(--head);letter-spacing:.2em;fill:#5b4636}
+.ru .mesto circle.dot{fill:var(--vin);stroke:#fff;stroke-width:2}
+.ru .mesto circle.hitM{fill:transparent;cursor:pointer}
+.ru .mesto text{font:800 14px var(--font);fill:var(--ink);paint-order:stroke;stroke:#fffaf0;stroke-width:3.5px}
+.ru .mesto.skryte{opacity:0}
+.ru .mesto.on circle.dot{fill:#ffd84d;stroke:var(--vin)}
+.ru .mesto.ok circle.dot{fill:var(--zelena)}
+.ru.bezPop .mPop,.ru.bezPop .mesto text{display:none}
+.ru .mesto.ok text{display:block!important}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:8px 0 0;font-weight:800;font-size:15px;color:var(--muted)}
+.legenda i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.mapaW{background:#f6efe0;border-radius:14px;padding:6px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato)}
+.dvoj{display:grid;gap:16px}
+@media (min-width:820px){.dvoj{grid-template-columns:1.25fr 1fr;align-items:start}}
+
+/* telegraf */
+.telegram{background:#f7efd9;border:1px solid #d8c59c;border-radius:4px;padding:12px 14px 14px;box-shadow:0 3px 10px rgba(60,40,20,.08);margin:0 0 12px;position:relative}
+.telegram::before{content:"TELEGRAM";position:absolute;top:8px;right:12px;font:800 12px var(--font);letter-spacing:.3em;color:#b49a63}
+.tgRad{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.tgP{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px;padding:8px 6px;border-radius:10px;background:#fffaf0;border:2px solid #e2d3ae}
+.tgP.cur{border-color:#e0a800;background:#fffbe0}
+.tgP.ok{border-color:#a9cf9a;background:#f2f8ef}
+.tgP.hraje{border-color:var(--vin)}
+.kod{display:flex;gap:4px;align-items:center;min-height:16px}
+.kod i{display:block;height:9px;border-radius:5px;background:var(--ink)}
+.kod i.t{width:9px}
+.kod i.c{width:26px}
+.abc .kod{gap:3px}.abc .kod i{height:7px}.abc .kod i.t{width:7px}.abc .kod i.c{width:16px}
+.tgL{font-family:var(--head);font-weight:800;font-size:30px;min-height:38px;line-height:1.2;color:var(--vin)}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.abc button{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 4px;box-shadow:0 2px 0 var(--line)}
+.abc button b{font-family:var(--head);font-size:22px;line-height:1}
+.abc button:active{transform:translateY(2px);box-shadow:none}
+.abc button.zle{border-color:var(--cervena);background:#fdeceb}
+.hrat{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-weight:900;font-size:18px;padding:10px 18px;border-radius:12px;box-shadow:0 4px 0 var(--navy2)}
+.hrat:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy2)}
+.klicW{display:grid;gap:14px;justify-items:center}
+.cil{font-weight:800;font-size:18px;text-align:center}
+.cil .kod{justify-content:center;display:inline-flex;margin:0 6px;vertical-align:middle}
+.paska{width:100%;min-height:64px;background:#fffaf0 repeating-linear-gradient(90deg,transparent 0 23px,#efe4c8 23px 24px);border:1px solid #d8c59c;border-radius:6px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.paska .zn1{display:flex;flex-direction:column;align-items:center;gap:4px}
+.paska .zn1 b{font-family:var(--head);font-size:24px;line-height:1;color:var(--vin)}
+.paska .rozp{opacity:.6}
+.klic{width:min(320px,80%);touch-action:none;-webkit-user-select:none;user-select:none}
+.klic svg{display:block;width:100%;height:auto}
+.klic .paka{transform-origin:62px 70px;transition:transform .06s}
+.klic.dole .paka{transform:rotate(4deg)}
+.klic.dole .jiskra2{opacity:1}
+.klic .jiskra2{opacity:0}
+.klicB{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.textOut{font-family:var(--head);font-weight:800;font-size:clamp(28px,5vw,40px);letter-spacing:.12em;min-height:1.3em;color:var(--navy)}
+
+/* zkoušení u tabule */
+.tabule{background:#2f4a3a;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.5px);background-size:14px 14px;border:10px solid #8a6a43;border-radius:10px;padding:18px 20px;color:#f4f1e6;box-shadow:inset 0 0 30px rgba(0,0,0,.35),0 8px 18px rgba(60,40,20,.2)}
+.tabule small{display:block;font-weight:800;color:#c9d8c9;font-size:15px;letter-spacing:.06em}
+.tabule .zq{font-family:var(--ruka);font-weight:700;font-size:clamp(30px,4.6vw,42px);line-height:1.15;margin:6px 0 2px}
+.zOdp{margin-top:14px;background:#fffaf0;border:1px solid var(--line);border-left:5px solid var(--zelena);border-radius:12px;padding:12px 16px;font-weight:700;font-size:clamp(18px,2.2vw,21px);line-height:1.45}
+.zOdp b{color:var(--vin)}
+.zBtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.zR{flex:1 1 180px;padding:12px 14px;border-radius:14px;font-weight:900;font-size:clamp(18px,2.2vw,21px);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.zR:active{transform:translateY(3px);box-shadow:none}
+.zR.u{background:var(--zelena)} .zR.p{background:#c98a12} .zR.n{background:var(--cervena)}
+.mluv{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 12px;font-weight:800;font-size:15px}
+
+/* písemka */
+.papir{position:relative;background:#fff;border:1px solid #dfe3ea;border-radius:6px;box-shadow:0 3px 10px rgba(40,40,60,.06);padding:12px 16px 16px 46px;margin:10px 0 16px}
+.papir::before{content:"";position:absolute;left:32px;top:0;bottom:0;width:2px;background:#f2a9ad}
+.pHead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-weight:800;font-size:15px;border-bottom:1px solid #e6eaf0;padding-bottom:6px;margin-bottom:6px}
+.pHead .ruka{font-size:26px;color:var(--modra);line-height:.8}
+.tNad{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:clamp(18px,2.2vw,21px);line-height:1.3;margin:16px 0 8px}
+.tNad small{color:var(--muted);font-weight:700}
+.tCis{flex:none;width:30px;height:30px;background:var(--vin);color:#fff;font-weight:900;display:grid;place-items:center;border-radius:4px;font-size:17px}
+.tRad{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tRad li{font-weight:700;font-size:clamp(17px,2.1vw,20px);line-height:1.5;padding:6px 0;border-bottom:1px solid #edf0f5}
+.tSlot{display:inline-block;min-width:7em;border-bottom:2.5px solid #9aa9c2;border-radius:6px 6px 0 0;font-family:var(--ruka);font-weight:700;font-size:1.4em;color:var(--modra);line-height:1.05;padding:0 8px;text-align:center;vertical-align:baseline}
+.tSlot.cur{background:#fff3a3;border-color:#e0a800}
+.tSlot.spr{border-color:#9cc9b0}
+.tSlot.spatne{border-color:var(--cervena)}
+.tSlot s{color:#7d8698;text-decoration-color:var(--cervena);text-decoration-thickness:3px;margin-right:6px}
+.tSlot .opr{color:var(--cervena)}
+.pStav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap;min-height:10px}
+.pStav span{font-weight:800;color:var(--muted)}
+.vysledek{display:flex;gap:18px;align-items:flex-start;margin-top:16px;background:#fffaf9;border:1px solid #f3d3d3;border-radius:16px;padding:14px 18px}
+.velkaZn{flex:none;width:92px;height:92px;transform:rotate(-6deg)}
+.vysledek h3{margin:4px 0 0;font-family:var(--head);font-size:24px}
+.vysledek p{margin:4px 0 0;font-weight:700}
+.pChyby{margin:6px 0 0;padding-left:22px;font-weight:700;font-size:17px;line-height:1.5}
+@media (max-width:600px){.vysledek{flex-direction:column;align-items:center;text-align:left}.papir{padding-left:30px}.papir::before{left:18px}}
+
+/* karty k otočení */
+.fakta{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.fk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 3px 0 var(--line);min-height:120px}
+.fk:active{transform:translateY(2px)}
+.fkIk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f6ead0;color:var(--vin)}
+.fkQ{font-family:var(--head);font-weight:700;font-size:clamp(19px,2.3vw,22px);line-height:1.2}
+.fkA{display:none;font-weight:700;font-size:16.5px;line-height:1.45;color:#3a3024}
+.fkA b{color:var(--vin)}
+.fkTap{font-weight:800;font-size:14px;color:var(--muted)}
+.fk.otoc{background:#fbf6e8;border-color:#d8c59c}
+.fk.otoc .fkA{display:block;animation:vjezd .3s}
+.fk.otoc .fkTap{display:none}
+.fk .fkImg{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 18%;border-radius:10px;filter:sepia(.2);background:#eee3c8}
+.fakta.osoby{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.fakta.osoby .fk{align-items:center;text-align:center}
+.fakta.osoby .fkA{text-align:left}
+.fakta.osoby .fkImg{aspect-ratio:1;width:min(150px,80%);border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--zlato)}
+.fk .kdo{font-weight:800;color:var(--muted);font-size:15px;margin-top:-4px}
+
+/* chytačka */
+.pocit{text-align:center;font-weight:900;font-size:22px;color:var(--zelena);margin:10px 0}
+.hriste{position:relative;height:clamp(300px,42vh,430px);border-radius:16px;overflow:hidden;background:linear-gradient(#fbf6ea,#efe2c3);border:1px solid var(--line);touch-action:none}
+.pad{position:absolute;left:0;top:0;display:flex;align-items:center;background:#fff;border:2px solid #d6c8a8;border-radius:14px;padding:8px 14px;box-shadow:0 4px 0 rgba(0,0,0,.06);will-change:transform}
+.pl{font-weight:900;font-size:clamp(19px,2.4vw,24px);white-space:nowrap}
+.pad.chycen{animation:chycen .4s forwards;background:#eaf4e8;border-color:var(--zelena)}
+.pad.spatne{animation:spatne .45s forwards;background:#fdeceb;border-color:var(--cervena)}
+.pad.pryc{transition:opacity .3s;opacity:0}
+@keyframes chycen{to{scale:1.4;opacity:0}}
+@keyframes spatne{30%{rotate:-10deg}60%{rotate:10deg}100%{opacity:0}}
+
+/* efekty */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+.jiskra{position:fixed;width:10px;height:10px;border-radius:50%}
+#fw{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+
+/* žákovská knížka, tahák, obrazárna */
+.ovl{position:fixed;inset:0;z-index:50;background:rgba(30,22,12,.48);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(env(safe-area-inset-top) + 20px) 16px 30px}
+.fcard,.tcard{position:relative;background:var(--paper);border-radius:22px;padding:22px 26px 24px;max-width:600px;width:100%;box-shadow:0 14px 40px rgba(0,0,0,.25);animation:vyskoc .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes vyskoc{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.zavri{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:#f1ebde;font-weight:900;font-size:22px;z-index:2}
+.zk{background:#f4f8fd;border:1px solid #c9d6ea;text-align:center;padding:0 0 22px;overflow:hidden}
+.zkHead{background:var(--modra2);color:#fff;font-family:var(--head);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px;padding:12px 16px}
+.zk h2{font-family:var(--head);font-size:clamp(34px,5.5vw,48px);margin:16px 0 0;line-height:1.05}
+.zk .fsub{margin:2px 16px 0;color:var(--muted);font-weight:800}
+.zkTab{width:calc(100% - 40px);margin:16px auto 6px;border-collapse:collapse;background:#fff;font-weight:700;font-size:16px}
+.zkTab th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:6px 8px;border:1px solid #c9d6ea;background:#eaf0f9}
+.zkTab td{padding:8px;border:1px solid #c9d6ea;vertical-align:middle;line-height:1.3}
+.zkTab td small{color:var(--muted);font-size:14px}
+.zkTab .zkZn{font-family:var(--ruka);font-size:58px;line-height:1;color:var(--cervena);font-weight:700;width:96px}
+.fhv{font-size:50px;line-height:1;margin:10px 0 2px;letter-spacing:6px}
+.fhv span{color:#dfe3ea;display:inline-block}
+.fhv span.on{color:#d9a21b;animation:hvezda .55s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes hvezda{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+.fch{font-family:var(--ruka);font-size:32px;color:var(--cervena);font-weight:700;margin:6px 20px 16px;line-height:1.1}
+.fbtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
+.fbtns .dalsi{font-size:22px;padding:12px 24px}
+.tcard{text-align:left;max-width:860px}
+.tcard h2{margin:0 0 4px;font-family:var(--head);font-size:30px;color:var(--vin)}
+.tcard h3{margin:18px 0 6px;font-family:var(--head);font-size:21px;color:var(--navy)}
+.vs{width:100%;border-collapse:collapse;font-size:16px;font-weight:700}
+.vs td{padding:6px 8px;border-bottom:1px solid #ece4d2;vertical-align:top;line-height:1.4}
+.vs td:first-child{font-weight:900;color:var(--vin);white-space:nowrap}
+.vs img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 18%;vertical-align:middle;margin-right:8px;filter:sepia(.2)}
+.pozn{color:var(--muted);font-weight:700;font-size:15px;margin:10px 0 0}
+.gcard{max-width:900px}
+.gsub{margin:0 0 14px;color:var(--muted);font-weight:700}
+.galGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.gal{margin:0}
+.gal .foto img{aspect-ratio:4/5;max-height:none}
+.gal figcaption{margin-top:8px;font-weight:800;font-size:15px;text-align:center}
+.lb{background:rgba(12,10,8,.88);align-items:center}
+.lbFig{position:relative;margin:0;max-width:min(960px,100%);text-align:center}
+.lbFig img{max-width:100%;max-height:68vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#222}
+.lbFig figcaption{color:#f5eedd;margin-top:12px;display:flex;flex-direction:column;gap:4px;font-weight:700}
+.lbFig figcaption b{font-family:var(--head);font-size:24px}
+.lbFig figcaption small{color:#bfb5a0;font-weight:600}
+.lbFig .zavri{top:-14px;right:-6px;background:#fffdf8}
+@media (prefers-reduced-motion:reduce){.dalsi,.gap.cur,.dots i.cur,.scena .ring,.mmS.cur{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button id="back" class="iconbtn" hidden aria-label="Zpět domů">← Domů</button>
+    <div class="ttl"><h1 id="h1">Národní obrození</h1><p id="sub"></p></div>
+    <div class="topR">
+      <span class="pill" title="Hvězdičky"><span class="hvz">★</span> <b id="hvezdy">0</b></span>
+      <button id="galB" class="iconbtn txtbtn" aria-label="Obrazárna"><i data-lucide="images" class="lic">🖼️</i><span>Obrazárna</span></button>
+      <button id="tahakB" class="iconbtn txtbtn" aria-label="Tahák"><i data-lucide="book-open" class="lic">📖</i><span>Tahák</span></button>
+      <button id="mute" class="iconbtn" aria-label="Zvuk">🔊</button>
+    </div>
+  </header>
+  <main id="home"></main>
+  <main id="ex" hidden>
+    <div class="exHead"><div class="dots" id="dots"></div><span class="pocet" id="pocet"></span></div>
+    <section class="card" id="card"></section>
+  </main>
+</div>
+
+<canvas id="fw" hidden></canvas>
+<div id="fx"></div>
+<div id="finale" class="ovl" hidden></div>
+<div id="tahak" class="ovl" hidden><div class="tcard" id="tahakC"></div></div>
+<div id="galerie" class="ovl" hidden><div class="tcard gcard"><button class="zavri" id="galX" aria-label="Zavřít">✕</button>
+  <h2>Obrazárna</h2><p class="gsub">Skutečné portréty, obrazy a fotky k národnímu obrození. Ťukni na obrázek a zvětší se.</p><div class="galGrid" id="galGrid"></div>
+  <p class="pozn">Obrázky jsou z Wikimedia Commons – u každého je autor a licence.</p></div></div>
+<div id="lightbox" class="ovl lb" hidden><figure class="lbFig"><button class="zavri" id="lbX" aria-label="Zavřít">✕</button><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const TEST=/[?&]test\b/.test(location.search), DEMO=TEST&&/[?&]demo=/.test(location.search);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bezTagu=t=>String(t).replace(/<[^>]+>/g,'');
+
+/* ---------- zvuky ---------- */
+const Snd={ctx:null,muted:false,hold:null,
+  init(){ if(!this.ctx){ try{ this.ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(this.ctx&&this.ctx.state==='suspended') this.ctx.resume().catch(()=>{}); },
+  tone(f,dur,o={}){ if(!this.ctx||this.muted) return; const c=this.ctx,t=c.currentTime+(o.at||0),os=c.createOscillator(),g=c.createGain(); os.type=o.type||'sine'; os.frequency.setValueAtTime(f,t); if(o.slide) os.frequency.exponentialRampToValueAtTime(o.slide,t+dur); g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(o.vol||0.12,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); os.connect(g).connect(c.destination); os.start(t); os.stop(t+dur+0.05); },
+  noise(dur,o={}){ if(!this.ctx||this.muted) return; const c=this.ctx,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.5); const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type=o.type||'highpass'; f.frequency.value=o.f||1800; const g=c.createGain(); g.gain.value=o.vol||.15; s.connect(f).connect(g).connect(c.destination); s.start(c.currentTime+(o.at||0)); },
+  tick(){ this.tone(880,.06,{type:'triangle',vol:.08}); },
+  ok(){ this.tone(660,.09,{type:'triangle',vol:.1}); this.tone(990,.16,{type:'triangle',vol:.08,at:.07}); },
+  ding(){ [[784,0],[988,.08],[1319,.16]].forEach(([f,d])=>this.tone(f,.24,{type:'triangle',vol:.09,at:d})); },
+  buzz(){ this.tone(170,.22,{type:'sawtooth',vol:.05,slide:110}); },
+  fanfare(){ [[523,0],[659,.12],[784,.24],[1047,.36],[784,.52],[1047,.64]].forEach(([f,d])=>this.tone(f,.3,{type:'triangle',vol:.09,at:d})); },
+  pop(){ this.tone(140,.25,{vol:.07,slide:60}); this.noise(.22,{type:'lowpass',f:1300,vol:.09}); },
+  pero(){ this.noise(.07,{f:3200,vol:.12}); this.noise(.09,{f:2600,vol:.1,at:.08}); },
+  zvonek(){ [[1568,0],[1319,.16],[1568,.32],[1319,.48]].forEach(([f,d])=>this.tone(f,.22,{type:'triangle',vol:.07,at:d})); },
+  bum(){ this.tone(90,.3,{vol:.12,slide:50}); this.noise(.25,{type:'lowpass',f:600,vol:.14}); },
+  kopyta(){ [0,.13,.32,.45].forEach(d=>this.noise(.05,{type:'bandpass',f:900,vol:.12,at:d})); },
+  zapnout(){ if(!this.ctx||this.muted||this.hold) return; const c=this.ctx,os=c.createOscillator(),g=c.createGain(); os.type='sine'; os.frequency.value=680; g.gain.setValueAtTime(0.0001,c.currentTime); g.gain.linearRampToValueAtTime(.11,c.currentTime+.01); os.connect(g).connect(c.destination); os.start(); this.hold={os,g}; },
+  vypnout(){ if(!this.hold) return; const {os,g}=this.hold, c=this.ctx; g.gain.cancelScheduledValues(c.currentTime); g.gain.setValueAtTime(g.gain.value,c.currentTime); g.gain.linearRampToValueAtTime(0.0001,c.currentTime+.02); os.stop(c.currentTime+.04); this.hold=null; }
+};
+document.addEventListener('pointerdown',()=>Snd.init(),{passive:true});
+
+/* ikony: 'i:název|náhradní emoji' → ikona Lucide; 'svg:klíč' → vlastní kresba */
+function ikona(x){ if(typeof x==='string'&&x.startsWith('i:')){ const [n,f]=x.slice(2).split('|'); return `<i data-lucide="${n}" class="lic">${f||''}</i>`; } if(typeof x==='string'&&x.startsWith('svg:')) return VLASTNI[x.slice(4)]||''; return x||''; }
+function ikony(){ try{ if(window.lucide) lucide.createIcons(); }catch(e){} }
+const VLASTNI={
+  kocar:'<svg class="ik" viewBox="0 0 48 32" aria-hidden="true"><path fill="currentColor" d="M5 7h17c3 0 4 2 4 5v8H6c-3 0-4-3-3-7 0-3 1-6 2-6z"/><path fill="currentColor" d="M5 7c1-5 8-6 12-4-2 1-1 3 0 4z"/><path fill="currentColor" d="M27 19h11l2-4 2-7 3-1 2 3-2 2-2 7-1 5h-2l-1-4H29z"/><circle cx="10" cy="24" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="23" cy="26" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>'
+};
+
+/* ---------- odměna: červená propiska ---------- */
+const POCHVALY=['Výborně!','Správně!','Paráda!','Přesně tak!','Skvěle!','Tak je to!','Bravo!'];
+const FAJFKA='<svg viewBox="0 0 60 60" aria-hidden="true"><path class="tah" d="M10 32 L24 46 L52 12"/></svg>';
+const ZN_SVG=z=>`<svg viewBox="0 0 60 60" aria-hidden="true"><ellipse class="kruh" cx="30" cy="31" rx="24" ry="22"/><text x="30" y="45" text-anchor="middle" class="zn">${z}</text></svg>`;
+function odmena(){ const f=$('#fb'); if(!f) return; const cista=st&&st.ck===0;
+  f.insertAdjacentHTML('afterbegin',`<span class="znamka">${cista?ZN_SVG(1):FAJFKA}</span>`);
+  const tx=f.querySelector('.fbt'); if(tx) tx.insertAdjacentHTML('afterbegin',`<b class="chvala">${cista&&Math.random()<.3?'Jednička!':pick(POCHVALY)}</b> `);
+  Snd.pero(); }
+
+/* ---------- efekty ---------- */
+function jiskry(el,n=10){ const r=el.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, fx=$('#fx'); const B=['#d3313a','#3f7d3a','#e0b23b','#1f3a68','#8c1c2b'];
+  for(let i=0;i<n;i++){ const s=document.createElement('i'); s.className='jiskra'; s.style.background=B[i%B.length]; s.style.left=(x-5)+'px'; s.style.top=(y-5)+'px'; fx.appendChild(s);
+    const a=Math.random()*Math.PI*2, d=40+Math.random()*55;
+    if(s.animate) s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`,opacity:0}],{duration:600+Math.random()*250,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});
+    setTimeout(()=>s.remove(),900); } }
+function shake(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+const FW={cv:null,cx:null,raf:0,end:0,rk:[],pt:[],W:0,H:0,
+  start(ms){ this.cv=$('#fw'); this.cx=this.cv.getContext('2d'); this.cv.hidden=false; this.fit(); this.end=performance.now()+ms; if(!this.raf) this.raf=requestAnimationFrame(t=>this.loop(t)); },
+  fit(){ if(!this.cv) return; const d=Math.min(2,window.devicePixelRatio||1); this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.cx.setTransform(d,0,0,d,0,0); },
+  stop(){ this.end=0; this.rk=[]; this.pt=[]; },
+  loop(t){ const c=this.cx,W=this.W,H=this.H;
+    if(t<this.end&&Math.random()<.065) this.rk.push({x:W*(.12+Math.random()*.76),y:H,vx:(Math.random()-.5)*1.6,vy:-(H*.012+Math.random()*H*.006),h:pick([355,120,45,200,280])});
+    c.clearRect(0,0,W,H);
+    for(const r of this.rk){ r.x+=r.vx; r.y+=r.vy; r.vy+=H*.00018; c.fillStyle=`hsl(${r.h},90%,58%)`; c.beginPath(); c.arc(r.x,r.y,3.2,0,7); c.fill(); if(r.vy>=-1){ r.dead=1; this.boom(r); } }
+    this.rk=this.rk.filter(r=>!r.dead);
+    c.lineWidth=3.6; c.lineCap='round';
+    for(const p of this.pt){ const px=p.x,py=p.y; p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy=p.vy*.985+.06; p.a-=p.d; c.strokeStyle=`hsla(${p.h},90%,${p.l}%,${Math.max(0,p.a)})`; c.beginPath(); c.moveTo(px,py); c.lineTo(p.x,p.y); c.stroke(); }
+    this.pt=this.pt.filter(p=>p.a>0);
+    if(t<this.end||this.rk.length||this.pt.length) this.raf=requestAnimationFrame(t2=>this.loop(t2)); else { this.raf=0; c.clearRect(0,0,W,H); this.cv.hidden=true; } },
+  boom(r){ const n=48+Math.floor(Math.random()*26), sp=2.2+Math.random()*2.6, h2=(r.h+40+Math.random()*90)%360;
+    for(let i=0;i<n;i++){ const a=Math.PI*2*i/n, s=sp*(.55+Math.random()*.6); this.pt.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,d:.011+Math.random()*.01,h:i%3?r.h:h2,l:48+Math.random()*16}); }
+    Snd.pop(); }
+};
+
+/* =====================================================================
+   OBRAZY z Wikimedia Commons (autor a licence u každého)
+   ===================================================================== */
+const WM='https://upload.wikimedia.org/wikipedia/commons/';
+const wm=(cesta,o={})=>{ const f=cesta.split('/').pop(); const orig=`${WM}${cesta}`; return {th:o.mala?orig:`${WM}thumb/${cesta}/500px-${f}`, big:o.mala||o.stredni?orig:`${WM}thumb/${cesta}/960px-${f}`}; };
+const OBRAZY={
+  jungmann:{...wm('9/9f/Anton%C3%ADn_Machek_-_Portrait_of_Josef_Jungmann.jpg'),t:'Josef Jungmann',p:'Jazykovědec, který napsal velký Česko-německý slovník. Portrét je z roku 1833.',k:'Antonín Machek, 1833 · Wikimedia Commons, CC BY-SA 4.0'},
+  tyl:{...wm('4/46/Josef_Kajetan_Tyl_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album.jpg'),t:'Josef Kajetán Tyl',p:'Spisovatel a divadelník. V jeho hře Fidlovačka poprvé zazněla píseň Kde domov můj.',k:'Jan Vilímek, České album (1890) · volné dílo'},
+  nemcova:{...wm('3/39/Bo%C5%BEena_N%C4%9Bmcov%C3%A1_%E2%80%93_Jan_Vil%C3%ADmek_%E2%80%93_%C4%8Cesk%C3%A9_album_%28cropped%29.jpg'),t:'Božena Němcová',p:'Spisovatelka, která sbírala pohádky na venkově a napsala Babičku.',k:'Jan Vilímek, České album (1890) · volné dílo'},
+  palacky:{...wm('5/56/Jan_Vil%C3%ADmek_-_Franti%C5%A1ek_Palack%C3%BD_2.jpg'),t:'František Palacký',p:'Historik, který napsal nejrozsáhlejší dílo o naší minulosti. Říká se mu „otec národa“.',k:'Jan Vilímek, 90. léta 19. století · volné dílo'},
+  ales:{...wm('e/e7/Mikol%C3%A1%C5%A1_Ale%C5%A1_%28Schumpeter%2C_1913%29%2C_cropped.jpg'),t:'Mikoláš Aleš',p:'Malíř vlasteneckých obrazů ze slavných českých dějin.',k:'foto Jan Schumpeter, 1913 · volné dílo'},
+  kopecky:{...wm('8/89/Mat%C4%9Bj_Kopeck%C3%BD.jpg',{mala:true}),t:'Matěj Kopecký',p:'Loutkář, který hrál česky – a jeho slavnou postavičkou byl Kašpárek. Nakreslil ho Mikoláš Aleš.',k:'kresba Mikoláše Alše · volné dílo'},
+  morse:{...wm('6/60/Samuel_Morse_portrait.jpg'),t:'Samuel Morse',p:'Americký vynálezce telegrafu a Morseovy abecedy z teček a čárek.',k:'foto Mathew Brady, kolem 1860 · volné dílo'},
+  fj:{...wm('3/3d/Franz_Joseph_I_of_Austria.1910_%28cropped%29.jpg'),t:'Císař František Josef I.',p:'Vládl skoro 68 let (1848–1916). Roku 1867 z říše udělal Rakousko-Uhersko. Tady je mu už 80 let.',k:'foto Carl Pietzner, 1910 · volné dílo'},
+  koruna:{...wm('f/f1/Kr%C3%B6nung_Franz_Joseph_zum_K%C3%B6nig_von_Ungarn_1867.jpg'),t:'Korunovace v Budapešti, 1867',p:'František Josef se nechal korunovat uherským králem – tak vzniklo Rakousko-Uhersko. Českým králem se korunovat nenechal.',k:'Bauer st., kolem 1867 · volné dílo'},
+  nd:{...wm('4/4a/N%C3%A1rodn%C3%AD_divadlo_ze_St%C5%99eleck%C3%A9ho_ostrova.jpg'),t:'Národní divadlo',p:'Divadlo, které si národ postavil ze sbírky. Nad jevištěm je nápis „Národ sobě“.',k:'foto Lynx1211, 2016 · Wikimedia Commons, CC BY-SA 4.0',pos:'50% 50%'},
+  pozar:{...wm('4/4d/National_Theater_fire%2C_1881.jpg'),t:'Požár Národního divadla, 1881',p:'Jen dva měsíce po otevření divadlo vyhořelo. Lidé hned začali sbírat peníze znovu – a za dva roky stálo nové.',k:'neznámý ilustrátor, srpen 1881 · volné dílo',pos:'50% 50%'},
+  muzeum:{...wm('4/4f/Praha_N%C3%A1rodn%C3%AD_muzeum_1.jpg'),t:'Národní muzeum',p:'Národní muzeum bylo založeno roku 1818. Tahle velká budova na Václavském náměstí je z roku 1891.',k:'foto VitVit, 2018 · Wikimedia Commons, CC BY-SA 4.0',pos:'50% 50%'},
+  zizka:{...wm('b/bf/Mikol%C3%A1%C5%A1_Ale%C5%A1_%E2%80%93_Jan_%C5%BDi%C5%BEka_%E2%80%93_1908.jpg',{stredni:true}),t:'Jan Žižka od Mikoláše Alše',p:'Slavný husitský vojevůdce z 15. století. Obrozencům připomínal, že Češi mají statečné a slavné dějiny.',k:'Mikoláš Aleš, 1908 · volné dílo'},
+  slovnik:{...wm('1/11/Slovn%C3%ADk_%C4%8Desko-n%C4%9Bmeck%C3%BD_Josefa_Jungmanna%2C_1._d%C3%ADl_%281835%29.jpg'),t:'Jungmannův slovník',p:'První díl Česko-německého slovníku. Celý slovník měl pět dílů a asi 120 tisíc slov.',k:'1835 · volné dílo'},
+  babicka:{...wm('e/e2/Babi%C4%8Dka_%281855%29.jpg'),t:'Babička – první vydání',p:'Nejslavnější kniha Boženy Němcové vyšla roku 1855.',k:'1855 · volné dílo'},
+  fidlovacka:{...wm('8/87/A._V._Hrska_Fidlova%C4%8Dka.jpg'),t:'Fidlovačka – plakát',p:'Plakát k Tylově hře Fidlovačka s hudbou Františka Škroupa (k představení v roce 1917).',k:'Alexandr V. Hrska, 1917 · volné dílo'},
+  hymna:{...wm('a/ad/Skroup-Anthem.jpg',{stredni:true}),t:'Kde domov můj – noty',p:'Píseň z Fidlovačky. Slova napsal J. K. Tyl, hudbu František Škroup. Dnes je to česká hymna.',k:'volné dílo',pos:'50% 50%'},
+  viadukt:{...wm('a/a9/Karl%C3%ADnsk%C3%BD_viadukt.gif',{stredni:true}),t:'Železnice v Praze',p:'Parní vlak na viaduktu v Praze v polovině 19. století – takové obrázky jsou i v učebnici.',k:'neznámý autor, polovina 19. století · volné dílo',pos:'50% 50%'},
+  rip:{...wm('b/bb/Hora_Rip_02.jpg'),t:'Hora Říp',p:'Odsud podle pověsti praotec Čech uviděl novou zemi. Kámen z Řípu leží v základech Národního divadla.',k:'foto Vlastovka.info · Wikimedia Commons, CC BY-SA 3.0',pos:'50% 50%'},
+  telegraf:{...wm('8/80/Morse_apparatus_and_alphabet_LCCN2006691784.jpg'),t:'Morseův telegraf a abeceda',p:'Telegrafní přístroj a Morseova abeceda – každé písmeno má své tečky a čárky.',k:'Edward H. Knight, 1877 · volné dílo'},
+  dobrovsky:{...wm('2/29/Portrait_of_Josef_Dobrovsk%C3%BD.jpg'),t:'Josef Dobrovský',p:'Jeden z prvních obrozenců. O češtině psal ještě německy a latinsky – česky se psát učené knihy tehdy nedaly.',k:'František Tkadlík · Wikimedia Commons, CC BY-SA 4.0'},
+};
+function fotoHTML(key,cls){ const o=OBRAZY[key]; if(!o) return ''; return `<button class="foto ${cls||''}" data-foto="${key}" aria-label="Zvětšit obrázek: ${esc(o.t)}"><img src="${o.th}" alt="${esc(o.t)}" loading="lazy"${o.pos?` style="object-position:${o.pos}"`:''}><span class="lupa">${ikona('i:zoom-in|🔍')}</span></button>`; }
+function ukazFoto(key){ const o=OBRAZY[key]; if(!o) return; const img=$('#lbImg'); img.src=o.big; img.alt=o.t;
+  $('#lbCap').innerHTML=`<b>${esc(o.t)}</b><span>${esc(o.p)}</span><small>${esc(o.k)}</small>`; $('#lightbox').hidden=false; ikony(); }
+function renderGalerie(){ $('#galGrid').innerHTML=Object.entries(OBRAZY).map(([k,o])=>`<figure class="gal">${fotoHTML(k)}<figcaption>${esc(o.t)}</figcaption></figure>`).join(''); ikony(); }
+document.addEventListener('click',e=>{ const f=e.target.closest('[data-foto]'); if(f){ e.stopPropagation(); Snd.tick(); ukazFoto(f.dataset.foto); } },true);
+
+/* =====================================================================
+   ULICE V 19. STOLETÍ (vlastní kresba – siluety)
+   ===================================================================== */
+const SLOVA19={
+  cylindr:['cylindr','vysoký pánský klobouk ve tvaru válce'],
+  paraplicko:['paraplíčko','malý deštník – dámy ho nosily hlavně proti slunci (slunečník)'],
+  kandelabr:['kandelábr','ozdobný sloup pouliční lampy'],
+  lucerna:['lucerna','lampa (svítilna) nahoře na kandelábru – večer se v ní rozsvítil plyn'],
+  bulvar:['bulvár','široká ulice se stromořadím, kde se lidé procházejí'],
+  kocar:['kočár','vůz tažený koňmi – tehdejší „taxík“'],
+  par:['špacírovat, korzovat','procházet se; korzovat = procházet se po korzu (promenádě), aby lidé viděli a byli viděni'],
+  divadlo:['Národní divadlo','v pozadí – otevřené roku 1881, postavené ze sbírky celého národa'],
+};
+const HS=[ // [klíč, střed, poloměry, popisek]
+  ['divadlo',[460,172],[150,72],[460,64]],
+  ['bulvar',[524,290],[48,58],[524,222]],
+  ['par',[262,344],[100,92],[262,440]],
+  ['kocar',[680,292],[112,54],[640,226]],
+  ['kandelabr',[90,302],[24,128],[90,366]],
+  ['lucerna',[90,116],[30,38],[90,60]],
+  ['cylindr',[210,214],[28,26],[210,180]],
+  ['paraplicko',[352,140],[58,28],[352,94]],
+];
+function scenaSVG(cls=''){
+  const I='#2b2420';
+  const strom=(x,s=1)=>`<rect x="${x-4}" y="${306-46*s}" width="8" height="${46*s}"/><circle cx="${x}" cy="${306-72*s}" r="${28*s}"/><circle cx="${x-19*s}" cy="${306-56*s}" r="${20*s}"/><circle cx="${x+19*s}" cy="${306-56*s}" r="${20*s}"/>`;
+  const paprsky=(cx,cy,r)=>[0,1,2,3,4,5,6,7].map(i=>{ const a=i*Math.PI/4; return `<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(a)*r).toFixed(1)}" y2="${(cy+Math.sin(a)*r).toFixed(1)}"/>`; }).join('');
+  const tag=(t,[x,y])=>{ const w=Math.max(70,t.length*11.5+22); return `<g class="tag"><rect x="${x-w/2}" y="${y-17}" width="${w}" height="32" rx="8"/><text x="${x}" y="${y+6}" text-anchor="middle">${esc(t)}</text></g>`; };
+  return `<svg class="scena ${cls}" viewBox="0 0 800 450" role="img" aria-label="Ulice v 19. století před Národním divadlem">
+  <defs><linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8efdc"/><stop offset="1" stop-color="#ead6ae"/></linearGradient>
+    <radialGradient id="zar"><stop offset="0" stop-color="#fff3bf" stop-opacity=".95"/><stop offset="1" stop-color="#fff3bf" stop-opacity="0"/></radialGradient></defs>
+  <rect width="800" height="450" fill="url(#nebe)"/>
+  <g fill="#cdb894">
+    <rect x="286" y="196" width="58" height="114"/><rect x="576" y="196" width="66" height="114"/>
+    <rect x="330" y="166" width="260" height="144"/>
+    <path d="M342 168 Q460 66 578 168 Z"/><rect x="446" y="98" width="28" height="9"/><path d="M451 98 L460 82 L469 98 Z"/>
+    <path d="M330 166 l6 -24 h16 l6 24 Z"/><path d="M562 166 l6 -24 h16 l6 24 Z"/>
+    <path d="M336 142 q8 -14 18 -6 q-2 -8 6 -10 l2 16 Z"/><path d="M568 142 q8 -14 18 -6 q-2 -8 6 -10 l2 16 Z"/>
+  </g>
+  <g fill="#dccaa6">${[0,1,2,3,4,5,6].map(i=>`<path d="M${351+i*34} 306 v-24 a9 9 0 0 1 18 0 v24 Z"/><rect x="${353+i*34}" y="200" width="14" height="26" rx="6"/>`).join('')}
+    <rect x="296" y="214" width="12" height="22" rx="5"/><rect x="322" y="214" width="12" height="22" rx="5"/><rect x="590" y="214" width="12" height="22" rx="5"/><rect x="616" y="214" width="12" height="22" rx="5"/></g>
+  <g fill="#a99d76">${strom(28,1.05)}${strom(146,.9)}${strom(500,1)}${strom(550,.92)}${strom(668,.95)}${strom(782,1.05)}</g>
+  <rect y="306" width="800" height="40" fill="#d5bf95"/>
+  <rect y="344" width="800" height="106" fill="#e9d9b6"/>
+  <g stroke="#dcc9a2" stroke-width="2">${Array.from({length:14},(_,i)=>`<line x1="${i*64-40}" y1="450" x2="${i*64+10}" y2="346"/>`).join('')}</g>
+  <path d="M0 345 H800" stroke="#b49e74" stroke-width="3"/>
+  <!-- kočár s koněm -->
+  <g fill="${I}">
+    <ellipse cx="725" cy="292" rx="36" ry="15"/>
+    <path d="M748 284 Q758 262 767 246 L780 249 Q772 272 760 298 Z"/>
+    <path d="M767 246 Q776 236 789 243 L795 254 Q788 259 779 254 Z"/><path d="M771 241 l1 -9 l5 7 Z"/>
+    <path d="M752 300 L756 338 L762 338 L759 300 Z"/><path d="M742 302 L737 338 L743 338 L749 302 Z"/>
+    <path d="M704 300 L700 338 L706 338 L712 300 Z"/><path d="M695 296 L689 337 L695 338 L703 298 Z"/>
+    <path d="M691 285 Q675 296 680 320 Q686 300 695 292 Z"/>
+    <path d="M582 258 H660 Q670 258 670 270 V298 Q670 304 662 304 H588 Q574 304 572 288 Q570 266 582 258 Z"/>
+    <path d="M582 258 Q586 226 626 232 Q620 246 628 258 Z"/>
+    <rect x="666" y="262" width="16" height="8"/><path d="M668 262 L682 262 L680 246 L670 246 Z"/><circle cx="675" cy="241" r="5"/>
+    <rect x="670" y="225" width="10" height="12"/><rect x="667" y="236" width="16" height="2.5"/>
+  </g>
+  <rect x="636" y="265" width="22" height="15" rx="3" fill="#e9d9b6"/>
+  <g stroke="${I}" fill="none" stroke-width="3" stroke-linecap="round">
+    <line x1="668" y1="297" x2="740" y2="292"/><path d="M681 248 Q690 222 712 206" stroke-width="1.8"/>
+    <circle cx="596" cy="314" r="24" stroke-width="3.5"/><circle cx="656" cy="322" r="16" stroke-width="3.5"/>
+    <g stroke-width="1.8">${paprsky(596,314,24)}${paprsky(656,322,16)}</g>
+  </g>
+  <!-- kandelábr s lucernou -->
+  <circle cx="90" cy="124" r="44" fill="url(#zar)"/>
+  <g fill="${I}">
+    <path d="M72 432 L108 432 L102 410 L78 410 Z"/><path d="M80 410 L100 410 L97 392 L83 392 Z"/>
+    <path d="M85 392 L95 392 L93 150 L87 150 Z"/><rect x="82" y="300" width="16" height="6" rx="2"/><rect x="83" y="200" width="14" height="5" rx="2"/>
+    <path d="M70 104 L90 86 L110 104 Z"/><circle cx="90" cy="82" r="4"/>
+    <path d="M74 106 H106 L100 146 H80 Z"/><rect x="84" y="145" width="12" height="7"/>
+  </g>
+  <path d="M79 110 H101 L97 141 H83 Z" fill="#fff1b8"/>
+  <g stroke="${I}" stroke-width="3" fill="none" stroke-linecap="round"><path d="M90 176 q-22 -2 -24 16 q0 10 9 8"/><path d="M90 176 q22 -2 24 16 q0 10 -9 8"/></g>
+  <!-- pán s cylindrem a dáma s paraplíčkem -->
+  <g fill="${I}">
+    <path d="M197 195 H223 L222 229 H198 Z"/><path d="M189 229 Q210 235 231 229 L231 233 Q210 240 189 233 Z"/>
+    <circle cx="210" cy="246" r="12"/><rect x="205" y="255" width="10" height="7"/>
+    <path d="M192 262 Q210 256 228 262 L234 336 L186 336 Z"/><path d="M188 334 L182 374 L200 340 Z"/><path d="M232 334 L238 374 L220 340 Z"/>
+    <path d="M196 336 H208 L206 426 H194 Z"/><path d="M212 336 H224 L226 426 H214 Z"/>
+    <ellipse cx="198" cy="429" rx="10" ry="4"/><ellipse cx="223" cy="429" rx="10" ry="4"/>
+    <path d="M192 266 L184 270 L178 326 L186 328 Z"/><circle cx="181" cy="326" r="4.5"/>
+    <path d="M226 266 L234 268 L264 300 L258 306 Z"/>
+    <path d="M294 238 Q310 222 326 238 Z"/><ellipse cx="310" cy="239" rx="21" ry="4"/><path d="M318 232 q14 -13 23 -4 q-10 0 -19 8 Z"/>
+    <circle cx="310" cy="251" r="11"/><rect x="306" y="260" width="8" height="5"/>
+    <path d="M298 265 Q310 261 322 265 L318 304 H302 Z"/>
+    <path d="M302 302 Q284 330 262 430 H358 Q336 330 318 302 Z"/>
+    <path d="M300 269 L292 271 L262 302 L268 307 Z"/>
+    <path d="M320 269 L328 267 L345 247 L339 243 Z"/><circle cx="342" cy="244" r="4"/>
+    <path d="M300 160 Q352 104 404 160 Q391 151 378 160 Q365 151 352 160 Q339 151 326 160 Q313 151 300 160 Z"/>
+    <path d="M412 360 Q420 330 428 360 Z" transform="translate(0 -20)"/><ellipse cx="420" cy="340" rx="14" ry="3"/>
+    <circle cx="420" cy="349" r="8"/><path d="M413 357 H427 L425 377 H415 Z"/><path d="M415 375 Q402 392 396 410 H444 Q438 392 425 375 Z"/>
+    <path d="M410 410 H416 L415 428 H409 Z"/><path d="M424 410 H430 L431 428 H425 Z"/>
+    <path d="M427 362 L452 384 L449 388 L425 368 Z"/>
+  </g>
+  <g stroke="${I}" fill="none" stroke-linecap="round">
+    <line x1="181" y1="328" x2="170" y2="432" stroke-width="3.5"/>
+    <line x1="341" y1="252" x2="352" y2="134" stroke-width="3"/><line x1="352" y1="134" x2="352" y2="120" stroke-width="3"/>
+    <path d="M286 360 Q310 368 334 360 M276 396 Q310 406 344 396" stroke="#55473d" stroke-width="2"/>
+    <line x1="451" y1="386" x2="468" y2="402" stroke-width="2.5"/><circle cx="480" cy="408" r="23" stroke-width="3"/>
+  </g>
+  <rect x="198" y="221" width="24" height="4" fill="#6b5847"/>
+  <g class="hss">${HS.map(([k,[cx,cy],[rx,ry],lp])=>`<g class="hs" data-w="${k}"><ellipse class="hit" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/><ellipse class="ring" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>${tag(SLOVA19[k][0].split(',')[0],lp)}</g>`).join('')}</g>
+  </svg>`;
+}
+
+/* =====================================================================
+   MAPA RAKOUSKA-UHERSKA (podle volné mapy z Wikimedia Commons)
+   ===================================================================== */
+const MAPA_D={cechy:"M241.7 170.1L240.6 169.2L240.3 166.8L238.0 166.7L234.8 164.6L231.6 165.1L230.4 167.0L227.2 166.9L224.5 168.5L216.5 167.9L211.2 166.0L210.2 165.0L210.6 163.6L208.6 160.2L204.6 156.4L201.7 155.1L199.9 152.5L198.7 148.8L194.6 146.4L190.7 141.5L183.1 139.0L177.2 129.7L168.8 125.0L165.7 122.5L164.4 120.5L163.3 115.8L162.4 114.5L155.4 113.0L150.6 109.1L149.5 107.9L149.9 104.8L148.4 97.8L149.9 89.2L148.9 87.1L145.5 83.7L145.3 82.1L146.1 79.9L149.7 75.6L150.2 73.3L149.9 72.7L142.8 71.5L140.9 70.2L130.7 54.9L127.0 46.4L130.0 45.2L130.7 48.3L136.6 56.5L137.8 57.4L140.2 57.8L139.7 54.9L140.8 50.3L143.6 47.5L146.0 41.7L162.0 36.9L166.7 39.8L169.0 40.1L170.3 39.2L171.5 36.3L175.4 36.5L180.1 35.6L183.3 31.2L187.8 29.6L188.6 28.3L194.8 28.5L196.1 27.5L197.6 24.7L199.0 24.0L206.1 24.5L209.3 24.0L211.3 22.8L214.3 19.2L217.1 18.1L217.3 17.4L221.9 16.5L227.2 13.2L231.8 13.5L232.6 12.2L231.9 9.9L227.0 8.1L227.7 1.0L234.5 4.5L238.5 4.3L239.9 5.0L240.3 7.3L239.1 11.2L241.6 12.3L242.1 14.4L243.5 15.2L245.6 17.6L248.6 18.4L250.7 17.4L252.2 14.7L257.6 15.4L259.5 9.4L258.1 4.0L262.6 2.7L264.0 3.4L265.2 7.1L269.1 5.2L272.5 7.2L275.3 17.1L278.1 21.9L280.3 22.7L285.9 23.0L292.0 24.8L295.1 28.3L297.9 29.7L298.2 30.9L296.7 32.4L297.0 35.5L299.1 35.7L304.7 31.7L310.2 32.7L315.6 32.6L317.1 38.7L316.8 41.7L312.8 41.4L311.0 43.4L308.6 43.2L307.7 44.4L307.7 46.0L309.5 48.3L315.2 51.3L318.7 54.5L324.0 66.9L327.6 68.6L330.0 68.4L333.0 69.4L333.3 70.0L329.7 74.0L328.1 82.6L324.6 91.4L323.5 92.5L321.9 92.4L320.7 88.8L317.1 92.9L317.6 95.1L321.7 100.0L322.5 103.8L321.0 104.4L317.1 103.8L311.2 99.8L302.8 97.2L300.5 97.2L296.3 99.3L297.5 102.8L294.8 104.4L293.6 107.4L292.0 109.0L281.1 114.0L275.6 114.3L274.0 117.7L271.0 117.9L267.1 123.7L264.4 125.5L260.0 126.9L259.7 128.5L261.3 130.1L265.9 129.2L265.3 131.1L266.1 134.2L263.9 136.3L263.3 138.5L263.7 140.0L267.0 143.9L263.9 144.3L256.9 139.3L254.6 138.9L253.2 139.5L252.4 147.4L251.9 147.9L247.9 148.0L247.6 148.6L247.2 155.0L243.4 159.9L241.7 170.1Z",bukovina:"M772.6 213.5L774.1 217.2L772.6 218.8L765.6 217.9L763.0 220.5L760.8 216.6L757.0 217.5L757.7 227.4L756.1 227.4L746.7 223.9L742.9 224.7L742.1 226.8L744.5 229.9L745.0 232.2L743.8 234.2L740.5 236.4L738.9 236.3L733.5 230.5L731.9 227.8L730.4 227.7L726.6 230.7L717.2 240.2L712.8 243.4L710.9 239.9L710.4 236.8L711.2 233.7L713.7 229.7L712.5 221.0L711.6 219.8L706.5 217.5L700.9 210.9L702.6 208.3L703.1 204.3L700.4 192.8L700.8 191.3L703.7 188.6L705.7 184.3L708.6 183.1L709.5 180.5L712.5 179.6L713.2 175.9L715.5 175.7L716.5 174.6L716.6 173.0L718.9 172.4L719.5 169.4L721.6 168.7L722.2 165.8L724.3 167.0L725.8 167.0L726.4 164.7L727.1 164.6L730.4 166.6L732.3 165.5L736.9 166.6L735.4 162.5L736.6 158.0L731.9 153.8L731.2 152.4L731.9 151.0L734.0 150.2L731.8 145.2L732.6 142.3L743.9 146.0L746.5 148.6L748.9 148.3L750.5 146.7L751.3 144.4L752.6 144.5L753.3 150.1L754.7 151.9L757.7 160.8L758.8 161.8L763.4 161.2L764.9 164.0L769.3 168.4L771.6 172.6L771.7 174.9L767.9 175.3L765.6 174.5L764.9 175.7L760.0 178.3L758.9 181.2L762.4 189.2L764.8 192.3L765.9 195.3L765.8 196.8L764.6 197.9L761.3 196.2L761.3 198.4L765.2 203.3L768.1 209.0L772.6 213.5Z",korut:"M255.3 300.2L250.0 304.4L249.1 307.4L244.6 308.9L244.0 313.5L242.3 315.0L239.9 314.8L233.3 310.5L231.1 311.2L228.9 313.6L225.0 314.2L222.2 312.8L218.3 307.8L210.7 309.4L194.3 305.8L189.6 306.5L181.5 311.3L177.7 312.1L175.2 309.0L170.1 307.1L160.7 299.9L157.6 293.4L156.0 286.5L150.4 283.5L147.2 279.0L145.5 273.7L145.0 268.9L144.8 266.5L148.0 264.3L155.0 269.4L159.5 270.8L169.9 271.1L176.8 267.5L178.6 268.9L188.0 270.3L190.1 272.6L191.7 276.2L194.7 277.2L196.2 276.9L200.7 273.7L205.2 274.8L210.7 271.5L212.2 271.7L214.0 273.3L218.0 273.5L223.8 275.9L226.7 273.5L233.0 274.3L240.2 271.5L243.4 271.3L246.8 273.4L250.8 285.4L250.5 287.7L247.0 290.7L246.8 292.2L253.1 297.0L255.3 300.2Z",kran:"M280.4 349.9L279.3 359.4L278.3 361.5L274.7 363.0L263.5 362.7L260.0 364.4L259.7 366.7L261.1 377.0L260.4 379.3L254.2 380.1L249.6 377.1L244.0 376.3L242.5 376.7L241.2 378.6L239.7 378.5L238.9 376.2L236.1 375.6L236.0 372.5L234.2 369.9L230.4 369.4L229.8 365.6L229.1 365.3L228.3 366.3L228.5 371.0L227.3 372.0L226.0 375.7L222.0 378.2L221.6 380.8L214.4 375.7L206.8 366.5L200.1 362.3L195.9 356.5L195.5 352.7L198.9 346.5L198.4 342.5L198.3 338.6L203.3 333.7L204.1 330.6L201.2 325.9L197.4 325.6L192.9 321.1L198.0 314.3L197.3 312.9L193.2 310.5L191.0 306.3L196.3 306.0L211.0 309.4L213.4 309.3L217.9 307.7L222.5 313.1L226.2 314.3L228.1 316.7L231.7 318.4L233.4 321.8L237.6 324.2L240.8 327.5L246.9 329.4L251.2 333.0L257.0 335.6L259.6 338.6L265.1 338.8L267.8 340.6L271.6 341.2L270.4 343.2L271.0 344.5L274.6 345.8L280.4 349.9Z",dalm:"M373.5 539.9L373.9 544.6L369.6 551.2L365.1 550.2L362.8 548.0L362.6 544.1L360.4 543.7L359.6 541.7L358.3 541.7L357.0 540.0L355.4 540.0L354.9 537.0L351.8 537.0L350.4 535.4L349.6 535.4L348.4 532.7L346.0 532.4L343.4 529.5L341.3 529.0L341.3 526.6L339.5 525.7L338.7 522.8L329.6 518.4L327.2 518.4L324.7 516.4L321.5 516.2L320.7 514.9L318.6 514.1L317.9 512.7L314.1 511.5L311.1 508.9L307.2 508.2L301.2 510.1L300.2 511.3L297.5 510.5L299.2 512.0L299.4 512.8L298.7 513.0L296.5 512.2L295.8 513.4L292.6 513.7L292.0 512.3L290.3 513.7L289.9 511.6L287.8 510.5L287.6 509.8L289.1 509.7L289.1 509.0L287.1 507.9L287.8 505.9L286.5 504.3L286.9 502.8L288.3 502.8L288.6 502.0L288.7 501.2L286.6 501.6L286.5 500.9L288.4 499.7L288.3 497.5L286.1 499.3L286.0 497.7L284.5 497.6L284.3 495.6L282.7 495.7L281.1 494.1L278.0 494.1L276.9 493.0L274.6 493.3L274.6 491.9L276.1 491.3L275.5 490.1L274.1 489.3L270.3 488.9L270.5 487.3L269.9 487.0L267.5 487.0L267.4 484.0L265.5 481.7L266.5 480.6L266.3 479.9L262.5 479.2L262.3 478.5L260.1 477.7L257.9 473.9L256.1 472.7L256.5 471.2L253.2 470.4L254.0 469.2L251.8 467.3L251.9 465.2L249.0 464.4L250.4 462.8L248.0 460.8L248.1 460.0L249.5 459.7L250.9 461.5L252.3 461.7L252.5 460.2L254.1 458.7L255.3 460.6L256.0 460.2L256.0 456.0L256.7 456.0L257.5 457.4L257.2 459.6L260.2 460.0L259.9 461.5L263.0 461.6L264.3 463.2L265.6 461.6L266.8 462.4L269.0 461.5L269.1 460.8L265.4 459.6L263.3 460.3L261.5 456.9L256.4 454.7L253.1 452.5L254.2 452.2L256.3 450.0L260.2 449.3L262.2 451.6L266.1 451.2L268.0 453.7L271.2 456.0L277.9 458.2L279.8 460.7L288.3 460.0L290.3 464.2L292.9 466.0L293.8 468.2L295.1 469.2L296.5 468.8L296.8 466.5L297.7 465.3L303.6 463.7L308.2 468.7L310.5 468.2L312.7 468.9L315.7 473.6L321.4 476.2L330.1 484.3L332.0 491.8L338.8 495.9L343.6 503.2L348.9 506.2L351.7 509.0L356.4 508.5L357.8 509.1L358.9 511.2L357.1 517.3L357.9 520.4L360.1 524.4L363.7 527.1L363.3 530.7L365.6 531.3L371.5 536.5L373.5 539.9ZM244.8 462.7L246.2 463.1L246.3 464.1L245.6 464.1L245.5 462.9L244.8 462.7ZM310.2 511.0L310.9 512.3L308.9 513.2L307.3 513.2L305.8 511.5L305.2 511.8L304.8 511.2L306.0 510.3L310.2 511.0ZM307.5 518.6L309.4 521.0L307.9 520.9L305.3 519.1L301.9 519.6L300.1 518.0L300.9 517.4L305.4 517.7L307.5 518.6ZM297.7 514.7L299.1 515.1L299.6 516.2L295.9 516.7L294.6 514.9L297.7 514.7ZM337.3 523.6L337.5 524.3L334.5 525.0L334.4 526.6L331.7 528.0L328.8 527.1L324.9 527.5L317.1 526.3L314.9 524.1L312.9 524.3L311.4 521.5L312.4 520.5L312.3 518.9L313.1 517.6L317.6 518.1L318.5 517.1L324.5 520.2L325.5 519.1L327.4 520.3L329.6 519.7L331.4 521.1L333.6 521.4L334.3 523.3L337.3 523.6ZM348.0 536.1L349.4 537.2L344.0 536.3L342.7 537.2L340.9 535.9L338.6 536.5L337.3 535.6L335.4 536.5L332.1 534.9L330.0 535.9L322.2 535.6L319.0 533.6L316.0 534.2L313.4 532.5L308.6 532.3L308.8 531.0L309.7 530.0L310.5 530.2L319.0 531.8L319.6 531.4L317.3 529.5L317.0 528.8L317.7 528.4L324.1 530.9L324.7 531.4L323.7 533.2L324.4 533.6L327.0 532.1L329.1 533.2L331.3 532.5L335.7 534.2L339.7 534.2L348.0 536.1ZM303.5 539.4L301.9 542.1L301.7 544.3L298.0 543.8L297.4 542.4L296.6 543.4L294.4 543.6L293.4 544.4L292.2 543.5L293.3 541.6L294.0 541.2L292.5 537.9L293.8 537.2L297.4 538.1L298.6 537.3L299.4 540.1L302.9 538.9L303.5 539.4ZM336.6 560.0L336.8 560.8L336.1 561.2L334.5 561.2L334.0 563.1L333.2 563.1L332.2 561.9L330.9 562.6L330.3 562.1L330.7 558.8L335.3 559.2L336.6 560.0ZM351.8 549.6L352.0 551.1L350.7 551.7L344.0 549.8L341.8 550.2L339.7 549.2L336.7 549.0L334.7 550.4L332.3 549.3L332.1 550.0L330.6 550.5L329.1 548.8L324.8 549.7L321.0 548.8L321.0 547.7L322.5 547.6L323.7 546.7L320.3 545.1L320.8 543.8L322.4 543.8L326.6 546.0L329.0 546.4L333.8 546.4L336.2 544.5L342.0 547.0L351.8 549.6ZM375.9 562.8L377.2 563.7L377.7 565.1L374.1 566.7L371.3 565.3L367.4 564.6L366.0 562.7L361.6 561.1L353.9 559.4L352.4 558.8L352.9 558.3L355.2 558.2L355.6 557.5L359.1 556.7L361.7 559.4L368.7 561.0L370.6 562.3L373.7 562.0L375.9 562.8ZM446.0 599.5L446.0 601.0L443.2 604.7L439.9 603.7L437.9 602.3L438.5 600.3L438.0 599.8L434.9 599.1L432.9 597.8L431.5 593.5L430.1 592.7L427.1 592.9L419.8 589.7L419.5 588.3L420.9 587.7L420.3 586.3L416.6 587.3L415.2 586.5L414.3 583.4L416.5 582.9L421.2 583.8L421.8 582.5L420.9 581.2L419.4 580.9L416.3 581.8L412.6 580.6L412.3 582.1L413.1 584.3L411.8 584.6L409.2 581.7L408.6 582.7L407.9 582.3L404.3 576.2L400.4 573.5L400.6 571.6L398.4 571.8L396.3 571.0L394.2 568.8L393.9 566.5L391.6 565.9L389.9 564.5L389.0 565.8L387.5 565.8L386.5 562.9L384.5 562.8L382.6 559.9L379.0 558.1L378.3 558.2L377.7 560.1L376.3 559.4L375.3 560.3L372.9 560.2L370.6 558.2L367.5 558.2L364.9 556.3L360.2 555.5L358.4 554.0L359.1 553.0L358.8 552.3L355.2 550.7L352.1 547.0L349.9 546.2L346.7 546.2L339.9 544.2L341.2 542.7L341.4 540.3L342.2 542.3L343.6 543.0L347.3 544.2L352.7 544.4L357.2 545.8L357.6 547.1L359.6 548.4L360.5 551.4L362.7 553.6L365.8 553.5L367.4 555.1L369.7 555.5L372.5 557.0L374.5 556.3L373.9 553.1L374.5 550.8L376.6 549.9L378.8 550.7L383.1 554.3L385.3 555.2L387.9 558.1L399.4 563.7L403.4 569.6L408.0 568.8L410.2 569.8L411.5 571.7L411.9 578.1L412.9 579.1L414.8 574.8L417.0 574.1L419.0 571.8L419.7 569.5L420.7 568.6L421.4 569.0L427.4 572.8L431.7 585.4L436.0 589.0L439.5 595.2L446.0 599.5ZM276.9 501.6L276.9 502.4L276.2 502.5L273.1 502.0L270.6 500.8L270.3 499.3L272.1 499.8L272.9 498.7L274.1 500.5L276.9 501.6ZM257.2 485.0L259.2 487.2L259.2 488.0L257.9 487.7L255.8 485.5L255.6 485.0L257.2 485.0ZM262.6 492.3L265.2 495.1L264.0 495.5L259.0 491.7L256.0 490.8L253.5 487.9L254.8 487.4L258.3 490.2L262.6 492.3ZM248.2 473.8L249.2 475.0L248.8 476.0L246.1 473.4L245.6 471.9L246.7 471.4L248.2 473.8ZM264.8 483.2L265.2 484.6L264.6 485.1L260.5 483.1L260.4 481.4L257.6 480.1L257.1 478.7L255.9 477.9L256.4 476.7L257.1 477.0L262.4 480.2L264.8 483.2ZM253.3 474.2L251.8 474.3L249.9 472.9L248.0 469.1L246.0 467.8L245.8 466.4L247.3 466.3L249.2 467.7L251.1 472.0L253.3 474.2ZM243.2 466.8L243.3 469.0L242.5 469.0L239.8 465.8L239.2 464.4L241.7 465.3L243.2 466.8ZM247.0 456.9L246.8 457.6L243.2 457.9L242.1 456.1L242.9 455.1L247.0 456.9ZM252.8 482.5L253.1 484.0L251.3 483.8L251.6 486.1L250.1 485.7L249.3 484.4L247.2 484.2L246.5 481.2L244.4 478.0L237.7 470.3L235.4 467.2L235.4 466.4L236.8 466.4L239.6 470.2L242.2 472.0L245.8 477.3L252.8 482.5ZM234.8 460.3L236.9 461.5L237.0 462.2L233.7 463.1L233.3 462.4L232.3 461.4L232.2 459.0L234.8 460.3ZM226.9 456.9L228.8 457.5L227.9 458.3L226.5 458.0L226.9 456.9ZM225.5 455.3L222.6 454.4L222.2 452.9L222.8 452.5L222.5 453.1L225.5 455.3ZM225.9 449.0L228.2 451.9L228.4 452.6L227.8 452.5L225.8 450.4L225.9 449.0ZM231.6 448.7L232.2 450.1L232.2 453.2L231.1 453.2L230.5 449.5L231.6 448.7ZM249.6 449.6L252.8 453.0L253.1 454.6L251.3 453.7L251.0 454.2L252.0 455.2L249.4 455.5L250.4 456.1L249.9 457.4L248.4 456.8L246.7 455.2L245.5 452.3L244.1 451.7L243.8 449.3L240.3 446.3L239.7 444.8L238.6 444.9L237.3 442.9L235.8 442.4L235.6 440.8L233.0 439.3L232.2 437.1L229.7 432.5L231.8 433.6L235.7 438.7L236.4 438.5L237.0 436.3L237.7 436.0L238.3 436.5L237.5 437.8L237.9 438.5L243.7 442.5L243.4 444.6L244.9 447.4L246.1 447.7L245.3 444.6L246.4 444.2L249.6 449.6ZM236.0 429.8L233.4 428.1L226.4 427.7L226.5 427.0L229.7 424.9L229.9 423.7L228.5 422.8L228.8 422.1L229.8 420.5L231.2 421.2L231.6 424.3L236.0 429.8Z",halic:"M700.8 211.0L700.3 211.1L696.4 205.2L695.4 202.4L693.0 202.3L692.3 201.1L690.0 200.3L688.3 198.7L687.7 190.8L684.2 182.8L684.8 181.4L686.8 180.3L687.2 175.6L686.4 173.4L681.1 171.8L678.9 169.5L676.7 168.6L675.9 168.7L674.9 173.3L673.4 173.6L671.6 172.1L670.3 168.4L667.8 166.5L667.2 163.4L665.7 160.6L664.1 160.4L663.3 162.5L661.0 163.2L659.9 165.3L658.4 165.0L656.9 163.2L655.1 157.9L650.8 158.4L649.7 157.3L648.9 154.2L644.2 152.0L641.7 149.1L624.5 145.8L621.8 142.0L619.6 141.0L617.3 141.1L615.9 143.0L615.1 142.8L612.8 139.8L607.2 136.9L606.8 134.5L607.7 130.7L606.8 129.4L586.2 127.0L582.5 125.5L573.6 120.2L562.4 108.9L560.9 108.4L559.1 110.9L557.7 111.4L554.6 106.8L552.1 104.9L549.7 104.8L545.4 106.8L538.3 107.8L532.9 109.5L525.9 108.7L525.4 110.0L527.2 112.6L526.6 114.0L522.1 115.4L519.3 118.2L517.8 118.0L513.7 114.2L509.6 111.8L507.2 111.9L502.0 113.8L492.4 113.8L486.0 110.7L483.7 110.7L481.9 112.2L481.0 114.4L483.3 127.0L483.0 129.3L481.8 130.3L475.9 128.1L467.3 129.7L465.3 128.7L465.3 126.4L467.5 119.5L467.1 111.6L464.8 105.7L459.1 101.3L455.5 102.4L451.2 100.5L448.8 100.6L444.8 104.4L439.6 107.5L437.9 112.9L436.6 114.8L432.7 115.4L429.7 114.4L424.6 106.8L427.2 105.0L428.7 102.2L428.7 94.3L431.4 86.8L430.6 80.4L432.9 78.8L435.2 72.0L438.8 67.8L437.8 62.4L438.9 59.5L442.0 59.4L451.7 63.1L474.1 64.5L476.4 64.8L477.8 66.6L481.0 66.4L484.9 63.8L488.0 63.0L489.6 61.3L497.3 60.0L499.3 58.8L500.7 55.2L502.9 54.3L503.7 53.1L505.3 53.0L506.1 50.3L510.0 49.5L511.2 47.8L515.2 47.8L516.5 46.4L518.9 46.7L521.6 44.2L523.0 44.7L525.1 47.2L524.2 43.2L528.0 42.2L529.3 38.7L534.5 38.2L534.1 35.1L535.2 33.9L540.0 33.8L539.9 31.6L542.3 30.1L542.1 26.9L542.4 25.3L550.5 22.3L551.1 18.5L552.4 16.2L565.8 21.4L578.4 23.7L581.0 26.5L581.3 31.2L579.4 33.7L574.7 36.6L574.2 39.7L575.6 40.3L579.2 38.5L580.8 38.7L582.5 40.3L583.4 44.1L584.6 45.0L591.4 40.9L591.4 42.3L589.9 45.1L591.5 45.1L607.0 41.5L609.5 39.7L614.3 34.3L617.0 32.8L636.2 32.9L637.6 31.2L635.1 28.5L641.0 26.1L648.9 26.1L650.6 22.6L654.4 19.9L656.9 13.4L660.7 12.4L663.5 16.0L669.8 16.5L671.3 18.3L674.0 19.8L674.8 21.2L674.5 22.8L670.9 23.6L670.8 25.1L678.1 29.8L678.5 26.9L680.1 26.7L685.0 29.3L689.7 29.2L692.0 32.1L695.1 32.0L695.0 29.8L693.4 27.2L694.7 26.4L699.7 31.4L707.0 34.4L707.4 44.6L711.5 48.3L712.5 52.1L717.2 55.0L720.1 61.4L724.9 65.6L729.3 66.9L731.3 71.3L732.0 71.3L735.8 67.8L736.8 68.7L742.2 69.9L744.8 68.7L748.0 68.4L751.9 69.1L754.2 68.7L755.5 69.5L756.2 72.5L753.4 75.1L755.7 81.0L752.3 82.4L751.8 83.8L754.2 87.0L755.0 90.0L757.2 92.4L758.6 99.4L758.5 101.0L757.1 101.5L756.2 102.8L756.9 112.3L758.2 116.7L757.8 119.0L755.6 122.2L757.2 122.5L758.1 124.5L760.6 126.3L761.6 129.3L763.6 130.7L763.3 132.0L760.6 133.4L764.3 136.0L763.3 138.8L763.5 141.2L766.3 142.4L767.2 145.4L769.5 145.7L772.6 148.0L774.9 148.2L776.5 150.0L775.4 151.0L770.7 150.5L768.2 152.3L765.0 152.0L761.2 152.7L757.6 147.6L756.8 145.4L755.8 146.3L755.6 149.4L756.3 151.6L754.8 151.9L753.3 150.2L752.1 144.2L751.3 144.3L749.6 147.7L746.6 148.6L744.0 146.0L732.7 142.3L731.8 145.2L734.0 150.2L731.9 151.0L731.2 152.3L731.8 153.8L736.5 158.0L735.3 162.5L736.9 166.6L732.3 165.4L730.4 166.6L727.1 164.5L726.4 164.7L725.8 167.0L724.3 167.0L722.2 165.8L722.0 168.0L719.4 169.4L718.9 172.4L716.6 173.0L716.2 175.3L713.2 175.9L712.5 179.6L709.5 180.5L708.5 183.1L705.7 184.3L703.7 188.6L700.5 192.0L700.6 195.2L703.1 204.4L702.6 208.4L700.8 211.0Z",primori:"M221.8 380.9L221.8 384.0L218.3 385.6L218.5 387.9L217.1 387.6L217.9 387.4L214.1 385.4L212.8 386.4L212.2 388.5L209.9 388.1L208.4 398.0L206.6 400.5L204.6 401.5L204.2 403.1L205.4 411.6L200.9 414.3L199.2 412.1L198.8 415.2L197.5 417.2L198.0 421.9L193.4 422.6L192.5 424.7L190.9 424.4L186.3 419.1L186.6 415.2L185.3 414.7L184.2 412.5L184.6 410.0L181.0 407.5L181.1 406.8L182.4 406.5L182.1 404.9L180.1 403.7L175.3 403.4L174.2 398.2L175.3 394.5L173.7 392.0L175.1 389.3L173.7 386.6L175.8 386.2L172.4 380.9L173.6 379.0L171.6 376.8L172.6 375.8L177.1 376.1L176.8 372.9L179.5 371.3L184.8 372.2L186.3 370.4L185.1 366.0L188.2 366.3L188.5 365.7L188.3 364.1L186.4 363.2L185.7 360.1L183.3 356.9L181.5 355.7L179.1 356.2L179.4 357.7L178.4 358.9L176.1 358.9L173.6 360.1L172.4 358.3L172.1 359.8L171.4 360.1L169.3 359.2L168.5 357.0L166.3 357.0L165.3 355.8L171.8 345.2L178.5 339.5L180.8 333.6L182.6 331.0L182.5 328.6L175.5 323.5L174.7 319.7L175.3 316.5L179.5 312.1L189.0 306.7L191.1 306.4L193.3 310.6L197.9 313.6L197.6 315.1L195.2 317.2L192.8 320.4L192.9 321.2L197.5 325.7L201.3 326.0L203.3 328.5L204.1 330.8L203.2 333.8L199.6 336.8L198.2 338.8L198.9 346.7L195.7 352.1L195.6 356.0L200.3 362.4L206.4 366.1L214.6 375.9L221.8 380.9ZM236.3 412.3L237.1 413.4L232.0 413.3L233.7 415.4L233.6 416.1L232.0 416.2L229.9 415.3L229.3 413.9L227.1 413.3L224.8 410.2L219.4 410.0L218.8 407.7L219.3 402.3L220.3 401.2L221.0 401.5L221.5 399.5L222.8 398.9L222.3 396.1L225.1 395.9L224.7 397.4L226.7 398.5L228.3 402.0L228.9 405.9L231.2 405.9L233.3 410.9L235.3 411.3L236.3 412.3ZM207.8 430.4L207.8 432.7L206.8 433.6L206.6 435.9L205.8 435.9L205.8 433.8L207.2 430.2L207.8 430.4ZM218.8 442.1L219.8 445.1L219.3 446.4L216.7 443.7L215.7 442.9L215.4 440.4L218.8 442.1ZM214.0 436.8L215.7 439.2L212.6 440.9L210.8 435.2L210.4 431.4L210.6 430.7L211.3 430.8L212.7 432.3L214.0 436.8ZM222.9 434.3L222.8 435.9L221.9 437.1L219.7 438.0L218.2 437.7L217.3 436.4L217.2 434.0L215.2 433.0L212.7 430.3L212.7 428.7L214.4 427.5L212.1 425.5L211.3 420.9L210.5 419.8L211.4 417.2L210.1 415.7L212.1 415.0L212.2 417.4L212.8 417.6L214.9 415.7L214.5 414.2L212.7 412.9L213.0 409.7L212.0 408.2L212.7 406.8L211.8 400.6L215.0 400.8L214.4 404.6L215.5 405.7L215.6 408.8L216.8 410.4L216.1 412.6L219.6 414.0L219.7 414.8L218.3 415.4L216.8 418.0L217.7 419.7L217.0 425.2L218.1 428.2L218.0 430.5L222.9 434.3Z",dolni:"M304.3 245.6L302.2 241.4L298.2 243.4L294.6 241.9L288.8 232.6L281.4 226.5L273.8 224.4L270.2 219.3L262.4 222.8L255.3 223.0L252.3 226.4L244.5 224.9L239.7 224.9L239.0 220.6L237.2 218.2L238.8 213.8L238.3 212.3L237.1 211.3L232.3 210.9L228.7 209.3L224.9 205.3L224.9 202.3L229.0 193.8L230.5 192.0L232.0 192.1L236.1 194.6L239.2 195.1L242.4 194.6L244.8 192.6L247.9 192.8L249.1 191.8L249.2 190.3L247.1 186.2L249.6 184.4L250.0 182.2L247.5 179.3L247.7 176.2L246.4 174.2L246.3 171.8L245.1 170.8L242.0 170.2L242.1 166.5L243.6 159.5L247.1 155.3L247.6 148.2L252.2 147.7L253.4 139.1L257.3 139.4L264.2 144.4L270.5 143.9L275.2 144.7L284.3 149.6L292.7 152.1L307.5 158.1L312.3 158.3L321.5 155.6L329.4 155.7L336.5 154.7L338.6 155.9L342.2 161.9L340.4 165.3L341.1 167.5L340.3 169.6L341.0 171.8L339.7 175.5L336.3 178.9L336.0 180.4L336.7 183.5L341.4 190.8L341.7 194.8L342.6 197.0L342.5 201.7L339.7 201.4L340.5 204.3L336.7 205.1L331.7 209.9L327.0 210.5L326.7 212.7L324.4 214.9L320.0 213.7L317.9 214.3L317.6 219.0L312.8 223.1L310.7 227.3L310.7 228.9L313.7 229.7L314.5 231.0L311.5 234.6L313.2 239.9L313.0 242.2L304.3 245.6Z",morava:"M337.1 64.7L348.3 68.8L369.1 83.7L375.9 93.5L380.9 98.6L382.4 98.5L382.2 97.0L380.6 95.2L381.0 93.7L382.2 92.6L388.2 94.0L399.9 89.1L401.5 90.8L402.1 94.7L404.3 99.0L405.7 106.8L410.0 110.0L398.2 116.8L394.5 119.8L392.2 123.9L390.5 134.2L388.9 137.8L373.8 149.5L369.2 150.9L348.7 153.5L346.8 155.0L344.5 160.1L342.9 161.9L341.5 161.4L339.0 156.4L337.2 154.9L329.3 155.7L322.1 155.5L312.2 158.3L307.4 158.0L292.6 152.0L284.2 149.5L275.0 144.6L267.1 143.9L263.7 140.0L263.3 138.5L263.9 136.3L266.1 134.2L265.3 131.1L265.9 129.2L261.3 130.1L260.0 129.2L259.7 127.7L260.6 126.4L264.4 125.5L267.1 123.7L271.0 117.9L274.0 117.6L275.6 114.3L281.2 114.0L292.0 109.0L293.2 107.9L294.8 104.4L297.5 102.8L296.3 99.3L300.5 97.2L302.8 97.2L311.2 99.8L317.1 103.9L321.1 104.4L322.5 103.8L321.7 100.0L317.2 94.4L317.3 92.1L320.7 88.8L321.9 92.4L324.2 92.1L328.1 82.6L329.7 73.9L333.3 70.0L333.3 64.8L335.6 64.2L337.1 64.7Z",salc:"M178.7 268.9L176.1 267.5L170.0 271.1L158.8 270.7L154.4 269.0L148.9 264.4L147.4 264.5L145.4 265.8L142.5 264.6L141.0 263.1L137.1 262.2L135.1 260.0L131.5 262.9L124.6 261.9L124.4 264.3L123.2 264.9L121.7 264.2L120.4 261.3L117.2 259.2L117.7 253.7L116.5 250.9L116.9 248.6L118.3 248.1L132.6 249.2L133.6 248.1L135.0 243.6L136.7 242.1L141.2 240.5L142.9 238.8L144.2 235.1L143.6 231.9L141.3 228.8L139.1 228.0L140.2 227.8L144.3 223.0L146.5 222.4L148.5 224.8L150.0 225.4L150.6 226.8L150.4 231.5L156.0 234.4L157.6 237.2L158.9 238.1L161.0 237.4L163.2 234.0L162.9 228.6L163.0 223.0L162.5 221.5L161.1 221.6L158.8 223.6L157.6 222.8L157.4 217.2L158.8 214.4L158.7 212.8L156.2 206.1L152.6 203.2L152.5 201.7L154.8 201.3L162.0 201.8L165.9 201.2L167.4 201.7L169.9 204.7L173.9 207.3L177.8 216.9L182.7 220.8L182.7 223.1L180.8 226.6L181.3 230.5L179.4 233.1L181.0 235.6L186.3 240.3L186.0 241.7L184.4 243.3L185.6 248.7L184.1 251.4L184.2 252.9L189.1 255.5L191.4 255.2L195.0 253.4L196.5 253.6L197.6 254.8L199.3 259.1L203.2 261.5L202.9 263.9L198.4 264.0L197.5 270.1L192.0 273.3L190.5 273.4L188.7 270.8L186.6 269.7L178.7 268.9Z",slezsko:"M424.4 106.9L410.3 109.5L407.5 108.4L405.4 106.1L404.3 99.0L402.1 94.8L401.6 90.8L400.0 89.1L395.4 90.5L388.3 94.0L382.2 92.6L381.0 93.6L380.6 95.1L382.2 96.9L382.4 98.4L381.0 98.6L376.0 93.5L368.5 83.2L348.3 68.9L337.1 64.7L339.0 58.8L337.8 55.9L335.0 52.1L334.8 48.9L335.7 46.8L337.1 47.1L347.5 56.9L350.5 58.0L351.5 59.1L351.8 61.5L354.1 61.3L355.6 59.5L358.5 62.0L360.1 62.3L360.8 62.2L361.3 60.7L364.4 60.2L366.7 58.1L369.1 57.7L371.7 55.9L377.0 54.3L377.3 55.7L375.4 61.8L368.3 65.4L367.2 66.4L367.3 67.2L371.8 68.5L376.8 73.7L384.2 77.8L388.4 82.4L392.3 83.1L395.9 85.8L399.0 85.4L400.4 86.0L402.9 82.1L404.3 81.3L408.7 83.0L411.0 82.6L412.7 81.1L414.9 81.6L416.2 78.1L419.8 76.5L424.6 75.8L428.4 76.5L430.5 79.8L431.3 87.7L428.7 94.4L428.7 102.4L427.0 105.1L424.4 106.9Z",styr:"M226.2 314.3L229.1 313.4L231.3 311.1L232.7 310.5L235.0 311.2L240.2 314.9L242.5 315.0L244.0 313.2L244.3 309.3L248.7 307.8L250.2 304.3L252.9 302.7L255.2 299.9L253.4 297.3L247.5 293.2L246.7 291.9L248.8 288.7L250.2 288.0L250.9 285.8L247.0 273.7L244.5 271.8L242.2 271.2L232.6 274.4L226.3 273.6L223.4 275.8L218.3 273.5L214.3 273.4L211.0 271.5L204.8 274.9L201.0 273.7L195.8 277.1L192.0 276.4L190.6 273.6L194.3 272.3L197.5 270.0L198.1 264.5L199.2 263.7L202.9 263.8L203.2 261.5L199.2 259.1L197.6 254.7L196.4 253.6L194.9 253.4L189.8 255.6L184.1 252.8L184.1 251.3L185.6 248.6L184.5 243.2L186.1 241.7L186.3 240.1L188.8 243.2L190.3 243.4L194.9 237.2L191.7 232.7L191.7 228.9L199.8 225.7L202.8 226.2L206.4 229.4L210.7 231.5L218.5 232.8L223.2 231.8L227.1 232.5L229.4 231.8L231.9 229.9L234.8 226.0L236.8 224.7L244.7 225.0L251.7 226.4L253.1 225.8L254.2 223.7L255.6 222.9L262.7 222.8L268.9 219.5L270.4 219.4L274.0 224.6L281.6 226.7L289.0 232.8L293.2 240.4L294.9 242.1L298.6 243.4L301.0 241.4L302.3 241.7L304.0 245.6L298.8 247.6L297.3 249.4L296.6 251.7L297.4 255.5L296.6 257.8L298.2 260.5L299.3 265.1L300.0 274.7L295.7 289.1L296.9 299.2L300.0 299.7L301.5 301.4L304.4 302.2L308.1 308.3L308.0 317.0L307.1 318.3L306.3 318.4L303.5 316.9L298.0 316.1L296.7 317.0L294.0 321.9L289.6 325.4L274.9 328.1L274.1 329.5L274.3 331.0L278.4 335.9L280.9 343.5L280.5 349.8L274.0 345.5L271.1 344.6L270.4 343.3L271.7 341.4L271.1 340.9L267.9 340.6L264.5 338.7L259.7 338.6L257.0 335.7L251.3 333.1L247.0 329.5L240.9 327.6L237.7 324.2L233.5 321.9L232.4 318.9L228.2 316.7L226.2 314.3Z",tyrol:"M140.2 228.1L142.6 230.2L144.0 233.0L144.0 236.2L142.8 239.1L140.9 240.6L137.2 241.9L135.2 243.2L134.2 244.5L133.5 248.4L132.3 249.4L117.2 248.3L116.4 250.5L117.7 253.2L117.3 259.5L120.1 261.0L121.5 263.8L122.7 264.8L124.2 264.6L124.9 261.8L131.1 262.9L134.6 260.0L135.4 260.1L136.8 262.0L141.4 263.1L142.8 264.8L145.1 265.4L145.4 273.1L146.9 278.4L150.6 283.6L156.2 286.6L158.8 297.2L146.9 296.4L134.5 293.4L129.0 293.0L127.0 295.4L124.7 295.8L120.1 293.3L118.6 296.9L120.2 301.4L119.4 303.5L111.7 302.9L110.4 303.7L109.9 306.0L109.2 306.1L107.1 303.8L105.6 303.6L103.7 305.1L102.2 305.3L101.1 308.1L98.0 310.2L98.1 311.0L100.9 312.3L102.4 316.0L105.4 319.6L102.9 327.0L91.4 329.0L90.9 329.5L92.1 334.1L90.8 335.9L89.3 335.6L86.2 332.2L82.3 334.7L76.8 334.5L76.3 335.1L76.7 339.8L73.2 337.0L70.1 336.7L69.0 338.6L70.3 342.4L70.2 344.7L67.4 348.5L66.7 351.7L66.1 352.0L59.2 350.3L56.0 352.5L55.6 350.2L52.8 349.8L54.9 343.8L53.4 337.8L52.1 337.0L46.0 338.6L44.3 340.3L42.6 344.8L41.2 345.3L39.3 343.9L37.5 339.7L34.8 336.9L35.1 335.3L37.4 332.1L37.8 324.2L41.3 321.3L40.8 310.1L41.4 306.2L43.3 303.7L48.3 301.1L48.9 298.9L47.8 297.0L44.8 294.4L40.5 292.7L40.9 286.4L37.9 284.0L42.1 272.0L44.3 268.9L44.3 267.3L42.4 264.8L42.7 260.8L42.0 259.4L40.5 259.2L38.0 261.1L35.3 266.8L34.6 266.9L32.7 264.5L31.4 265.4L28.8 269.3L26.5 269.9L25.5 269.0L24.5 260.4L27.5 253.9L29.7 245.4L29.8 242.3L32.1 242.9L34.4 242.2L36.5 236.6L39.5 238.7L44.3 234.6L45.3 231.7L42.8 229.7L42.6 228.2L43.7 225.2L45.1 224.5L45.6 225.1L45.3 228.2L46.5 229.2L53.4 227.6L56.9 229.4L59.9 228.7L61.4 230.2L64.5 228.0L64.8 231.7L67.8 232.8L71.1 236.2L74.6 237.7L79.9 236.0L87.7 236.5L91.2 232.2L95.1 231.5L98.2 229.1L113.9 229.5L116.4 227.5L120.8 221.9L124.9 219.5L126.1 220.0L126.5 223.8L128.7 224.5L134.2 223.6L135.5 224.5L136.4 227.4L140.2 228.1Z",horni:"M249.4 181.2L250.1 182.7L249.8 184.2L247.7 185.3L247.1 186.7L249.3 190.8L248.9 192.2L247.5 192.9L245.1 192.5L242.6 194.5L239.5 195.1L236.4 194.7L230.7 191.9L228.7 194.3L224.7 202.8L224.8 205.1L227.2 208.3L232.1 210.8L236.9 211.3L238.8 213.6L237.1 218.0L239.0 220.4L239.3 224.4L235.2 225.5L231.3 230.5L228.5 232.1L223.0 231.8L218.4 232.8L212.8 232.2L207.6 230.1L202.7 226.1L199.6 225.8L192.8 228.0L191.7 229.0L191.7 232.9L194.9 237.3L190.6 242.9L189.3 243.4L179.5 233.5L181.3 230.2L180.7 227.1L182.8 222.8L182.8 221.2L181.5 219.3L177.6 216.6L173.7 207.0L170.3 205.0L166.3 201.2L162.4 201.8L152.8 201.5L150.0 198.2L151.5 194.0L155.5 192.2L158.0 193.4L159.2 191.4L162.0 189.8L162.8 186.8L163.5 186.4L166.6 186.3L167.4 184.9L169.6 184.0L170.8 185.8L172.3 186.1L173.6 184.4L178.5 182.1L179.9 180.2L182.1 179.8L181.8 176.6L182.9 173.7L181.9 171.5L182.6 170.4L181.1 167.6L181.3 166.9L185.2 166.3L186.5 164.4L188.0 164.2L189.4 166.9L192.7 170.2L193.4 170.0L194.4 168.8L195.7 163.4L197.2 163.6L198.1 165.7L199.4 165.0L201.7 159.1L201.5 155.1L205.1 156.7L207.4 158.9L210.5 163.5L210.5 165.5L214.0 167.3L224.3 168.5L227.1 167.0L230.2 167.0L231.5 165.2L234.6 164.6L237.9 166.6L240.2 166.8L241.0 169.8L246.1 171.5L246.6 174.6L247.8 176.6L247.6 179.8L249.4 181.2Z",vorarl:"M30.4 236.1L30.5 237.6L28.3 239.7L30.0 243.0L29.5 246.2L27.3 254.7L24.5 260.4L25.7 270.1L24.1 270.4L23.5 269.9L21.3 263.2L16.1 256.1L11.4 253.1L7.8 252.7L8.5 250.4L8.6 245.6L7.1 242.9L5.2 241.5L0.7 240.0L0.9 238.5L3.6 236.8L5.6 233.4L7.7 232.9L8.5 231.8L5.1 228.4L3.0 227.4L2.2 225.3L4.9 222.6L6.8 223.1L8.8 221.9L12.5 222.9L13.1 222.4L13.2 220.0L14.2 218.9L15.6 219.5L16.1 221.0L20.1 223.3L23.3 228.8L26.3 229.4L27.1 231.6L26.4 234.7L26.7 236.2L29.0 235.6L30.4 236.1Z",uhersko:"M514.2 419.2L504.7 410.8L504.4 408.6L506.5 405.4L500.6 399.2L496.9 397.6L490.6 397.1L485.2 395.7L482.3 390.0L480.4 388.8L479.3 389.8L479.0 392.9L477.0 394.3L473.9 394.9L467.5 394.6L463.9 393.0L458.5 394.6L456.2 394.6L450.2 392.3L446.2 392.0L443.1 389.7L440.7 389.6L439.2 387.0L441.3 384.9L439.8 380.7L440.9 378.5L443.4 376.9L441.8 374.3L438.8 374.0L437.7 375.9L436.3 376.6L433.9 375.2L431.9 376.2L430.9 375.2L429.3 375.4L427.0 373.6L425.9 374.7L422.4 375.9L421.8 375.5L421.2 371.8L417.6 372.8L417.0 369.7L415.5 368.1L414.2 368.2L412.2 367.0L411.8 366.3L413.4 364.7L411.9 363.0L411.1 363.0L410.5 364.2L408.9 364.2L406.0 361.9L404.5 361.4L403.2 361.8L401.4 360.4L399.4 361.6L397.1 358.9L396.3 361.7L392.6 360.2L392.2 358.9L391.1 360.7L390.6 360.2L390.7 357.8L389.5 356.9L388.4 357.8L388.2 359.4L386.6 358.7L384.5 360.7L383.9 360.4L383.8 358.0L381.8 357.1L381.4 357.0L380.8 358.9L380.0 358.8L377.2 356.1L375.0 356.3L372.9 353.0L367.3 347.7L363.7 347.6L360.9 346.2L358.3 346.6L356.3 343.5L357.6 340.6L357.5 338.2L356.3 337.5L355.7 338.8L354.9 338.8L354.8 336.5L353.9 335.2L352.4 334.6L351.8 335.6L348.6 333.5L345.8 335.7L342.8 333.2L341.7 331.1L338.8 329.9L336.1 325.3L334.9 318.3L331.7 313.8L323.8 310.0L313.1 306.7L310.0 306.7L308.2 308.2L304.1 301.9L301.8 301.5L300.3 299.7L296.6 298.9L295.8 287.8L299.6 277.4L300.0 274.2L299.2 264.7L298.3 260.8L296.7 258.1L297.4 255.0L296.6 252.0L297.6 249.0L299.9 246.8L307.4 244.8L313.0 242.1L313.2 239.7L311.6 234.4L314.5 230.8L313.6 229.7L310.7 228.8L310.8 227.2L312.9 222.9L317.7 218.8L318.0 214.2L320.2 213.7L323.1 215.0L324.6 214.8L326.8 212.5L327.2 210.3L331.9 209.8L336.9 205.0L340.6 204.1L339.8 201.2L342.6 201.5L342.7 197.5L341.7 194.6L341.4 190.6L336.9 184.0L336.0 180.2L336.5 178.7L339.4 176.0L340.9 172.3L340.4 169.3L341.2 168.0L340.5 165.1L342.1 162.4L344.3 160.5L347.1 154.7L350.6 153.0L370.4 150.7L375.5 148.5L380.9 143.7L388.7 138.2L390.4 134.6L392.6 122.8L394.8 119.5L398.6 116.6L410.6 109.4L416.0 108.0L424.6 107.0L430.1 114.6L432.3 115.4L435.5 115.3L437.4 113.9L439.8 107.2L444.5 104.6L447.8 101.2L450.8 100.4L455.1 102.4L458.8 101.2L464.6 105.4L467.0 111.2L467.5 119.2L465.2 126.8L465.5 129.1L467.8 129.7L475.6 128.1L481.4 130.4L482.8 129.6L483.3 127.3L481.0 114.8L481.7 112.5L483.4 110.8L485.7 110.6L490.5 113.3L492.9 113.9L501.6 113.8L509.2 111.7L512.8 113.5L517.5 117.8L519.0 118.3L521.8 115.6L526.9 113.7L527.0 112.2L525.5 110.3L525.5 108.8L530.2 109.2L533.4 109.5L538.7 107.7L545.0 106.9L551.0 104.7L553.8 106.0L558.1 111.5L560.6 108.6L561.4 108.4L563.4 109.7L573.9 120.6L582.2 125.3L586.7 127.1L606.5 129.2L607.7 131.1L607.0 136.6L612.5 139.6L615.5 143.0L617.7 140.9L620.1 141.1L622.0 142.3L624.2 145.7L642.1 149.2L643.9 151.8L648.7 154.0L650.5 158.2L655.3 158.3L657.1 163.6L658.8 165.2L660.1 164.9L661.4 162.9L663.0 162.7L663.9 160.5L665.4 160.4L667.1 163.0L668.0 166.8L670.1 168.1L671.4 171.8L673.1 173.4L674.6 173.5L675.1 172.9L675.8 169.0L676.4 168.6L678.6 169.2L681.5 172.0L686.1 173.2L687.2 175.2L686.9 180.0L684.2 182.4L687.7 190.4L688.2 198.4L693.5 202.5L695.6 202.6L696.3 204.9L703.0 213.9L706.9 217.9L711.4 219.6L712.4 220.8L713.7 229.5L710.9 234.3L710.4 236.6L710.9 239.7L712.2 242.6L715.2 245.2L721.2 247.3L729.1 248.1L734.3 251.9L740.4 253.6L743.2 256.4L747.5 263.1L753.2 266.0L755.0 267.6L759.8 273.9L762.4 278.9L762.1 281.2L759.3 285.2L759.4 286.7L762.6 291.2L763.3 291.2L764.9 289.4L766.3 289.6L766.8 293.5L770.2 296.7L771.4 302.0L776.8 306.4L778.4 309.1L781.7 312.5L780.7 318.0L782.5 324.9L780.7 327.4L782.1 331.9L779.6 334.9L778.3 342.7L776.4 345.0L771.0 345.8L769.4 349.4L766.9 351.1L766.6 353.5L765.9 353.8L759.2 351.5L757.6 351.8L756.7 354.7L756.0 354.9L751.3 355.2L748.6 353.7L743.8 353.8L737.8 359.0L737.3 362.1L736.0 362.7L732.9 360.2L730.4 356.1L726.2 354.4L723.8 352.5L720.9 353.3L717.8 352.6L714.7 353.4L711.8 352.2L708.6 352.7L706.3 352.2L703.9 355.0L700.3 353.6L698.0 355.5L695.1 354.3L687.3 355.8L685.8 356.5L683.9 359.9L681.9 361.2L674.0 362.0L671.8 363.9L667.8 363.7L665.1 366.4L662.8 366.2L661.0 363.7L654.7 363.7L654.0 365.8L655.2 369.6L654.3 373.5L651.6 379.2L650.4 380.3L648.1 380.8L641.0 379.6L636.3 382.4L633.1 382.5L630.3 383.9L620.0 384.5L611.5 386.6L606.4 395.6L605.9 398.7L606.3 405.1L601.8 415.3L603.5 424.6L597.7 427.3L594.4 431.8L592.9 437.9L590.7 437.7L583.4 428.5L570.8 427.3L566.1 428.0L564.9 427.1L564.7 424.0L563.7 422.9L560.5 422.8L558.7 424.3L557.2 423.9L556.2 422.7L556.0 418.8L555.2 417.6L552.5 420.1L548.8 420.5L546.6 423.7L539.4 423.7L534.2 427.1L531.1 426.6L529.9 427.5L527.6 427.0L522.9 423.9L517.8 418.0L514.2 419.2Z",chorv:"M221.8 380.9L221.6 378.6L225.6 376.1L227.0 372.4L228.7 370.8L228.7 365.3L229.9 365.9L230.0 369.1L234.5 370.0L236.0 372.8L236.3 375.9L238.6 375.9L240.0 378.7L241.4 378.3L242.8 376.5L244.4 376.3L249.9 377.2L253.7 380.0L260.1 379.5L261.1 376.6L259.7 366.3L260.3 364.1L264.8 362.6L275.1 363.0L279.1 360.5L281.0 343.9L278.6 336.3L274.1 330.7L274.6 328.5L275.8 327.6L286.9 326.2L289.9 325.2L294.2 321.6L297.5 316.3L303.0 316.8L305.9 318.2L307.4 318.1L308.1 315.9L308.3 308.0L310.2 306.6L312.6 306.6L324.1 310.1L331.9 313.9L335.0 318.5L336.2 325.6L338.4 329.6L341.9 331.3L343.0 333.5L346.1 335.9L347.5 334.1L348.9 333.5L351.3 335.5L352.0 334.6L354.1 335.4L355.2 338.9L355.9 337.8L357.4 337.8L357.5 340.9L356.3 343.0L358.0 346.2L358.6 346.7L361.2 346.2L364.0 347.7L367.5 347.9L373.0 353.3L374.8 355.9L377.5 356.2L379.6 358.6L381.1 358.9L381.5 356.7L383.6 357.8L384.0 360.7L384.8 360.7L386.1 358.8L386.9 358.7L387.8 359.7L388.5 357.5L389.8 356.9L390.8 358.1L390.7 360.4L391.3 360.6L391.7 359.1L392.5 358.9L392.8 360.4L395.9 361.8L396.5 361.5L396.7 359.1L397.4 359.0L399.0 361.4L401.7 360.5L403.4 362.1L405.6 361.6L408.4 364.1L410.8 364.1L411.4 363.0L412.2 363.1L413.3 365.0L411.9 366.6L413.8 368.0L415.7 368.4L417.8 372.9L421.4 372.0L421.7 375.1L422.7 376.0L427.3 373.6L428.8 375.3L430.4 375.2L432.3 376.2L434.0 375.0L436.6 376.5L438.0 375.8L439.1 373.9L441.4 374.1L443.4 376.5L443.3 377.2L441.2 378.2L439.7 381.0L441.4 384.5L439.2 386.6L440.3 389.5L442.6 389.5L445.8 391.8L450.5 392.4L456.5 394.6L458.9 394.5L463.4 393.0L467.8 394.6L474.2 394.9L478.6 393.2L479.4 389.5L480.7 389.0L482.1 389.7L485.5 395.8L490.9 397.1L496.5 397.5L501.5 399.8L506.3 405.0L506.1 406.5L504.3 408.9L504.5 410.5L514.5 419.5L512.8 419.5L508.9 421.3L509.1 422.9L508.4 424.2L507.0 422.8L506.2 422.9L503.9 424.8L502.4 424.8L502.5 427.7L500.7 428.8L499.6 425.5L499.2 424.9L498.6 425.1L497.2 427.8L496.9 430.8L494.4 429.3L494.2 427.7L493.1 426.7L490.3 428.1L488.7 428.2L487.2 430.7L484.1 431.0L482.4 432.5L481.7 431.5L482.8 429.5L482.4 428.1L478.4 428.1L477.6 426.3L473.6 426.3L470.7 424.0L472.7 421.8L471.6 418.8L472.2 415.7L471.1 414.7L468.2 413.7L467.2 410.7L465.3 409.8L466.8 409.5L467.0 408.7L466.4 408.4L464.1 409.0L462.1 407.7L456.7 408.0L455.4 408.9L455.2 411.8L453.4 410.7L452.8 411.2L452.7 415.1L454.1 419.7L453.7 421.2L451.4 417.1L450.2 416.2L443.2 415.0L440.8 417.7L437.0 418.7L436.4 420.7L434.3 419.7L432.8 420.9L430.0 418.1L429.3 418.0L429.4 419.6L423.8 415.2L423.7 414.5L426.9 414.4L427.0 413.8L423.9 407.3L420.0 404.8L419.1 402.9L417.6 402.9L417.2 404.4L416.0 405.4L414.4 405.4L413.7 407.7L412.1 406.0L408.7 404.1L405.9 405.4L404.1 403.0L402.6 402.6L401.5 403.7L400.6 406.8L399.4 407.7L394.7 404.9L394.2 403.4L392.6 403.4L388.9 400.7L388.0 402.8L385.8 403.5L385.7 406.4L381.1 407.4L378.0 405.1L375.7 405.4L373.5 403.1L368.6 404.0L367.8 402.7L363.6 400.8L362.2 398.1L360.6 399.0L359.5 397.8L354.9 396.7L353.7 397.5L351.3 397.3L350.9 398.5L347.1 397.5L343.9 393.0L342.4 393.3L340.6 395.7L337.4 396.1L332.4 398.4L328.2 396.9L319.5 396.0L317.2 396.4L314.1 402.9L309.4 406.7L309.1 412.3L308.0 415.2L306.1 416.5L303.7 416.5L300.6 414.2L298.1 408.3L295.5 404.2L294.1 398.8L289.6 394.4L285.7 394.6L282.7 395.6L281.2 397.4L282.7 403.6L280.2 409.4L280.6 415.8L279.4 422.0L280.7 424.9L286.1 429.6L290.6 439.8L301.4 450.2L301.9 459.0L303.5 464.1L299.5 464.5L297.4 465.5L296.7 468.5L295.4 469.3L294.0 468.5L292.5 465.8L290.5 464.5L288.7 460.2L283.1 460.0L280.1 460.8L278.2 458.4L271.4 456.2L267.7 453.5L266.4 451.4L264.9 451.0L262.6 451.6L260.5 449.4L256.6 449.8L254.5 452.1L253.0 452.2L252.7 449.1L248.4 441.8L246.9 441.9L245.4 439.4L243.2 439.7L240.8 437.7L240.5 436.9L241.8 436.1L240.1 433.5L240.2 429.5L238.3 425.4L239.5 423.6L238.3 421.6L237.7 417.8L239.9 414.7L240.1 413.1L238.0 408.0L236.8 407.1L236.3 404.8L235.0 403.8L235.5 402.7L235.1 402.1L233.1 402.0L232.3 399.9L230.1 400.2L228.7 396.6L225.1 391.4L224.6 388.4L223.0 388.2L222.1 389.3L221.4 389.2L218.2 387.2L218.3 385.6L221.7 384.0L221.8 380.9Z"};
+const ZEME={cechy:['Čechy','r'],morava:['Morava','r'],slezsko:['Slezsko','r'],halic:['Halič','r'],bukovina:['Bukovina','r'],dolni:['Dolní Rakousy','r'],horni:['Horní Rakousy','r'],salc:['Salcbursko','r'],styr:['Štýrsko','r'],korut:['Korutany','r'],kran:['Kraňsko','r'],tyrol:['Tyrolsko','r'],vorarl:['Vorarlbersko','r'],primori:['Přímoří','r'],dalm:['Dalmácie','r'],uhersko:['Uhersko','u'],chorv:['Chorvatsko-Slavonsko','u']};
+const CZ=['cechy','morava','slezsko'];
+const POP={cechy:[212,126],morava:[322,118],slezsko:[392,72],halic:[600,90],bukovina:[738,196],dolni:[288,196],horni:[198,192],salc:[160,240],styr:[248,290],korut:[198,292],kran:[236,346],tyrol:[90,290],vorarl:[16,248],primori:[200,392],dalm:[318,520],uhersko:[540,300],chorv:[352,392]};
+// města: zeměpisná poloha převedená do souřadnic mapy (x = 127 + (délka − 12,09) · 43, y = 1 + (51,06 − šířka) · 67)
+const MESTA={praha:['Praha',227,67],viden:['Vídeň',313,192],budapest:['Budapešť',426,240],liberec:['Liberec',255,20],plzen:['Plzeň',183,89],zatec:['Žatec',190,50],ostrava:['Ostrava',394,83]};
+function mapaSVG(o={}){
+  const zeme=o.vyrez==='cz'?CZ:Object.keys(MAPA_D);
+  const vb=o.vyrez==='cz'?'118 -10 326 190':'-6 0 792 612';
+  const mesta=o.mesta||[];
+  return `<svg class="ru ${o.cls||''}" viewBox="${vb}" role="img" aria-label="${o.vyrez==='cz'?'Mapa českých zemí':'Mapa Rakouska-Uherska kolem roku 1870'}">
+    ${zeme.map(z=>`<path class="z ${o.jednob?'':ZEME[z][1]} ${CZ.includes(z)&&!o.bezCz?'cz':''}" data-z="${z}" d="${MAPA_D[z]}"/>`).join('')}
+    ${o.popisky===false?'':zeme.map(z=>`<text class="mPop" x="${POP[z][0]}" y="${POP[z][1]}">${ZEME[z][0]}</text>`).join('')}
+    ${o.velke?`<text class="mPop vel" x="150" y="282">RAKOUSKO</text><text class="mPop vel" x="560" y="300">UHERSKO</text>`:''}
+    ${mesta.map(m=>{ const [n,x,y]=MESTA[m]; const vlevo=m==='viden'||m==='plzen'||m==='ostrava'; return `<g class="mesto ${o.skryteMesta?'skryte':''}" data-m="${m}"><circle class="hitM" cx="${x}" cy="${y}" r="15"/><circle class="dot" cx="${x}" cy="${y}" r="${o.vyrez==='cz'?6:5.5}"/><text x="${vlevo?x-9:x+9}" y="${y+5}" text-anchor="${vlevo?'end':'start'}">${n}</text></g>`; }).join('')}
+  </svg>`;
+}
+
+/* =====================================================================
+   OBSAH – podle učebnice „O životě Čechů v 19. století“ (str. 18–23)
+   ===================================================================== */
+const OSOBY={
+  jungmann:{jm:'Josef Jungmann',kdo:'jazykovědec',zivot:'1773–1847',text:'Napsal velký <b>Česko-německý slovník</b> v pěti dílech. Sesbíral do něj stará česká slova a přidal nová: <b>leden, únor, březen… prosinec, hvězdárna, zeměpis, dolina, ohromný</b>. Používáme je dodnes.'},
+  tyl:{jm:'Josef Kajetán Tyl',kdo:'spisovatel',zivot:'1808–1856',text:'Psal divadelní hry. V jeho hře s písněmi <b>Fidlovačka</b> (1834) poprvé zazněla píseň <b>„Kde domov můj“</b>. Hudbu složil František Škroup – a dnes je to naše <b>hymna</b>.'},
+  nemcova:{jm:'Božena Němcová',kdo:'spisovatelka',zivot:'1820–1862',text:'Jezdila po venkově a zapisovala, co si lidé vyprávěli. Tak vznikly <b>České národní pohádky</b>: <b>Sedmero krkavců, Čertův švagr, Princ Bajaja</b>. Napsala i slavnou knihu <b>Babička</b>.'},
+  palacky:{jm:'František Palacký',kdo:'historik',zivot:'1798–1876',text:'Napsal <b>nejrozsáhlejší dílo o naší minulosti</b> (Dějiny národu českého). Připomněl Čechům, že mají dlouhé a slavné dějiny. Říká se mu „otec národa“.'},
+  ales:{jm:'Mikoláš Aleš',kdo:'malíř',zivot:'1852–1913',text:'Maloval <b>vlastenecké obrazy</b> ze slavných kapitol českých dějin – třeba vojevůdce <b>Jana Žižku</b> na koni. Kreslil i obrázky k pověstem a pohádkám.'},
+  kopecky:{jm:'Matěj Kopecký',kdo:'loutkář',zivot:'1775–1847',text:'Hrál po vesnicích a městech loutkové divadlo – <b>česky</b>, pro děti i dospělé. Jeho slavnou postavičkou byl veselý a chytrý <b>Kašpárek</b>, který si vždycky ví rady a mluví s diváky.'},
+  morse:{jm:'Samuel Morse',kdo:'americký vynálezce',zivot:'1791–1872',text:'Nebyl obrozenec – byl to <b>Američan</b>. Vynalezl <b>telegraf</b>, stroj na dálkové dorozumívání, a <b>Morseovu abecedu</b> z teček a čárek.'},
+};
+const KR={jungmann:'jazykovědec – Česko-německý slovník (5 dílů), nová slova',tyl:'spisovatel – Fidlovačka, píseň Kde domov můj',nemcova:'spisovatelka – České národní pohádky',palacky:'historik – nejrozsáhlejší dílo o naší minulosti',ales:'malíř – vlastenecké obrazy, Jan Žižka',kopecky:'loutkář – Kašpárek',morse:'americký vynálezce – telegraf'};
+const OBROZENCI=['jungmann','tyl','nemcova','palacky','ales','kopecky'];
+const KDO=[
+  ['Sepsal jsem velký Česko-německý slovník v pěti dílech.','jungmann'],
+  ['Díky mně říkáme leden, únor, březen… a taky hvězdárna nebo zeměpis.','jungmann'],
+  ['Napsal jsem divadelní hru s písněmi Fidlovačka.','tyl'],
+  ['V mé hře poprvé zazněla píseň Kde domov můj.','tyl'],
+  ['Jezdila jsem po venkově a zapisovala pohádky.','nemcova'],
+  ['Napsala jsem pohádky Sedmero krkavců a Princ Bajaja.','nemcova'],
+  ['Jsem historik – napsal jsem nejrozsáhlejší dílo o naší minulosti.','palacky'],
+  ['Maloval jsem vlastenecké obrazy, třeba Jana Žižku na koni.','ales'],
+  ['Jsem loutkář a moje slavná postavička je Kašpárek.','kopecky'],
+  ['Jsem Američan a vynalezl jsem telegraf.','morse'],
+];
+const DILA=[ // [dílo, autor]
+  ['Česko-německý slovník','jungmann'],['Fidlovačka','tyl'],['píseň Kde domov můj (slova)','tyl'],['Sedmero krkavců','nemcova'],['Princ Bajaja','nemcova'],['Babička','nemcova'],
+  ['Dějiny národu českého','palacky'],['obraz Jana Žižky na koni','ales'],['Kašpárek','kopecky'],['telegraf','morse']];
+const MM=[
+  {o:'jungmann',h:'jazykovědec Josef Jungmann',s:['Česko-německý slovník (5 dílů)','„leden, únor… hvězdárna, zeměpis“']},
+  {o:'tyl',h:'spisovatel Josef Kajetán Tyl',s:['divadelní hra s písněmi Fidlovačka','„Kde domov můj…“']},
+  {o:'nemcova',h:'spisovatelka Božena Němcová',s:['České národní pohádky z venkova','Sedmero krkavců, Čertův švagr, Princ Bajaja']},
+  {o:null,h:'mnoho dalších obrozenců',s:['nadšení, ale slova podle němčiny se neujala','prstobřinkoklap, nosočistoplena…']},
+];
+const SLOVA_OK=['leden','únor','březen','prosinec','hvězdárna','zeměpis','dolina','ohromný'];
+const SLOVA_NE=[['prstobřinkoklap','klavír','prst + břinkat + klapat'],['nosočistoplena','kapesník','nos + čistit + plena'],['krmovařík','kuchař','krm (jídlo) + vařit'],['pyskočistec','ubrousek','pysk (ret) + čistit'],['rokodník','kalendář','rok + den']];
+const DILNA=[
+  {v:'mobil',ik:'i:smartphone|📱',a:['kapso','dálko','ručko'],b:['mluv','hovořítko','pípátko']},
+  {v:'počítač',ik:'i:laptop|💻',a:['počto','myslo','klapko'],b:['stroj','skříň','bedna']},
+  {v:'televize',ik:'i:tv|📺',a:['obrazo','dálko','zprávo'],b:['skříň','míhač','zíratko']},
+  {v:'sluchátka',ik:'i:headphones|🎧',a:['ucho','zvuko','hudbo'],b:['klapky','pěj','šeptadla']},
+  {v:'letadlo',ik:'i:plane|✈️',a:['nebe','vzducho','oblako'],b:['let','loď','pták']},
+  {v:'lednička',ik:'i:refrigerator|🧊',a:['chlado','mrazo','studeno'],b:['skříň','bedna','truhla']},
+];
+const PRISLOVI=[ // [začátek, konec, význam, špatné konce]
+  ['Bez práce nejsou','koláče','Když nepracuješ, nic nezískáš.',['rohlíky','prázdniny']],
+  ['Lež má','krátké nohy','Lež se brzy prozradí.',['dlouhé uši','velké oči']],
+  ['Hlad je nejlepší','kuchař','Když má člověk hlad, chutná mu všechno.',['lékař','přítel']],
+  ['Kdo nic nedělá,','nic nezkazí','Chyby dělá jen ten, kdo pracuje – kdo nic nedělá, ten ani nic nevytvoří.',['nic nesní','nic neumí']],
+  ['Ranní ptáče','dál doskáče','Kdo začne brzy, dojde dál.',['víc zpívá','dřív usne']],
+  ['Kdo jinému jámu kopá,','sám do ní padá','Kdo chce ublížit druhým, často ublíží sám sobě.',['najde poklad','má mozoly']],
+  ['Komu se nelení,','tomu se zelení','Pracovitému člověku se daří.',['tomu se zvoní','ten se nudí']],
+  ['Mluviti stříbro,','mlčeti zlato','Někdy je lepší mlčet než mluvit.',['zpívati bronz','psáti měď']],
+];
+const POVESTI=[
+  ['O praotci Čechovi','Praotec Čech přivedl svůj lid na horu Říp a odtud spatřil novou zemi.'],
+  ['O Libuši','Moudrá kněžna věštila slávu města Prahy.'],
+  ['O Přemyslu Oráčovi','Poslové našli budoucího knížete, jak orá pole, a přivedli ho ke kněžně.'],
+  ['O Bivojovi','Silák přinesl na zádech živého divokého kance.'],
+  ['O Horymírovi','Kůň Šemík skočil se svým pánem z Vyšehradu do Vltavy.'],
+];
+const KAMENY_OK=[['Říp','Říp – hora, kam podle pověsti přivedl praotec Čech svůj lid.'],['Blaník','Blaník – hora, v níž podle pověsti spí blaničtí rytíři.'],['Vyšehrad','Vyšehrad – sídlo kněžny Libuše ze starých pověstí.'],['Svatobor u Sušice','Svatobor – vrch u Sušice na Šumavě.'],['Trocnov','Trocnov – rodiště vojevůdce Jana Žižky.'],['Chicago (deska)','Chicago – čeští krajané z Ameriky poslali mramorovou desku.']];
+const KAMENY_NE=[['Vídeň','Vídeň ne! Tam sídlil císař. Kameny byly z významných míst naší vlasti.'],['Budapešť','Budapešť ne – to je hlavní město Uher, ne naší vlasti.'],['Berlín','Berlín ne – to je v Německu.'],['Paříž','Paříž ne – je krásná, ale ve Francii.']];
+const ND_NOVINY=[ // [datum, titulek, text s {odpovědí}, špatné, vysvětlení]
+  ['16. května 1868','Velká sbírka','Na stavbu divadla se pořádá celonárodní {sbírka}. Každý přispívá, jak jen může – i chudí lidé dávají pár krejcarů.',['daň','pokuta'],'Národní divadlo se postavilo ze sbírky – každý přispěl, jak mohl.'],
+  ['16. května 1868','Kameny z celé vlasti','Do základů budovy se dnes uložily kameny z Řípu, z Blaníku, z {Vyšehradu} i z Trocnova.',['Vídně','Berlína'],'Kameny se vylámaly na významných místech naší vlasti – Říp, Blaník, Vyšehrad, Svatobor, Trocnov…'],
+  ['16. května 1868','Dar ze zámoří','Čeští krajané z amerického města {Chicaga} poslali do základů mramorovou desku.',['Londýna','Říma'],'Mramorovou desku poslali čeští krajané z Chicaga v USA.'],
+  ['11. června 1881','Divadlo otevřeno!','Nad jevištěm svítí zlatý nápis „{Národ sobě}“ – divadlo si národ postavil sám, ze svých peněz.',['Císaři pánu','Bůh a vlast'],'„Národ sobě“ = národ si divadlo postavil sám pro sebe.'],
+  ['13. srpna 1881','Neštěstí na nábřeží','Jen dva měsíce po otevření Národní divadlo {vyhořelo}. Lidé ale hned začali sbírat peníze na jeho obnovu.',['zavřeli','prodali'],'Divadlo vyhořelo v srpnu 1881 – a národ ho ze sbírky postavil znovu. Podruhé se otevřelo roku 1883.'],
+];
+const PREDPO=[['kočár','svg:kocar','železniční vagon','i:train-front|🚆'],['svíčka','i:flame|🕯️','elektrická žárovka','i:lightbulb|💡'],['ptačí brk','i:feather|🪶','plnicí pero','i:pen-line|🖋️'],['řemeslnická dílna','i:hammer|🔨','továrna se stroji','i:factory|🏭']];
+const ZACKON=[['kočár','začátek'],['železniční vagon','konec'],['svíčka','začátek'],['elektrická žárovka','konec'],['ptačí brk','začátek'],['plnicí pero','konec'],['řemeslnická dílna','začátek'],['továrna se stroji','konec'],['parní lokomotiva','konec'],['propisovací tužka','konec']];
+const TAB=[['spřádací a tkalcovské stroje','textilní průmysl','Liberec','liberec','Liberec – textilky, kde se předly a tkaly látky.'],['těžké stroje, lokomotivy a turbíny','strojírenský průmysl','Plzeň','plzen','Plzeň – velké strojírny (Škodovy závody).'],['stáčecí stroje a varné kotle','pivovarnický průmysl','Žatec','zatec','Žatec – chmel a pivovary.'],['lomové stroje, rypadla, čerpadla','těžební průmysl','Ostrava','ostrava','Ostrava – doly na černé uhlí.']];
+const ODKUD=[['české sklo','cz','České sklo se proslavilo po celém světě.'],['česká ocel a stroje','cz','Česká ocel a stroje byly žádané v Evropě i v zámoří.'],['český cukr','cz','Český cukr se vyvážel do světa – kostkový cukr vymysleli v Dačicích.'],['zápalky ze Sušice','cz','Sušické zápalky se vyvážely do celého světa.'],['železnice a parní lokomotiva','sv','Železnice a lokomotivy byly novinky zahraničních vynálezců – k nám se rychle rozšířily.'],['elektrické osvětlení','sv','Elektrické osvětlení vymysleli zahraniční vynálezci – zavedlo se do velkých měst.'],['telegraf','sv','Telegraf vynalezl Američan Samuel Morse.']];
+const CHYT_OK=[['parní lokomotiva','Parní lokomotiva – novinka 19. století!'],['železnice','Železnice – novinka 19. století.'],['továrna','Továrny se stroji – to je průmyslová revoluce.'],['žárovka','Elektrická žárovka – svítí na konci 19. století.'],['telegraf','Telegraf – dorozumívání na dálku.'],['plnicí pero','Plnicí pero nahradilo ptačí brk.'],['parní stroj','Parní stroj poháněl továrny i lokomotivy.']];
+const CHYT_NE=[['ptačí brk','Brkem se psalo už dávno předtím – to není novinka.'],['svíčka','Svíčky svítily už odedávna.'],['kočár','Kočáry jezdily dávno před průmyslovou revolucí.'],['mobilní telefon','Mobil? Ten přišel až o víc než sto let později!'],['počítač','Počítač? Ten je až z 20. století.'],['televize','Televize přišla až ve 20. století.'],['meč a štít','Meče a štíty jsou ze středověku.']];
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+const MORSE_R=Object.fromEntries(Object.entries(MORSE).map(([k,v])=>[v,k]));
+const TELEGRAMY=['SOS','LADA','PRAHA','TYL','DOMOV','NAROD'];
+const ZKOUSENI=[
+  ['Proč byla kolem roku 1800 v Čechách úředním jazykem němčina?','Čechy patřily do <b>habsburské monarchie</b>. Vládli Habsburkové z Vídně a v celé říši se na úřadech a ve vyšších školách mluvilo <b>německy</b>.'],
+  ['Co znamená národní obrození?','Doba, kdy <b>obrozenci (buditelé)</b> probouzeli <b>češtinu</b> k životu – a s jazykem se probudil i celý <b>český národ</b>.'],
+  ['Kdo byl Josef Jungmann a čím se proslavil?','<b>Jazykovědec</b>. Napsal <b>Česko-německý slovník</b> v pěti dílech a oživil slova jako leden, únor, hvězdárna, zeměpis.'],
+  ['Co napsal Josef Kajetán Tyl?','Divadelní hru s písněmi <b>Fidlovačka</b> – zazněla v ní píseň <b>Kde domov můj</b>, dnes naše hymna.'],
+  ['Čím se proslavila Božena Němcová?','Sbírala na venkově náměty pro <b>České národní pohádky</b> – Sedmero krkavců, Čertův švagr, Princ Bajaja. Napsala i Babičku.'],
+  ['Proč se neujala slova jako prstobřinkoklap?','Byla vytvořená <b>uměle podle němčiny</b>, dlouhá a krkolomná – lidé je nechtěli používat.'],
+  ['Co obrozenci zapisovali na venkově?','Stará <b>pořekadla, pohádky, pověsti a přísloví</b> – ve městech se na ně už zapomnělo.'],
+  ['Kdo byl František Palacký?','<b>Historik</b> – napsal nejrozsáhlejší dílo o naší minulosti.'],
+  ['Kdo byl Mikoláš Aleš?','<b>Malíř</b> vlasteneckých obrazů ze slavných českých dějin – třeba Jana Žižky.'],
+  ['Jak se postavilo Národní divadlo?','Z <b>celonárodní sbírky</b> – každý přispěl, jak mohl. Kameny do základů byly z Řípu, Blaníku, Vyšehradu, Svatoboru, Trocnova; deska z Chicaga.'],
+  ['Co znamená nápis „Národ sobě“?','Že si národ divadlo <b>postavil sám pro sebe</b>, ze svých peněz.'],
+  ['Co je průmyslová revoluce?','Když <b>ruční práci</b> v dílnách nahradily <b>stroje v továrnách</b> – stalo se to v 19. století.'],
+  ['Jak se změnil život od začátku do konce 19. století?','Kočár → <b>železniční vagon</b>, svíčka → <b>žárovka</b>, ptačí brk → <b>plnicí pero</b>, dílna → <b>továrna</b>.'],
+  ['Čím se proslavila česká výroba?','<b>Ocel, stroje, sklo a cukr</b> – byly žádané v Evropě i v zámoří.'],
+  ['Co vynalezl Samuel Morse?','<b>Telegraf</b> (stroj na dálkové dorozumívání) a <b>Morseovu abecedu</b> z teček a čárek.'],
+  ['Co je politika?','<b>Řízení státu</b> – týká se veřejných věcí všech lidí.'],
+  ['Co se stalo roku 1867?','Císař František Josef rozdělil říši a vzniklo <b>Rakousko-Uhersko</b>. Čechy samostatnost nezískaly – musely čekat ještě <b>50 let</b> (do roku 1918).'],
+  ['Na co se zaměřovaly české země a na co Uhersko?','České země na <b>průmysl</b>, Uhersko na <b>zemědělství</b> – vyrábělo potraviny.'],
+];
+const OSA=[[1800,'Na úřadech a ve vyšších školách se mluví jen německy'],[1818,'Vzniká Národní muzeum'],[1834,'Poprvé zazní píseň Kde domov můj'],[1867,'Vzniká Rakousko-Uhersko'],[1881,'Otevírá se Národní divadlo'],[1918,'České země získávají samostatnost']];
+const PRAVDA_UVOD=[
+  ['V roce 1800 se dalo v kočáře cestovat po venkově.',true,'Ano – kočárem nebo na voze.'],
+  ['V roce 1800 se ve škole učil dějepis hlavně o Habsburcích.',true,'Ano – jen a jen o Habsburcích.'],
+  ['Na úřadech se v roce 1800 mluvilo česky.',false,'Ne – na úřadech se mluvilo německy.'],
+  ['Na vyšších školách se mluvilo výhradně německy.',true,'Ano – na vyšších školách i v učené společnosti jen německy.'],
+  ['Obrozenci chtěli češtinu probudit k životu.',true,'Ano – chtěli obrodit češtinu.'],
+  ['Obrozenci chtěli, aby se všichni naučili francouzsky.',false,'Ne – šlo jim o češtinu.'],
+  ['Obrozencům se říká také buditelé nebo vlastenci.',true,'Ano – buditelé, obrozenci, vlastenci.'],
+  ['Obrozenci věřili, že s jazykem se probudí i celý národ.',true,'Ano – proto „národní obrození“.'],
+];
+const VETY=[
+  ['Pán v cylindru špacíruje po bulváru.','Pán ve vysokém klobouku se prochází po široké ulici se stromy.',['Pán v kočáře jede po silnici.','Pán s deštníkem stojí pod lampou.']],
+  ['Dámy korzují s paraplíčky.','Dámy se procházejí po promenádě se slunečníky.',['Dámy tančí s kloboučky.','Dámy prodávají deštníky.']],
+  ['Na kandelábru už svítí lucerna.','Na sloupu pouliční lampy už svítí lampa.',['Na stole už hoří svíčka.','V divadle už začíná představení.']],
+  ['Před divadlem čeká kočár.','Před divadlem čeká vůz tažený koňmi.',['Před divadlem čeká tramvaj.','Před divadlem čeká vlak.']],
+];
+const PRUM_UZ=[['těžební průmysl','Ostrava'],['textilní průmysl','Liberec'],['strojírenský průmysl','Plzeň'],['pivovarnický průmysl','Žatec']];
+const CR_UH=[['továrny a stroje','cz'],['česká ocel','cz'],['uhlí z dolů','cz'],['sklárny','cz'],['obilí a mouka','uh'],['chov dobytka','uh'],['pole a sady','uh'],['potraviny pro celou říši','uh']];
+const ZAJIMAVOSTI=[
+  ['Proč Národní divadlo vyhořelo?','V srpnu 1881, jen dva měsíce po otevření, vzplála střecha při opravách. Lidé plakali na nábřeží – a hned začali sbírat znovu. Za necelé dva měsíce se vybral přes <b>milion zlatých</b> a roku <b>1883</b> se divadlo otevřelo podruhé.','i:flame|🔥',null,null,'pozar'],
+  ['Z Fidlovačky až na stadion','Píseň <b>Kde domov můj</b> zpíval v Tylově hře slepý houslista Mareš. Lidem se tak líbila, že se z ní stala lidová píseň – a od roku 1918 je to <b>hymna</b>. Dnes ji slyšíš třeba při olympiádě.','i:music|🎵',null,null,'hymna'],
+  ['Kostkový cukr je český vynález','Roku <b>1843</b> ho v <b>Dačicích</b> vymyslel Jakub Kryštof Rad – prý proto, že se jeho žena řízla při sekání homole cukru.','i:candy|🍬'],
+  ['Tužky z Českých Budějovic','Firma Koh-i-noor vyrábí v Českých Budějovicích tužky už od 19. století – a prodávají se po celém světě.','i:pencil|✏️'],
+  ['Zápalky ze Sušice','V Sušici se od roku 1839 vyráběly zápalky. Krabičky s tygry, slony nebo loděmi (jako v učebnici) putovaly do celého světa.','i:flame-kindling|🔥'],
+  ['SOS','Nejslavnější zpráva Morseovou abecedou: <b>··· ––– ···</b>. Znamená „pomoc!“ a lodě ji vysílaly v nouzi. Dodnes ji znají námořníci, letci a radioamatéři.','i:life-buoy|🛟'],
+  ['První zpráva telegrafem','Roku <b>1844</b> poslal Samuel Morse první telegram z Washingtonu do Baltimoru. Za pár let vedly dráty telegrafu i podél našich železnic.','i:radio-tower|📡'],
+  ['Koněspřežka','Ještě před parními vlaky jezdila z <b>Českých Budějovic do Lince</b> železnice, kterou táhli koně. Byla to jedna z prvních železnic na evropské pevnině. Parní vlak přijel do Prahy roku <b>1845</b>.','svg:kocar'],
+  ['Obrozenci na bankovkách','Božena Němcová je na bankovce <b>500 Kč</b>, František Palacký na bankovce <b>1000 Kč</b>. Podívej se doma do peněženky!','i:banknote|💵'],
+  ['První obrozenec psal německy','<b>Josef Dobrovský</b> zkoumal češtinu, ale své knihy psal ještě německy a latinsky – učené knihy se tehdy česky nepsaly. Teprve jeho žáci začali psát česky.','i:scroll-text|📜',null,null,'dobrovsky'],
+  ['Vtipy o obrozencích','Některá krkolomná slova jako „prstobřinkoklap“ si možná vymysleli posměváčci – už tehdy se lidé obrozeneckému přehánění smáli. Ale slova jako <b>hvězdárna</b> nebo <b>zeměpis</b> se ujala skvěle.','i:laugh|😄'],
+  ['Aleš v Národním divadle','Mikoláš Aleš navrhl pro foyer Národního divadla velké obrazy nazvané <b>Vlast</b>. Můžeš je tam vidět dodnes.','i:palette|🎨',null,null,'ales'],
+];
+
+/* ---------- kroky oddílů ---------- */
+const opt3=(ok,pool)=>shuffle([ok,...shuffle(pool.filter(x=>x!==ok)).slice(0,2)]);
+const port3=(ok,pool=Object.keys(OSOBY))=>shuffle([ok,...shuffle(pool.filter(x=>x!==ok)).slice(0,2)]);
+const mezera=(t)=>{ const ok=t.match(/\{([^}]+)\}/)[1], [pred,po]=t.split(/\{[^}]+\}/); return {ok,pred,po}; };
+/* sloty do písemky: [před, správně, po, možnosti, vysvětlení] */
+const S=(pred,ok,po,opts,proc)=>({pred,ok,po,opts:shuffle(opts),proc});
+const T_OSOBY=[
+  ['Česko-německý slovník v pěti dílech napsal ','jungmann'],['Divadelní hru s písněmi Fidlovačka napsal ','tyl'],['Náměty pro České národní pohádky sbírala na venkově ','nemcova'],
+  ['Nejrozsáhlejší dílo o naší minulosti napsal historik ','palacky'],['Vlastenecké obrazy z českých dějin (třeba Jana Žižku) maloval ','ales'],['Loutkové hry s Kašpárkem hrál ','kopecky']];
+const tOsoba=([pred,o])=>S(pred,OSOBY[o].jm,'.',Object.values(OSOBY).map(x=>x.jm),`${OSOBY[o].jm} – ${KR[o]}.`);
+const T_POJMY=()=>[
+  S('Kolem roku 1800 se na úřadech a vyšších školách mluvilo ','německy','.',['německy','česky','latinsky','francouzsky'],'Úředním jazykem byla němčina – Čechy patřily do habsburské monarchie.'),
+  S('Lidem, kteří probouzeli češtinu k životu, říkáme ','obrozenci','.',['obrozenci','Habsburkové','úředníci','rytíři'],'Obrozenci – také buditelé nebo vlastenci.'),
+  S('Doba, kdy se s jazykem probouzel i celý český národ, se jmenuje ','národní obrození','.',['národní obrození','průmyslová revoluce','Rakousko-Uhersko','korzování'],'Národní obrození = probouzení češtiny a českého národa.'),
+  S('Píseň „Kde domov můj“ poprvé zazněla ve hře ','Fidlovačka','.',['Fidlovačka','Babička','Sedmero krkavců','Princ Bajaja'],'Kde domov můj – z Tylovy Fidlovačky.'),
+  S('Obrozenci jezdili po venkově a zapisovali pohádky, pověsti a ','přísloví','.',['přísloví','recepty','zákony','noty'],'Zapisovali pořekadla, pohádky, pověsti a přísloví.'),
+  S('Národní divadlo se postavilo z celonárodní ','sbírky','.',['sbírky','daně','půjčky','pokuty'],'Ze sbírky – každý přispěl, jak mohl.'),
+  S('Nad jevištěm Národního divadla je nápis ','„Národ sobě“','.',['„Národ sobě“','„Císaři pánu“','„Bůh a vlast“','„Vítejte“'],'„Národ sobě“ – národ si divadlo postavil sám.'),
+  S('Mramorovou desku do základů divadla poslali krajané z amerického města ','Chicaga','.',['Chicaga','Londýna','Paříže','Vídně'],'Deska přišla od krajanů z Chicaga.'),
+  S('Když ruční práci v dílnách nahradily stroje v továrnách, říkáme tomu ','průmyslová revoluce','.',['průmyslová revoluce','národní obrození','politika','sbírka'],'Průmyslová revoluce – stroje a továrny.'),
+  S('Telegraf a abecedu z teček a čárek vymyslel ','Samuel Morse','.',['Samuel Morse','Josef Jungmann','František Josef','Mikoláš Aleš'],'Samuel Morse – americký vynálezce.'),
+  S('Politika je ','řízení státu','.',['řízení státu','výroba strojů','sbírání pohádek','stavění divadel'],'Politika = řízení státu.'),
+  S('Roku 1867 rozdělil císař František Josef říši a vzniklo ','Rakousko-Uhersko','.',['Rakousko-Uhersko','České království','Národní divadlo','Habsburské muzeum'],'1867 – Rakousko-Uhersko. Čechy samostatnost nezískaly.'),
+  S('České země se v říši zaměřovaly na průmysl, Uhersko hlavně na ','zemědělství','.',['zemědělství','průmysl','telegrafy','divadla'],'Uhersko – zemědělství a potraviny.'),
+  S('Samostatnost získaly české země až o 50 let později, v roce ','1918','.',['1918','1881','1867','1800'],'1867 + 50 = 1917, samostatnost přišla roku 1918.'),
+];
+const T_DOPLN=()=>[
+  S('Česká ocel, stroje, sklo a ','cukr',' se proslavily po celém světě.',['cukr','banány','káva','čaj'],'Ocel, stroje, sklo a cukr.'),
+  S('Malíř Mikoláš Aleš namaloval vojevůdce ','Jana Žižku','.',['Jana Žižku','Přemysla Oráče','Františka Josefa','Samuela Morse'],'Aleš – Jan Žižka na koni.'),
+  S('Slavnou postavičkou loutkáře Matěje Kopeckého byl ','Kašpárek','.',['Kašpárek','Bivoj','Horymír','Šemík'],'Kopecký – Kašpárek.'),
+  S('Kameny do základů divadla přivezli z Řípu, z Blaníku a z ','Vyšehradu','.',['Vyšehradu','Vídně','Berlína','Budapešti'],'Říp, Blaník, Vyšehrad, Svatobor u Sušice, Trocnov.'),
+  S('Nové slovo „prstobřinkoklap“ (klavír) se ','neujalo','.',['neujalo','ujalo'],'Slova vytvořená podle němčiny se neujala.'),
+  S('Jungmannovo slovo „hvězdárna“ se ','ujalo','.',['ujalo','neujalo'],'Hvězdárna, zeměpis, leden… se ujala.'),
+  ...shuffle(PRISLOVI).slice(0,2).map(([z,k,v,ne])=>S(z+' ',k,'.',[k,...ne],`${z} ${k} – ${v}`)),
+  ...shuffle(POVESTI).slice(0,2).map(([n,o])=>S(o+' → ',n,'',POVESTI.map(p=>p[0]),`${n}: ${o}`)),
+];
+const T_MESTA=()=>TAB.map(([,p,m,,proc])=>S(p[0].toUpperCase()+p.slice(1)+' – ',m,'',['Liberec','Plzeň','Žatec','Ostrava'],proc));
+const T_STROJE=()=>TAB.map(([s,p,,,proc])=>S(s[0].toUpperCase()+s.slice(1)+' → ',p,'',TAB.map(t=>t[1]),proc));
+const T_ZK=()=>[
+  S('Na začátku století se cestovalo kočárem, na konci ','železničním vagonem','.',['železničním vagonem','pěšky','letadlem','raketou'],'Kočár → železniční vagon.'),
+  S('Na začátku se psalo při svíčce, na konci pod ','elektrickou žárovkou','.',['elektrickou žárovkou','loučí','svíčkou','ohněm'],'Svíčka → elektrická žárovka.'),
+  S('Na začátku se psalo ptačím brkem, na konci ','plnicím perem','.',['plnicím perem','křídou','dlátem','husím brkem'],'Ptačí brk → plnicí pero.'),
+  S('Na začátku pracovali lidé v řemeslnické dílně, na konci ','v továrně se stroji','.',['v továrně se stroji','na hradě','v kočáře','v klášteře'],'Dílna → továrna = průmyslová revoluce.'),
+];
+
+const EX=[
+  {id:'a',sk:'Národní obrození',title:'Vítej v 19. století',desc:'Jak se žilo kolem roku 1800, proč němčina a kdo byli obrozenci',ik:'i:hourglass|⏳',foto:'jungmann',barva:'#8c1c2b',kroky:()=>[
+    {typ:'quiz',cast:'Úvod · rok 1800',obr:'i:hourglass|⏳',text:'Vrátíme se o víc než 200 let zpátky – do roku <b>1800</b>. Leccos bylo jako dnes: mohla by ses procházet po pěkných českých městech, cestovat <b>v kočáře</b> po venkově a ve škole se učit číst, psát a počítat. Ale něco bylo jinak! V dějepise by ses učila <b>jen o Habsburcích</b>, a na <b>úřadech</b>, ve <b>vyšších školách</b> a mezi vzdělanými lidmi by všichni mluvili <b>výhradně německy</b>.',
+      q:'Jakým jazykem se kolem roku 1800 mluvilo na úřadech?',ok:'německy',ne:['česky','latinsky'],proc:'Na úřadech, ve vyšších školách a v učené společnosti se mluvilo jen německy.'},
+    {typ:'quiz',cast:'Proč němčina?',obr:'i:landmark|🏛️',text:'Proč? České země už skoro 300 let patřily do <b>habsburské monarchie</b> – obrovské říše, které vládli <b>Habsburkové z Vídně</b>. Pamatuješ si <b>Josefa II.</b>, syna Marie Terezie? Ten nařídil, aby se v celé říši úřadovalo <b>německy</b> – aby si všechny úřady rozuměly. Česky se dál mluvilo hlavně <b>na venkově</b> a mezi obyčejnými lidmi.',
+      q:'Proč byla v Čechách úředním jazykem němčina?',ok:'Čechy patřily do habsburské říše, kde se úřadovalo německy',ne:['Češi zapomněli česky','Němčina byla nejkratší jazyk'],proc:'Čechy byly součástí habsburské monarchie – a v ní se úřadovalo německy.'},
+    {typ:'quiz',cast:'Kdo byli obrozenci',foto:'jungmann',text:'Právě tehdy se sešlo několik českých <b>učenců, umělců a spisovatelů</b>, kteří se rozhodli náš jazyk znovu probudit k životu – <b>obrodit češtinu</b>. Dnes jim říkáme <b>buditelé</b> nebo <b>obrozenci</b> (sami si říkali <b>vlastenci</b>). Věřili, že spolu s jazykem se probudí i celý <b>český národ</b>. Proto se té době říká <b>NÁRODNÍ OBROZENÍ</b>.',
+      q:'Jak se říká lidem, kteří probouzeli češtinu k životu?',ok:'obrozenci neboli buditelé',ne:['Habsburkové','rytíři'],proc:'Obrozenci = buditelé = vlastenci. Obrodili češtinu.'},
+    {typ:'serie',cast:'Pravda, nebo nesmysl?',zadani:'Je to pravda, nebo nesmysl?',pod:'Všechno je z toho, co sis právě přečetla.',fix:true,items:shuffle(PRAVDA_UVOD).map(([q,p,proc])=>({q,opts:['Pravda','Nesmysl'],ok:p?'Pravda':'Nesmysl',proc}))}]},
+  {id:'b',title:'Ulice před divadlem',desc:'Cylindr, paraplíčko, kandelábr… najdi slova z obrázku v učebnici',ik:'i:map-pin|📍',barva:'#b8892b',kroky:()=>[
+    {typ:'scena',mod:'objev',cast:'Procházka 19. stoletím',zadani:'Takhle to mohlo vypadat na ulici v 19. století.',pod:'Ťukni na každé zlaté kolečko a zjisti, jak se tomu tehdy říkalo.',konec:'Všechno objeveno! Teď to zkusíme bez nápovědy.'},
+    {typ:'scena',mod:'ukaz',cast:'Najdi na obrázku',zadani:'Najdi na obrázku a ťukni:',pod:'',items:shuffle(['cylindr','paraplicko','kandelabr','lucerna','bulvar','kocar']),konec:'Všechno jsi našla!'},
+    {typ:'serie',cast:'Co to znamená?',zadani:'Co to slovo znamená?',pod:'Slova z učebnice, str. 18',items:shuffle(['cylindr','paraplicko','kandelabr','lucerna','bulvar','kocar','spac','korz']).map(k=>{ const D={spac:['špacírovat','procházet se'],korz:['korzovat','procházet se po promenádě, aby tě lidé viděli']}; const [w,v]=D[k]||SLOVA19[k]; const pool=['vysoký pánský klobouk','malý deštník, slunečník','ozdobný sloup pouliční lampy','lampa nahoře na sloupu','široká ulice se stromořadím','vůz tažený koňmi','procházet se','procházet se po promenádě, aby tě lidé viděli','dámské šaty s krinolínou','prodavač novin'];
+      const kr={cylindr:'vysoký pánský klobouk',paraplicko:'malý deštník, slunečník',kandelabr:'ozdobný sloup pouliční lampy',lucerna:'lampa nahoře na sloupu',bulvar:'široká ulice se stromořadím',kocar:'vůz tažený koňmi'}[k]||v;
+      return {q:`„${w}“`,opts:opt3(kr,pool.filter(p=>!(k==='spac'&&p.startsWith('procházet se po'))&&!(k==='korz'&&p==='procházet se'))),ok:kr,proc:`${w} = ${D[k]?v:SLOVA19[k][1]}`}; })},
+    {typ:'serie',cast:'Přelož do dnešní češtiny',zadani:'Jak bychom to řekli dnes?',pod:'',items:shuffle(VETY).map(([q,ok,ne])=>({q,opts:shuffle([ok,...ne]),ok,proc:ok}))}]},
+  {id:'c',title:'Slavní obrozenci',desc:'Jungmann, Tyl, Němcová, Palacký, Aleš, Kopecký – skutečné portréty a myšlenková mapa',ik:'i:users|👥',foto:'nemcova',barva:'#1f3a68',kroky:()=>[
+    {typ:'fakta',cast:'Seznam se s obrozenci',zadani:'Ťukni na každý portrét a přečti si, kdo to byl.',pod:'Jsou to skutečné portréty z 19. století.',osoby:true,karty:OBROZENCI.map(o=>[OSOBY[o].jm,OSOBY[o].text,null,o,OSOBY[o].kdo+' · '+OSOBY[o].zivot]),konec:'Všech šest obrozenců znáš!'},
+    {typ:'mmapa',cast:'Myšlenková mapa',zadani:'Dokresli myšlenkovou mapu jako v učebnici.',pod:'Ťukni na prázdné políčko (nebo jdi popořadě) a vyber, co tam patří.',konec:'Myšlenková mapa je hotová – stejná jako v učebnici!'},
+    {typ:'serie',cast:'Kdo jsem?',zadani:'Hádanka: kdo jsem?',pod:'Ťukni na správný portrét.',port:true,items:shuffle(KDO).map(([q,o])=>({q,opts:port3(o),ok:o,proc:`${OSOBY[o].jm} – ${OSOBY[o].kdo}.`}))},
+    {typ:'serie',cast:'Kdo to vytvořil?',zadani:'Kdo to vytvořil?',pod:'',port:true,items:shuffle(DILA).slice(0,8).map(([d,o])=>({q:d,opts:port3(o),ok:o,proc:`${d} – ${OSOBY[o].jm}`}))}]},
+  {id:'d',title:'Slova, která se (ne)ujala',desc:'Hvězdárna ano, prstobřinkoklap ne – a obrozenecká dílna na vlastní slova',ik:'i:book-a|🔤',barva:'#7a4fb5',kroky:()=>[
+    {typ:'quiz',cast:'Nová česká slova',foto:'slovnik',text:'Obrozenci chtěli, aby se česky dalo mluvit o všem – i o vědě. <b>Josef Jungmann</b> proto do svého slovníku přidal slova, která se <b>ujala</b> a používáme je dodnes: <b>leden, únor, březen… prosinec, hvězdárna, zeměpis, dolina, ohromný</b>. Jiní obrozenci ale s velkým nadšením vymýšleli slova <b>po vzoru němčiny</b> – skládali je z několika slov dohromady. Ta byla dlouhá a krkolomná, a tak se <b>neujala</b>.',
+      q:'Které slovo vymyslel nebo oživil Jungmann a používáme ho dodnes?',ok:'hvězdárna',ne:['prstobřinkoklap','nosočistoplena'],proc:'Hvězdárna se ujala – prstobřinkoklap a nosočistoplena ne.'},
+    {typ:'serie',cast:'Rozlušti slovo',zadani:'Co asi znamenalo tohle obrozenecké slovo?',pod:'Rozlož ho na části – napoví ti to.',items:shuffle(SLOVA_NE).map(([w,v,z])=>({q:`„${w}“`,opts:opt3(v,SLOVA_NE.map(s=>s[1])),ok:v,proc:`${w} = ${v} (${z})`}))},
+    {typ:'serie',cast:'Ujalo se, nebo neujalo?',zadani:'Používáme to slovo dodnes?',pod:'',fix:true,items:shuffle([...SLOVA_OK.slice(0,6).map(w=>[w,1]),...SLOVA_NE.map(s=>[s[0],0])]).map(([w,u])=>({q:w,opts:['ujalo se','neujalo se'],ok:u?'ujalo se':'neujalo se',proc:u?`„${w}“ se ujalo – říkáme to dodnes.`:`„${w}“ se neujalo – dnes říkáme ${SLOVA_NE.find(s=>s[0]===w)[1]}.`}))},
+    {typ:'dilna',cast:'Obrozenecká dílna',zadani:'Buď obrozenec! Vymysli česká slova pro dnešní věci.',pod:'Vyber věc, pak první a druhou část slova. Tři slova zapiš do svého slovníku.',cil:3,konec:'Tvůj obrozenecký slovník má tři nová slova! Jungmann by se usmíval.'}]},
+  {id:'e',title:'Pohádky, pověsti, přísloví',desc:'Co obrozenci sbírali na venkově · Palacký, Aleš a Kašpárek',ik:'i:scroll-text|📜',foto:'zizka',barva:'#0f766e',kroky:()=>[
+    {typ:'quiz',cast:'Obrozenci na cestách',obr:'i:feather|🪶',text:'Obrozenci (vlastenci) brzy rozšířili svůj zájem z Prahy do ostatních měst i <b>na venkov</b>. Spisovatelé jezdili po všech koutech české a moravské země a <b>zapisovali stará pořekadla, pohádky, pověsti a přísloví</b> – ve městech se na ně totiž dávno zapomnělo. Začaly se tisknout knihy o dávných příbězích z českých dějin.',
+      q:'Proč obrozenci jezdili po venkově?',ok:'zapisovali staré pohádky, pověsti a přísloví',ne:['prodávali tam noviny','stavěli tam továrny'],proc:'Na venkově zapisovali pořekadla, pohádky, pověsti a přísloví.'},
+    ...shuffle(PRISLOVI).slice(0,4).map((p,i)=>{ const [z,k,v,ne]=p; return {typ:'mezera',cast:'Sešit přísloví',styl:'sesit',mast:'Zapsáno na venkově',msub:`přísloví č. ${i+1}`,zad:'Doplň přísloví, jak ho obrozenci zapsali na venkově.',zadSub:'Pak si přečti, co znamená.',t:`${z} {${k}}.`,ne,proc:`${z} ${k}. Znamená to: ${v}`}; }),
+    {typ:'serie',cast:'Staré pověsti české',zadani:'Která pověst to je?',pod:'Pamatuješ si je ze 4. třídy?',items:shuffle(POVESTI).map(([n,o])=>({q:o,opts:opt3(n,POVESTI.map(p=>p[0])),ok:n,proc:`${n}: ${o}`}))},
+    {typ:'quiz',cast:'Historik Palacký',foto:'palacky',text:'Nejrozsáhlejší dílo o naší minulosti tehdy napsal vynikající historik <b>František Palacký</b>. Připomínal Čechům, že mají dlouhé a slavné dějiny – proto se mu říká „<b>otec národa</b>“.',
+      q:'Čím byl František Palacký?',ok:'historik',ne:['loutkář','vynálezce'],proc:'Palacký – historik, napsal nejrozsáhlejší dílo o naší minulosti.'},
+    {typ:'quiz',cast:'Malíř Mikoláš Aleš',foto:'zizka',text:'I vlastenečtí malíři malovali obrazy z naší dávné historie. <b>Mikoláš Aleš</b> namaloval mnoho vlasteneckých obrazů. Na tomhle (je i v učebnici) je slavný husitský vojevůdce <b>Jan Žižka z Kalicha</b> na koni. Obrozencům připomínal, že Češi byli <b>stateční</b> a mají <b>slavnou minulost</b>.',
+      q:'Koho Aleš na obraze zpodobnil?',ok:'Jana Žižku',ne:['praotce Čecha','císaře Františka Josefa'],proc:'Jan Žižka – slavný vojevůdce z českých dějin.'},
+    {typ:'quiz',cast:'Loutkář Matěj Kopecký',foto:'kopecky',text:'Mnozí obrozenci se rozhodli tvořit <b>pro děti</b>. Jedním z nich byl loutkář <b>Matěj Kopecký</b>. Psal hry, ve kterých vystupovala slavná postavička. Během představení mluvila s diváky a často vstupovala do děje. Stala se symbolem veselého a chytrého hrdiny, který si dovede poradit v každé situaci.',
+      q:'Jak se ta slavná postavička jmenuje?',ok:'Kašpárek',ne:['Bivoj','Šemík'],proc:'Kašpárek – veselý a chytrý hrdina Kopeckého loutkových her.'}]},
+  {id:'f',sk:'Národní divadlo',title:'Národ sobě',desc:'Sbírka, základní kameny, deska z Chicaga – a noviny z roku 1868',ik:'i:theater|🎭',foto:'nd',barva:'#a2402a',kroky:()=>[
+    {typ:'quiz',cast:'Všechno je „národní“',foto:'muzeum',text:'Všechno významné mělo tehdy v názvu slovo <b>národní</b>. Lidé nadšeně sledovali velké stavby, které vyrostly v Praze. Už roku <b>1818</b> vzniklo <b>Národní muzeum</b> (tahle velká budova je z roku 1891). A Češi mnoho let usilovali o <b>Národní divadlo</b>, kde by se hrálo <b>česky</b>.',
+      q:'Které slovo měly v názvu všechny důležité stavby?',ok:'národní',ne:['císařský','německý'],proc:'Národní muzeum, Národní divadlo… všechno bylo „národní“.'},
+    {typ:'quiz',cast:'Celonárodní sbírka',foto:'nd',text:'Na stavbu <b>Národního divadla</b> se pořádala <b>celonárodní sbírka</b>. Každý přispěl částkou, jakou jen mohl – bohatí i chudí. Proto je nad jevištěm dodnes nápis <b>„Národ sobě“</b>: národ si divadlo postavil <b>sám pro sebe</b>. Otevřelo se roku <b>1881</b>.',
+      q:'Co znamená nápis „Národ sobě“?',ok:'národ si divadlo postavil sám, ze svých peněz',ne:['divadlo daroval národu císař','do divadla smí jen Češi'],proc:'„Národ sobě“ – národ si divadlo postavil sám pro sebe.'},
+    {typ:'kameny',cast:'Základní kameny',zadani:'Polož do základů divadla správné kameny!',pod:'Kameny se vylámaly na významných místech naší vlasti. A jeden dar přišel až z Ameriky.',konec:'Základy jsou položené – divadlo může růst!'},
+    ...shuffle(ND_NOVINY.slice(0,4)).concat([ND_NOVINY[4]]).map((n,i)=>({typ:'mezera',cast:'Vlastenecký posel',styl:'noviny',mast:'Vlastenecký posel',msub:`Praha, ${n[0]} · č. ${i+1}`,tit:n[1],zad:'Doplň do novinové zprávy chybějící slovo.',zadSub:'Noviny z doby, kdy se stavělo Národní divadlo.',t:n[2],ne:n[3],proc:n[4]}))]},
+  {id:'g',sk:'Průmyslová revoluce',title:'Stroje místo rukou',desc:'Kočár → vagon, brk → pero · průmysl a města · české výrobky',ik:'i:factory|🏭',foto:'viadukt',barva:'#4b5563',kroky:()=>[
+    {typ:'predpo',cast:'Začátek a konec století',zadani:'Co se změnilo během 19. století?',pod:'Ťukni na každý otazník vpravo.',konec:'V 19. století proběhla průmyslová revoluce!'},
+    {typ:'quiz',cast:'Průmyslová revoluce',foto:'viadukt',text:'Na začátku 19. století by tví rodiče nejspíš pracovali ve své <b>řemeslnické dílně</b>, na konci už ve velké <b>továrně s mechanickými stroji</b>. Ruční práci nahradily <b>stroje</b> – tomu se říká <b>průmyslová revoluce</b>. Přivezla k nám i <b>železnici</b> a parní lokomotivy.',
+      q:'Co je průmyslová revoluce?',ok:'ruční práci nahradily stroje v továrnách',ne:['lidé začali mluvit česky','postavilo se Národní divadlo'],proc:'Průmyslová revoluce = stroje a továrny místo ruční práce.'},
+    {typ:'serie',cast:'Začátek, nebo konec?',zadani:'Bylo to spíš na začátku, nebo na konci 19. století?',pod:'',fix:true,items:shuffle(ZACKON).map(([q,z])=>({q,opts:['na začátku století','na konci století'],ok:z==='začátek'?'na začátku století':'na konci století',proc:z==='začátek'?`${q} – to bylo ještě na začátku století.`:`${q} – to přinesl konec století.`}))},
+    {typ:'tab',cast:'Stroje, průmysl a města',zadani:'Doplň tabulku z učebnice: ke strojům průmysl a město.',pod:'Ťukni na prázdné políčko a vyber. Města se ti ukážou na mapě.',konec:'Tabulka je správně – a víš, kde ta města leží!'},
+    {typ:'quiz',cast:'České výrobky',obr:'i:gem|💎',text:'Průmyslová revoluce proslavila naši zemi po celém světě. <b>Česká ocel, české stroje, české sklo</b> nebo třeba <b>český cukr</b> byly už v 19. století velice známé a žádané v Evropě i v zámoří. Na obrázku v učebnici jsou <b>zápalky</b>, <b>kostkový cukr</b> a <b>tužka</b> – i ty se u nás vyráběly a vyvážely do světa.',
+      q:'Co z českých zemí bylo žádané v Evropě i v zámoří?',ok:'ocel, stroje, sklo a cukr',ne:['banány a káva','zlato a diamanty'],proc:'Česká ocel, stroje, sklo a cukr.'},
+    {typ:'serie',cast:'Česká výroba, nebo novinka ze světa?',zadani:'Je to česká výroba, nebo novinka zahraničních vynálezců?',pod:'Bylo to i naopak – do Čech přicházely vynálezy z ciziny.',fix:true,items:shuffle(ODKUD).map(([q,o,proc])=>({q,opts:['česká výroba','novinka ze světa'],ok:o==='cz'?'česká výroba':'novinka ze světa',proc}))},
+    {typ:'chytej',cast:'Chytačka',zadani:'Chytej jen <b>novinky 19. století</b>!',pod:'Staré věci a věci z budoucnosti nech spadnout.',dobre:CHYT_OK,spatne:CHYT_NE,cil:10,konec:'Deset novinek chyceno – průmyslovou revoluci máš v malíčku!'}]},
+  {id:'h',title:'Telegraf pana Morse',desc:'Tečky a čárky: rozlušti telegramy a odvysílej SOS',ik:'i:radio-tower|📡',foto:'morse',barva:'#2858c2',kroky:()=>[
+    {typ:'quiz',cast:'Samuel Morse',foto:'morse',text:'Přelomem v dorozumívání byl vynález Američana jménem <b>Samuel Morse</b> [čti morz]. Byl to stroj na dálkové dorozumívání – <b>telegraf</b>. Pan Morse pro něj sestavil i systém znaků místo písmen: <b>Morseovu abecedu</b>. Tvoří ji <b>tečky a čárky</b> – napsané, zvukové nebo světelné.',
+      q:'Z čeho se skládá Morseova abeceda?',ok:'z teček a čárek',ne:['z obrázků','z číslic'],proc:'Tečky a čárky – krátký a dlouhý signál.'},
+    {typ:'morse',cast:'Rozlušti telegram',zadani:'Přišly telegramy! Rozlušti je.',pod:'Ke každé skupině teček a čárek najdi v tabulce písmeno. Můžeš si je i poslechnout.',slova:shuffle(TELEGRAMY).slice(0,3),konec:'Všechny telegramy rozluštěné!'},
+    {typ:'klic',cast:'Telegrafista',zadani:'Teď jsi telegrafistka! Odvysílej SOS.',pod:'Krátce ťukni = tečka, podrž = čárka. Nebo použij tlačítka.',cil:'SOS',konec:'SOS odvysíláno! Zkus si klidně odvysílat i své jméno.'},
+    {typ:'quiz',cast:'Morseovka dnes',obr:'i:life-buoy|🛟',text:'Učebnice se ptá: <b>kde se Morseova abeceda používá dodnes?</b> Znají ji <b>radioamatéři</b>, <b>námořníci</b> a <b>letci</b>. Nejslavnější je signál <b>SOS</b> (··· ––– ···) – volání o pomoc. A dá se vysílat i <b>světlem</b> – baterkou nebo zrcátkem. Učí se ji i skauti.',
+      q:'Co znamená signál SOS?',ok:'volání o pomoc',ne:['dobrou noc','vše v pořádku'],proc:'SOS = pomoc! Tři tečky, tři čárky, tři tečky.'}]},
+  {id:'i',title:'Rakousko-Uhersko',desc:'Politika, rok 1867, mapa říše – a celé století na časové ose',ik:'i:map|🗺️',foto:'fj',barva:'#5b6b2f',kroky:()=>[
+    {typ:'quiz',cast:'Bohaté české země',mapa:{velke:true},text:'V 19. století byly české země <b>hospodářsky nejdůležitější</b> v celé habsburské říši. Život se zlepšoval a úspěchy dodávaly Čechům sebevědomí. Stále ale nebyl vyřešen nejdůležitější problém – <b>politická samostatnost</b>. České země byly ztracené v obrovském soustátí Habsburků, kde po samostatnosti toužilo mnoho národů. <b>Politika</b> je <b>řízení státu</b> – týká se veřejných věcí všech lidí.',
+      q:'Co je politika?',ok:'řízení státu',ne:['výroba strojů','sbírání pohádek'],proc:'Politika = řízení státu. Týká se veřejných věcí všech lidí.'},
+    {typ:'quiz',cast:'Rok 1867',foto:'koruna',text:'Naděje zasvitla, když se císař <b>František Josef</b> rozhodl rozdělit svůj obrovský stát na více částí. Češi doufali, že jednou z nich bude zase <b>České království</b>. Jenže císař roku <b>1867</b> vyhlásil jiný název: <b>Rakousko-Uhersko</b>. Nechal se korunovat uherským králem (na obrázku) – českým ne. Čechy, Morava a Slezsko samostatnost nezískaly.',
+      q:'Jaký stát vznikl roku 1867?',ok:'Rakousko-Uhersko',ne:['České království','Československo'],proc:'1867 – Rakousko-Uhersko. Češi samostatnost nezískali.'},
+    {typ:'ru',cast:'Mapa říše',zadani:'Najdi na mapě Rakouska-Uherska (kolem roku 1870):',pod:'Země a hlavní města.',items:[...shuffle(['cechy','morava','slezsko','uhersko','halic','tyrol','dolni']).map(z=>({z})),...shuffle(['praha','viden','budapest']).map(m=>({m}))],konec:'Mapu říše znáš!'},
+    {typ:'serie',cast:'Průmysl, nebo zemědělství?',zadani:'Patří to spíš k českým zemím, nebo k Uhersku?',pod:'České země = průmysl, Uhersko = zemědělství (potraviny).',fix:true,items:shuffle(CR_UH).map(([q,z])=>({q,opts:['české země','Uhersko'],ok:z==='cz'?'české země':'Uhersko',proc:z==='cz'?`${q} – české země se zaměřovaly na průmysl.`:`${q} – Uhersko se zaměřovalo na zemědělství a potraviny.`}))},
+    {typ:'quiz',cast:'Ještě 50 let',foto:'fj',text:'Čechy, Morava a Slezsko musely na samostatnost počkat <b>ještě dalších 50 let</b>. Stalo se to až po první světové válce, <b>28. října 1918</b>, kdy vzniklo <b>Československo</b>. A víš, co se v tom roce poprvé hrálo jako hymna? Píseň <b>Kde domov můj</b> z Tylovy Fidlovačky!',
+      q:'Kdy získaly české země samostatnost?',ok:'roku 1918',ne:['roku 1867','roku 1881'],proc:'1867 + 50 let ≈ 1918. Tehdy vzniklo Československo.'},
+    {typ:'osa',cast:'Časová osa 19. století',zadani:'Seřaď události od nejstarší po nejnovější.',pod:'Ťukej v pořadí – na ose se objeví rok.',konec:'Celé 19. století na časové ose!'}]},
+  {id:'j',sk:'Zkoušení a písemka',title:'Zkoušení u tabule',akuz:'zkoušení u tabule',desc:'Pan učitel se ptá, ty odpovídáš nahlas – pak zkontroluješ a ohodnotíš se',ik:'i:presentation|🧑‍🏫',barva:'#2f4a3a',kroky:()=>[
+    {typ:'zkouseni',cast:'Zkoušení u tabule',n:8}]},
+  {id:'k',title:'Zkušební písemka',akuz:'zkušební písemku',desc:'Nanečisto, pokaždé trochu jiná – obrozenci, pojmy, přísloví, pověsti',ik:'i:file-pen-line|📝',barva:'#4b6584',kroky:()=>[
+    {typ:'test',cast:'Zkušební písemka · nanečisto',zahlavi:'Zkušební písemka · Vlastivěda',casti:[
+      {nadpis:'Kdo to byl? Doplň jméno.',sloty:shuffle(T_OSOBY).slice(0,3).map(tOsoba)},
+      {nadpis:'Doplň správné slovo.',sloty:shuffle([...T_POJMY(),...T_DOPLN()]).slice(0,9)},
+      {nadpis:'Průmysl a města',sloty:shuffle([...T_MESTA(),...T_STROJE()]).slice(0,3)}]}]},
+  {id:'l',title:'Písemka: Národní obrození',akuz:'písemku o národním obrození',desc:'Velká písemka podle učebnice (str. 18–23). Oprava červenou propiskou a známka.',ik:'i:graduation-cap|🎓',barva:'#1b3f93',kroky:()=>[
+    {typ:'test',cast:'Písemka · O životě Čechů v 19. století',zahlavi:'Písemka · Vlastivěda · O životě Čechů v 19. století',casti:[
+      {nadpis:'Obrozenci: kdo to udělal?',sloty:T_OSOBY.map(tOsoba)},
+      {nadpis:'Doplň správné slovo.',sloty:shuffle(T_POJMY()).slice(0,10)},
+      {nadpis:'Přiřaď k průmyslu město, kde se mu dařilo.',sloty:T_MESTA()},
+      {nadpis:'Jak se změnil život během 19. století?',sloty:T_ZK()}]}]},
+  {id:'m',title:'Zajímavosti navíc',desc:'Požár divadla, kostkový cukr, SOS, obrozenci na bankovkách… (do písemky nemusíš)',ik:'i:sparkles|✨',barva:'#8a6d3b',navic:true,kroky:()=>[
+    {typ:'fakta',cast:'Zajímavosti navíc',zadani:'Ťukni na otázku a otoč kartičku.',pod:'Tohle do písemky nemusíš – ale je to dobré vědět.',karty:ZAJIMAVOSTI,konec:'Všechny zajímavosti přečtené!'}]},
+];
+
+/* ---------- stav ---------- */
+const KEY='obrozeni-v1';
+let store={hv:{},zn:{},muted:false};
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') store=Object.assign(store,s); }catch(e){} if(!store.hv||typeof store.hv!=='object') store.hv={}; if(!store.zn||typeof store.zn!=='object') store.zn={}; Snd.muted=!!store.muted; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+let st=null, cleanupFn=null;
+function cleanup(){ if(cleanupFn){ const f=cleanupFn; cleanupFn=null; f(); } try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} Snd.vypnout(); }
+function updateHvezdy(){ $('#hvezdy').textContent=EX.reduce((a,e)=>a+(+store.hv[e.id]||0),0); }
+function updateMute(){ $('#mute').innerHTML=ikona(store.muted?'i:volume-x|🔇':'i:volume-2|🔊'); ikony(); }
+function show(id){ cleanup(); $('#home').hidden=id!=='home'; $('#ex').hidden=id!=='ex'; $('#back').hidden=id==='home'; window.scrollTo(0,0); }
+const FOOT='<div class="fb" id="fb"></div><div class="nav" id="nav"></div>';
+function fb(t,cls){ const f=$('#fb'); if(!f) return; f.innerHTML=t?`<span class="fbt">${t}</span>`:''; f.className='fb '+(cls||''); }
+
+function renderHome(){
+  st=null; $('#h1').textContent='Národní obrození'; $('#sub').textContent='Vlastivěda · O životě Čechů v 19. století · příprava na písemku';
+  const vse=EX.filter(e=>!e.navic).every(e=>store.hv[e.id]);
+  $('#home').innerHTML=`<div class="titul"><div class="rok">1800 · 1818 · 1867 · 1881 · 1900</div><h2>Národní obrození</h2><div class="orn">❦ ❦ ❦</div>
+      <p>Vydej se do 19. století: proč se v Čechách mluvilo německy, jak obrozenci probudili češtinu, jak si národ postavil divadlo, co přinesla průmyslová revoluce a jak vzniklo Rakousko-Uhersko. Na konci zkoušení u tabule a písemka. <span class="ruka">Lado, to dáš!</span></p></div>
+    <div class="karty">${EX.map((e,i)=>{ const h=store.hv[e.id]||0, zn=store.zn[e.id];
+      const mini=e.foto?`<span class="mini mfoto"><img src="${OBRAZY[e.foto].th}" alt=""${OBRAZY[e.foto].pos?` style="object-position:${OBRAZY[e.foto].pos}"`:''}></span>`:`<span class="mini">${ikona(e.ik)}</span>`;
+      return `<button class="exCard${h&&!zn?' hotove':''}${e.navic?' navic':''}" data-i="${i}" style="--c:${e.barva}">${zn?`<span class="zn" title="Nejlepší známka">${zn}</span>`:''}<span class="num">${i+1}</span><span class="tx"><b>${e.title}</b><small>${e.desc}</small><span class="hv">${'★'.repeat(h)}<span class="off">${'★'.repeat(3-h)}</span></span></span>${mini}</button>`; }).join('')}</div>
+    ${vse?'<div class="banner">Všechno procvičeno – na písemku jsi připravená!</div>':''}
+    <div class="homeBtns"><button class="tipB" id="tipTahak">${ikona('i:book-open|📖')} Tahák – všechno důležité na jednom místě</button><button class="tipB" id="tipGal">${ikona('i:images|🖼️')} Obrazárna</button></div>`;
+  updateHvezdy(); show('home'); ikony();
+}
+function startEx(i){ zavriFinale(); const ex=EX[i]; st={idx:i,ex,kroky:ex.kroky(),i:0,chyby:0,ck:0,done:false,perf:[]}; $('#h1').textContent=ex.title; show('ex'); renderKrok(); }
+function renderKrok(){ cleanup(); const k=st.kroky[st.i]; st.done=false; st.ck=0; $('#sub').textContent=k.cast; renderDots();
+  const c=$('#card'); c.className='card typ-'+k.typ; c.innerHTML=''; R[k.typ](k,c); ikony(); void c.offsetWidth; c.classList.add('vjezd'); window.scrollTo(0,0); }
+function renderDots(){ $('#dots').innerHTML=st.kroky.map((k,i)=>`<i class="${i<st.i||(i===st.i&&st.done)?(st.perf[i]?'ok':'done'):i===st.i?'cur':''}"></i>`).join(''); $('#pocet').textContent=`${st.i+1} / ${st.kroky.length}`; }
+function chyba(msg){ st.chyby++; st.ck++; Snd.buzz(); fb(msg,'bad'); }
+function hotovo(msg,opt={}){ if(!st||st.done) return; st.done=true; st.perf[st.i]=st.ck===0; if(!opt.tichy) Snd.ding(); if(msg) fb(msg,opt.cls||'good'); if(!opt.bezOdmeny) odmena(); renderDots();
+  const last=st.i===st.kroky.length-1; $('#nav').innerHTML=`<button class="dalsi" id="dalsiB">${last?'Dokončit':'Další →'}</button>`; $('#dalsiB').addEventListener('click',dalsi); }
+function dalsi(){ if(!st||!st.done) return; if(st.i>=st.kroky.length-1) finale(); else { st.i++; renderKrok(); } }
+const ziva=(ja,k)=>st===ja&&!st.done&&st.kroky[st.i]===k;
+
+/* ---------- jednotlivé typy úkolů ---------- */
+const R={};
+function moznosti(c,sel,k,okText){ c.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return;
+  if(b.textContent===okText){ c.querySelectorAll(sel).forEach(x=>{ x.disabled=true; if(x===b) x.classList.add('spravne'); }); jiskry(b,10); hotovo(esc(k.proc)); }
+  else { b.disabled=true; shake(b); chyba(k.text?'Ještě ne. Přečti si text ještě jednou.':'Ještě ne. Zkus jinou odpověď.'); } })); }
+R.quiz=(k,c)=>{
+  const opts=shuffle([k.ok,...k.ne]);
+  const vlevo=k.foto?`<div class="pFoto">${fotoHTML(k.foto)}<small>${esc(OBRAZY[k.foto].t)}</small></div>`:k.mapa?'':`<span class="obrE">${ikona(k.obr||'i:lightbulb|💡')}</span>`;
+  const mapa=k.mapa?`<div class="mapaW" style="margin-bottom:8px">${mapaSVG({...k.mapa,popisky:false,mesta:['praha','viden','budapest']})}</div><p class="legenda" style="margin-bottom:14px"><span><i style="background:#a690c6"></i>české země</span><span><i style="background:#e8c7b8"></i>rakouská část</span><span><i style="background:#c9d7a6"></i>uherská část</span></p>`:'';
+  const info=k.text?`${mapa}<div class="pribeh">${vlevo}<p>${k.text}</p></div>`:'';
+  c.innerHTML=`${info}<div class="ukol otq"><small>${k.text?'Přečti si to a odpověz':'Vyber správnou odpověď'}</small>${esc(k.q)}</div>
+    <div class="opts${opts.some(o=>o.length>26)?' jeden':''}" style="--n:${opts.length}">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>${FOOT}`;
+  moznosti(c,'.opt',k,k.ok);
+};
+R.serie=(k,c)=>{
+  const items=k.items, N=items.length, ja=st; let i=0, lock=false;
+  c.innerHTML=`<div class="ukol">${k.zadani}${k.pod?`<small>${k.pod}</small>`:''}</div>
+    <div class="srTop"><span class="pocit" id="srN"></span><div class="srBar"><i id="srBar"></i></div></div>
+    <div class="srQ" id="srQ"></div><div id="srO"></div>${FOOT}`;
+  const ukaz=()=>{ const it=items[i]; lock=false;
+    const Q=$('#srQ'); Q.innerHTML=`<span class="srW">${esc(it.q)}</span>${it.foto?`<div class="srFoto">${fotoHTML(it.foto)}</div>`:''}`; Q.classList.toggle('dlouha',it.q.length>28);
+    Q.classList.remove('pop'); void Q.offsetWidth; Q.classList.add('pop');
+    $('#srN').textContent=`${i+1} / ${N}`; $('#srBar').style.width=(i/N*100)+'%';
+    const opts=k.fix?it.opts:shuffle(it.opts);
+    if(k.port) $('#srO').innerHTML=`<div class="porty">${opts.map(o=>`<button class="port" data-o="${o}"><img src="${OBRAZY[o].th}" alt=""><b>${esc(OSOBY[o].jm)}</b><small>${esc(OSOBY[o].kdo)}</small></button>`).join('')}</div>`;
+    else { const dl=opts.some(o=>o.length>20); $('#srO').innerHTML=`<div class="srOpts${dl?' dlouhe':''}">${opts.map((o,j)=>`<button class="sro" data-o="${esc(o)}" style="--k:${['#1f3a68','#8c1c2b','#0f766e'][j%3]}">${esc(o)}</button>`).join('')}</div>`; }
+    $$('#srO button').forEach(b=>b.addEventListener('click',()=>{ if(st!==ja||st.done||lock||b.disabled) return; const o=b.dataset.o;
+      if(o===it.ok){ lock=true; b.classList.add('spravne'); jiskry(b,8);
+        Snd.ok(); fb('✓ '+esc(it.proc),'good'); i++; $('#srBar').style.width=(i/N*100)+'%';
+        setTimeout(()=>{ if(!ziva(ja,k)) return; if(i>=N) hotovo(esc(k.konec||'Celá série je hotová!')); else { fb(''); ukaz(); } },1200); }
+      else { b.disabled=true; shake(b); chyba('Ještě ne – '+esc(k.port?`to je ${OSOBY[o].jm} (${OSOBY[o].kdo}).`:it.proc)); } })); };
+  ukaz();
+};
+/* ulice 19. století: objevuj / najdi */
+R.scena=(k,c)=>{
+  const objev=k.mod==='objev', ja=st, items=k.items||[], N=objev?HS.length:items.length; let i=0, lock=false; const nalez=new Set();
+  c.innerHTML=`<div class="ukol">${k.zadani}${k.pod?`<small>${k.pod}</small>`:''}</div>
+    ${objev?'':`<div class="srTop"><span class="pocit" id="srN"></span><div class="srBar"><i id="srBar"></i></div></div><div class="mQ" id="mQ"></div>`}
+    <div class="scenaW">${scenaSVG(objev?'objev':'')}</div>
+    ${objev?`<div class="slovoK" id="slovoK"><span>${ikona('i:hand|👆')} Ťukni na zlaté kolečko na obrázku.</span></div>`:''}${FOOT}`;
+  const svg=c.querySelector('.scena'), hs=w=>svg.querySelector(`.hs[data-w="${w}"]`);
+  const ukaz=()=>{ $('#srN').textContent=`${i+1} / ${N}`; $('#srBar').style.width=(i/N*100)+'%'; const Q=$('#mQ'); Q.innerHTML=`Ťukni na: <b>${SLOVA19[items[i]][0]}</b>`; Q.classList.remove('pop'); void Q.offsetWidth; Q.classList.add('pop'); };
+  if(objev) fb(`Objeveno 0 z ${N}`); else ukaz();
+  svg.addEventListener('click',e=>{ const g=e.target.closest('.hs'); if(!g||!ziva(ja,k)||lock) return; const w=g.dataset.w;
+    if(objev){ const [slovo,vyzn]=SLOVA19[w]; g.classList.add('ok'); Snd.tick(); $('#slovoK').innerHTML=`<b>${esc(slovo)}</b><span>= ${esc(vyzn)}</span>`;
+      if(!nalez.has(w)){ nalez.add(w); jiskry(g,6); Snd.ok(); }
+      if(nalez.size>=N) hotovo(esc(k.konec)); else fb(`Objeveno ${nalez.size} z ${N}`); return; }
+    const cil=items[i];
+    if(w===cil){ lock=true; g.classList.add('ok'); jiskry(g,8); Snd.ok(); fb(`✓ ${esc(SLOVA19[w][0])} = ${esc(SLOVA19[w][1])}`,'good'); i++; $('#srBar').style.width=(i/N*100)+'%';
+      setTimeout(()=>{ if(!ziva(ja,k)) return; lock=false; if(i>=N) hotovo(esc(k.konec)); else { fb(''); ukaz(); } },1100); }
+    else { g.classList.add('zle'); setTimeout(()=>g.classList.remove('zle'),700); chyba(`To je ${esc(SLOVA19[w][0].split(',')[0])}${w==='par'||w==='divadlo'?'':' – '+esc(SLOVA19[w][1])}. Hledej: <b>${esc(SLOVA19[cil][0])}</b> (${esc(SLOVA19[cil][1])}).`); } });
+};
+/* časová osa */
+R.osa=(k,c)=>{
+  const N=OSA.length; let i=0; const chips=shuffle(OSA.map((x,j)=>({j,r:x[0],t:x[1]})));
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <ol class="osa" id="osa">${OSA.map((x,j)=>`<li data-j="${j}"${j===0?' class="cur"':''}><span class="oR">?</span><span class="oT"></span></li>`).join('')}</ol>
+    <div class="chips dlouhe">${chips.map((x,ci)=>`<button class="chip" data-c="${ci}">${esc(x.t)}</button>`).join('')}</div>${FOOT}`;
+  c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return; const x=chips[+b.dataset.c];
+    if(x.j===i){ const li=c.querySelector(`#osa li[data-j="${i}"]`); li.querySelector('.oR').textContent=x.r; li.querySelector('.oT').textContent=x.t; li.classList.remove('cur'); li.classList.add('ok');
+      b.disabled=true; b.classList.add('pryc'); Snd.ok(); jiskry(li,6); i++; const n=c.querySelector(`#osa li[data-j="${i}"]`); if(n) n.classList.add('cur');
+      if(i>=N) hotovo(esc(k.konec)); else fb(`✓ ${x.r} – ${esc(x.t)}`,'good'); }
+    else { shake(b); chyba(x.j>i?`Tohle se stalo až v roce ${x.r}. Hledej něco staršího.`:`Ještě ne.`); } }));
+};
+/* myšlenková mapa */
+R.mmapa=(k,c)=>{
+  const sloty=[]; MM.forEach((v,vi)=>v.s.forEach((t,si)=>sloty.push({vi,si,t})));
+  const poradi=[0,2,4,6,1,3,5,7]; // nejdřív první patro, pak druhé
+  const hot=new Set(); let cur=poradi[0];
+  const chips=shuffle(sloty.map((s,j)=>({j,t:s.t})));
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="mm"><div class="mmC">Národní obrození</div><div class="mmV">${MM.map((v,vi)=>`<div class="mmK"><div class="mmH">${v.o?`<img src="${OBRAZY[v.o].th}" alt="">`:ikona('i:users|👥')}<span>${esc(v.h)}</span></div>
+      ${v.s.map((t,si)=>`<span class="mmA">↓</span><button class="mmS" data-j="${vi*2+si}">&nbsp;</button>`).join('')}</div>`).join('')}</div></div>
+    <div class="banka"><span class="bT">Co patří do žlutého políčka?</span><div class="chips dlouhe">${chips.map((x,ci)=>`<button class="chip" data-c="${ci}">${esc(x.t)}</button>`).join('')}</div></div>${FOOT}`;
+  const mark=()=>c.querySelectorAll('.mmS').forEach(b=>b.classList.toggle('cur',+b.dataset.j===cur));
+  mark();
+  c.querySelectorAll('.mmS').forEach(b=>b.addEventListener('click',()=>{ if(st.done||hot.has(+b.dataset.j)) return; cur=+b.dataset.j; mark(); Snd.tick(); fb(''); }));
+  c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled||cur==null) return; const x=chips[+b.dataset.c];
+    if(x.j===cur){ const s=c.querySelector(`.mmS[data-j="${cur}"]`); s.textContent=x.t; s.classList.remove('cur'); s.classList.add('ok'); hot.add(cur); b.disabled=true; b.classList.add('pryc'); Snd.ok(); jiskry(s,6);
+      cur=poradi.find(j=>!hot.has(j)); if(cur===undefined) cur=null; mark();
+      if(cur==null) hotovo(esc(k.konec)); else fb('✓ Správně!','good'); }
+    else { shake(b); const sx=sloty[x.j], sc=sloty[cur];
+      chyba(sx.vi===sc.vi?'Tohle patří ke stejnému obrozenci, ale do jiného políčka.':`Tohle patří k: <b>${esc(MM[sx.vi].h)}</b>.`); } }));
+};
+/* obrozenecká dílna – tvořivá, bez chyb */
+R.dilna=(k,c)=>{
+  let vi=0, a=null, b=null; const zapsano=[];
+  const slovo=()=>(a||'')+(b||'');
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="dil"><div class="dilVec" id="dVec">${DILNA.map((d,j)=>`<button class="vbtn${j===0?' on':''}" data-v="${j}">${ikona(d.ik)}<span>${d.v}</span></button>`).join('')}</div>
+    <div class="dilRad" id="dA"></div><div class="dilRad" id="dB"></div>
+    <div class="dilSlovo" id="dS"></div>
+    <div style="text-align:center"><button class="sek" id="dZap" disabled>${ikona('i:pen-line|🖋️')} Zapsat do slovníku</button></div>
+    <div class="slovnik"><h4>Můj obrozenecký slovník</h4><ol id="dSl"></ol><p class="prazdny" id="dPr">Zatím prázdný – vymysli první slovo!</p></div></div>${FOOT}`;
+  const kresli=()=>{ const d=DILNA[vi];
+    $('#dA').innerHTML=`<span>první část</span>${d.a.map(x=>`<button class="chip${a===x?' vybrano':''}" data-a="${x}">${x}-</button>`).join('')}`;
+    $('#dB').innerHTML=`<span>druhá část</span>${d.b.map(x=>`<button class="chip${b===x?' vybrano':''}" data-b="${x}">-${x}</button>`).join('')}`;
+    $('#dS').innerHTML=a||b?`${a?esc(a):'<span class="pl">…</span>'}${b?esc(b):'<span class="pl">…</span>'}`:'<span class="pl">tvoje slovo</span>';
+    $('#dZap').disabled=!(a&&b);
+    c.querySelectorAll('.vbtn').forEach(x=>{ x.classList.toggle('on',+x.dataset.v===vi); x.classList.toggle('hot',zapsano.some(z=>z.vi===+x.dataset.v)); }); };
+  kresli();
+  c.querySelector('.dil').addEventListener('click',e=>{ const v=e.target.closest('.vbtn'), ca=e.target.closest('[data-a]'), cb=e.target.closest('[data-b]');
+    if(v){ vi=+v.dataset.v; a=b=null; Snd.tick(); kresli(); }
+    if(ca){ a=ca.dataset.a; Snd.tick(); kresli(); }
+    if(cb){ b=cb.dataset.b; Snd.tick(); kresli(); } });
+  $('#dZap').addEventListener('click',()=>{ if(!(a&&b)) return; const w=slovo(), d=DILNA[vi];
+    const i2=zapsano.findIndex(z=>z.vi===vi); if(i2>=0) zapsano.splice(i2,1); zapsano.push({vi,w});
+    $('#dSl').innerHTML=zapsano.map(z=>`<li><i>${esc(z.w)}</i> = ${esc(DILNA[z.vi].v)}</li>`).join(''); $('#dPr').hidden=true;
+    Snd.pero(); jiskry($('#dS'),10);
+    const kom=w.length>13?'Krkolomné jako prstobřinkoklap!':w==='vzducholoď'?'Tohle slovo opravdu existuje – vzducholoď!':pick(['Jungmann by se usmíval.','Tohle by se možná i ujalo!','Pěkně obrozenecké!','To by v kavárně vzbudilo pozornost!']);
+    const dalsiV=DILNA.findIndex((x,j)=>!zapsano.some(z=>z.vi===j));
+    if(!st.done&&zapsano.length>=k.cil) hotovo(`„${esc(w)}“ = ${esc(d.v)}. ${kom} `+esc(k.konec));
+    else if(!st.done) fb(`„${esc(w)}“ = ${esc(d.v)}. ${kom}`,'good');
+    else fb(`„${esc(w)}“ = ${esc(d.v)}. ${kom}`,'good');
+    if(dalsiV>=0){ vi=dalsiV; } a=b=null; kresli(); });
+};
+/* text s mezerou (noviny / sešit přísloví) */
+R.mezera=(k,c)=>{
+  const {ok,pred,po}=mezera(k.t), opts=shuffle([ok,...k.ne]);
+  c.innerHTML=`<div class="ukol">${k.zad}${k.zadSub?`<small>${k.zadSub}</small>`:''}</div>
+    <article class="noviny ${k.styl||''}"><header class="nMast"><span>${esc(k.mast)}</span><small>${esc(k.msub||'')}</small></header>
+    ${k.tit?`<h3 class="nTit">${esc(k.tit)}</h3>`:''}<p class="nTx">${esc(pred)}<span class="gap cur" id="nG">&nbsp;</span>${esc(po)}</p></article>
+    <div class="opts" style="--n:${opts.length}">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join('')}</div>${FOOT}`;
+  c.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return;
+    if(b.textContent===ok){ const g=$('#nG'); g.textContent=ok; g.classList.remove('cur'); g.classList.add('ok'); c.querySelectorAll('.opt').forEach(x=>{ x.disabled=true; if(x===b) x.classList.add('spravne'); }); jiskry(g,10); hotovo(esc(k.proc)); }
+    else { b.disabled=true; shake(b); chyba('Ještě ne – přečti si to ještě jednou.'); } }));
+};
+/* základní kameny Národního divadla */
+R.kameny=(k,c)=>{
+  const N=KAMENY_OK.length; let n=0; const chips=shuffle([...KAMENY_OK.map(x=>({...x,ok:1,t:x[0],p:x[1]})),...KAMENY_NE.map(x=>({ok:0,t:x[0],p:x[1]}))]);
+  const SL=[[28,170],[218,170],[408,170],[60,214],[250,214],[440,214]].map(([x,y])=>({x,y,w:174,h:40}));
+  const plnivo=[]; for(let r=0;r<2;r++) for(let x=-40;x<640;x+=96) plnivo.push(`<rect class="kmen" x="${x+(r?48:0)}" y="${258+r*24}" width="92" height="22" rx="5"/>`);
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="kamW" id="kamW"><svg viewBox="0 0 640 310" aria-label="Základy Národního divadla">
+      <g class="ndS" fill="#b9a27a"><rect x="150" y="60" width="340" height="96"/><path d="M168 62 Q320 -16 472 62 Z"/><rect x="306" y="12" width="28" height="9"/><rect x="110" y="86" width="44" height="70"/><rect x="486" y="86" width="44" height="70"/>
+        ${[0,1,2,3,4,5,6].map(i=>`<path fill="#e6d6b1" d="M${178+i*42} 156 v-26 a10 10 0 0 1 20 0 v26 Z"/>`).join('')}<text x="320" y="104" text-anchor="middle" style="font:italic 700 20px var(--head);fill:#fff8e0">NÁROD SOBĚ</text></g>
+      ${plnivo.join('')}
+      ${SL.map((s,j)=>`<g id="ks${j}"><rect class="kslot${j===0?' cur':''}" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx="8"/><text class="ktx" x="${s.x+s.w/2}" y="${s.y+26}"></text></g>`).join('')}
+    </svg></div>
+    <div class="chips">${chips.map((x,ci)=>`<button class="chip" data-c="${ci}">${esc(x.t)}</button>`).join('')}</div>${FOOT}`;
+  c.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{ if(st.done||b.disabled) return; const x=chips[+b.dataset.c];
+    if(x.ok){ const g=$('#ks'+n); g.querySelector('rect').classList.remove('cur'); g.querySelector('rect').classList.add('ok'); g.querySelector('text').textContent=x.t; g.classList.add('padne');
+      b.disabled=true; b.classList.add('pryc'); Snd.bum(); n++; const dal=$('#ks'+n); if(dal) dal.querySelector('rect').classList.add('cur');
+      if(n>=N){ $('#kamW').classList.add('hotovo'); hotovo(esc(x.p)+' '+esc(k.konec)); } else fb('✓ '+esc(x.p),'good'); }
+    else { b.disabled=true; shake(b); chyba(esc(x.p)); } }));
+};
+/* začátek a konec století */
+R.predpo=(k,c)=>{
+  const N=PREDPO.length, ot=new Set();
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="pp">${PREDPO.map(([a,ia,b,ib],j)=>`<div class="ppR"><div class="ppK"><span class="ppI">${ikona(ia)}</span><span><small>na začátku století</small>${esc(a)}</span></div><span class="ppS">→</span>
+      <button class="ppK po" data-j="${j}" data-b="${esc(b)}" data-ib="${ib}"><span class="ppI">?</span><span>ťukni</span></button></div>`).join('')}</div>${FOOT}`;
+  c.querySelectorAll('.ppK.po').forEach(x=>x.addEventListener('click',()=>{ if(ot.has(x.dataset.j)) return; ot.add(x.dataset.j);
+    x.classList.add('otoc'); x.innerHTML=`<span class="ppI">${ikona(x.dataset.ib)}</span><span><small>na konci století</small>${esc(x.dataset.b)}</span>`; ikony(); Snd.ok(); jiskry(x,6);
+    if(!st.done&&ot.size>=N) hotovo(esc(k.konec)); else if(!st.done) fb(`Otočeno ${ot.size} z ${N}`); }));
+  fb(`Otočeno 0 z ${N}`);
+};
+/* tabulka: stroje – průmysl – město (+ mapka) */
+R.tab=(k,c)=>{
+  const sl=[]; TAB.forEach((r,ri)=>{ sl.push({ri,col:1,ok:r[1]}); sl.push({ri,col:2,ok:r[2]}); });
+  const hot=new Set(); let cur=0;
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="tabW"><table class="tab"><tr><th>stroje</th><th>průmysl</th><th>město</th></tr>
+      ${TAB.map((r,ri)=>`<tr><td>${esc(r[0])}</td><td><button class="tSl" data-j="${ri*2}">&nbsp;</button></td><td><button class="tSl" data-j="${ri*2+1}">&nbsp;</button></td></tr>`).join('')}</table>
+    <div class="miniMapa">${mapaSVG({vyrez:'cz',mesta:['praha','liberec','plzen','zatec','ostrava'],skryteMesta:true,bezCz:true,cls:'jednob'})}</div></div>
+    <div class="banka" id="tBank"></div>${FOOT}`;
+  const svg=c.querySelector('.ru'); svg.querySelector('.mesto[data-m="praha"]').classList.remove('skryte');
+  const mark=()=>{ c.querySelectorAll('.tSl').forEach(b=>b.classList.toggle('cur',+b.dataset.j===cur)); const bk=$('#tBank'); if(cur==null){ bk.hidden=true; return; } bk.hidden=false;
+    const s=sl[cur], opts=s.col===1?TAB.map(r=>r[1]):TAB.map(r=>r[2]);
+    bk.innerHTML=`<span class="bT">${s.col===1?'Ke kterému průmyslu patří tyhle stroje?':'Ve kterém městě se tomuto průmyslu dařilo?'}</span><div class="chips">${shuffle(opts).map(o=>`<button class="chip" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; };
+  mark();
+  c.querySelectorAll('.tSl').forEach(b=>b.addEventListener('click',()=>{ if(st.done||hot.has(+b.dataset.j)) return; cur=+b.dataset.j; mark(); Snd.tick(); }));
+  $('#tBank').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b||st.done||cur==null) return; const s=sl[cur];
+    if(b.dataset.v===s.ok){ const el=c.querySelector(`.tSl[data-j="${cur}"]`); el.textContent=s.ok; el.classList.remove('cur'); el.classList.add('ok'); hot.add(cur); Snd.ok(); jiskry(el,6);
+      if(s.col===2){ const m=svg.querySelector(`.mesto[data-m="${TAB[s.ri][3]}"]`); m.classList.remove('skryte'); m.classList.add('ok'); }
+      const msg=s.col===2?TAB[s.ri][4]:`${TAB[s.ri][0]} → ${s.ok}`;
+      cur=sl.findIndex((x,j)=>!hot.has(j)); if(cur<0) cur=null; mark();
+      if(cur==null) hotovo(esc(k.konec)); else fb('✓ '+esc(msg),'good'); }
+    else { b.disabled=true; shake(b); chyba(s.col===1?`Ještě ne. Co se s takovými stroji vyrábí nebo dělá?`:`Ještě ne. ${s.ok==='Ostrava'?'Kde se těží uhlí?':s.ok==='Liberec'?'Kde byly textilky?':s.ok==='Plzeň'?'Kde jsou velké strojírny?':'Kde se pěstuje chmel na pivo?'}`); } });
+};
+/* Morseovka: rozlušti telegram */
+const kodHTML=k=>`<span class="kod">${[...k].map(z=>`<i class="${z==='.'?'t':'c'}"></i>`).join('')}</span>`;
+function hrajKod(slovo,naPismeno){ // vrátí funkci na zastavení
+  const T=110; let t=0; const casy=[];
+  [...slovo].forEach((p,pi)=>{ casy.push([t,pi]); [...MORSE[p]].forEach(z=>{ const d=z==='.'?T:T*3; Snd.tone(680,d/1000,{vol:.1,at:t/1000}); t+=d+T; }); t+=T*2; });
+  const to=casy.map(([tt,pi])=>setTimeout(()=>naPismeno&&naPismeno(pi),tt)); const kon=setTimeout(()=>naPismeno&&naPismeno(-1),t);
+  return ()=>{ to.forEach(clearTimeout); clearTimeout(kon); };
+}
+R.morse=(k,c)=>{
+  const ja=st; let wi=0, li=0, stop=null;
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="telegram"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b id="tgN" style="font-family:var(--head)"></b><button class="hrat" id="tgHraj">${ikona('i:volume-2|🔊')} Poslechnout</button></div><div class="tgRad" id="tgRad"></div></div>
+    <div class="abc" id="abc">${Object.entries(MORSE).map(([p,kk])=>`<button data-p="${p}"><b>${p}</b>${kodHTML(kk)}</button>`).join('')}</div>${FOOT}`;
+  cleanupFn=()=>{ if(stop) stop(); };
+  const kresli=()=>{ const w=k.slova[wi]; $('#tgN').textContent=`Telegram ${wi+1} z ${k.slova.length}`;
+    $('#tgRad').innerHTML=[...w].map((p,j)=>`<div class="tgP${j<li?' ok':j===li?' cur':''}" data-j="${j}">${kodHTML(MORSE[p])}<span class="tgL">${j<li?p:''}</span></div>`).join(''); };
+  kresli();
+  $('#tgHraj').addEventListener('click',()=>{ Snd.init(); if(stop) stop(); stop=hrajKod(k.slova[wi],pi=>{ c.querySelectorAll('.tgP').forEach(x=>x.classList.toggle('hraje',+x.dataset.j===pi)); }); });
+  $('#abc').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!ziva(ja,k)) return; const w=k.slova[wi], p=b.dataset.p;
+    if(p===w[li]){ li++; Snd.tone(680,.08,{vol:.08}); kresli(); jiskry(b,5);
+      if(li>=w.length){ Snd.ok(); fb(`✓ Telegram rozluštěn: <b>${w}</b>`,'good'); wi++; li=0;
+        setTimeout(()=>{ if(!ziva(ja,k)) return; if(wi>=k.slova.length){ hotovo(esc(k.konec)); } else { fb(''); kresli(); } },1300); } }
+    else { b.classList.add('zle'); setTimeout(()=>b.classList.remove('zle'),600); chyba(`${p} je ${MORSE[p].replace(/\./g,'·').replace(/-/g,'–')}, ale hledáš ${MORSE[w[li]].replace(/\./g,'·').replace(/-/g,'–')}.`); } });
+};
+/* telegrafní klíč */
+R.klic=(k,c)=>{
+  const ja=st; let buf='', text='', t0=0, tm=null, dole=false;
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div>
+    <div class="klicW"><div class="cil">Cíl: <b>${k.cil}</b> ${[...k.cil].map(p=>kodHTML(MORSE[p])).join(' ')}</div>
+    <div class="paska" id="paska"></div><div class="textOut" id="tOut">&nbsp;</div>
+    <button class="klic" id="klic" aria-label="Telegrafní klíč"><svg viewBox="0 0 240 110" aria-hidden="true">
+      <rect x="10" y="84" width="220" height="20" rx="6" fill="#6b4a2b"/><rect x="18" y="78" width="204" height="10" rx="4" fill="#8a6440"/>
+      <circle cx="62" cy="72" r="9" fill="#c9a24a"/><rect x="176" y="70" width="14" height="10" rx="2" fill="#c9a24a"/>
+      <circle class="jiskra2" cx="183" cy="66" r="7" fill="#ffe680"/>
+      <g class="paka"><rect x="40" y="58" width="160" height="10" rx="5" fill="#d8b25a"/><rect x="180" y="40" width="16" height="22" rx="3" fill="#b8892b"/><ellipse cx="188" cy="38" rx="26" ry="10" fill="#2b2420"/></g>
+    </svg></button>
+    <div class="klicB"><button class="sek" id="kT">· tečka</button><button class="sek" id="kC">– čárka</button><button class="sek" id="kP">písmeno hotové</button><button class="sek" id="kX">${ikona('i:eraser|⌫')} smazat</button></div></div>${FOOT}`;
+  const kresli=()=>{ $('#paska').innerHTML=text.split('').map(ch=>`<span class="zn1"><b>${ch}</b>${ch==='?'?'':kodHTML(MORSE[ch])}</span>`).join('')+(buf?`<span class="zn1 rozp"><b>…</b>${kodHTML(buf)}</span>`:''); $('#tOut').textContent=text||' '; };
+  const konecPismena=()=>{ clearTimeout(tm); tm=null; if(!buf) return; text+=MORSE_R[buf]||'?'; buf=''; kresli();
+    if(!st.done&&st===ja&&text.endsWith(k.cil)){ jiskry($('#tOut'),12); hotovo(esc(k.konec)); }
+    else if(!st.done&&!k.cil.includes(text.slice(-1))) fb(`Tohle je ${text.slice(-1)}. Pro ${k.cil} potřebuješ: ${[...new Set(k.cil)].map(p=>p+' = '+MORSE[p].replace(/\./g,'·').replace(/-/g,'–')).join(', ')}. Smaž to a zkus znovu.`,'bad'); };
+  const pridej=z=>{ buf+=z; if(buf.length>5){ buf=''; fb('Moc dlouhé písmeno – zkus to znovu.','bad'); } kresli(); clearTimeout(tm); tm=setTimeout(konecPismena,900); };
+  cleanupFn=()=>{ clearTimeout(tm); Snd.vypnout(); };
+  const kl=$('#klic');
+  kl.addEventListener('pointerdown',e=>{ e.preventDefault(); Snd.init(); dole=true; t0=performance.now(); kl.classList.add('dole'); Snd.zapnout(); clearTimeout(tm); });
+  const nahoru=()=>{ if(!dole) return; dole=false; kl.classList.remove('dole'); Snd.vypnout(); const d=performance.now()-t0; pridej(d<230?'.':'-'); };
+  kl.addEventListener('pointerup',nahoru); kl.addEventListener('pointerleave',nahoru); kl.addEventListener('pointercancel',nahoru);
+  $('#kT').addEventListener('click',()=>{ Snd.tone(680,.1,{vol:.1}); pridej('.'); });
+  $('#kC').addEventListener('click',()=>{ Snd.tone(680,.3,{vol:.1}); pridej('-'); });
+  $('#kP').addEventListener('click',konecPismena);
+  $('#kX').addEventListener('click',()=>{ clearTimeout(tm); buf=''; text=''; kresli(); if(!st.done) fb(''); Snd.tick(); });
+  kresli();
+};
+/* mapa Rakouska-Uherska */
+R.ru=(k,c)=>{
+  const items=k.items, N=items.length, ja=st; let i=0, lock=false;
+  c.innerHTML=`<div class="ukol">${k.zadani}${k.pod?`<small>${k.pod}</small>`:''}</div>
+    <div class="srTop"><span class="pocit" id="srN"></span><div class="srBar"><i id="srBar"></i></div></div><div class="mQ" id="mQ"></div>
+    <div class="mapaW">${mapaSVG({mesta:['praha','viden','budapest'],cls:'klik bezPop'})}</div>
+    <p class="legenda"><span><i style="background:#a690c6"></i>české země</span><span><i style="background:#e8c7b8"></i>rakouská část</span><span><i style="background:#c9d7a6"></i>uherská část</span></p>${FOOT}`;
+  const svg=c.querySelector('.ru');
+  const nazev=it=>it.z?ZEME[it.z][0]:MESTA[it.m][0];
+  const ukaz=()=>{ $('#srN').textContent=`${i+1} / ${N}`; $('#srBar').style.width=(i/N*100)+'%'; const it=items[i];
+    const Q=$('#mQ'); Q.innerHTML=it.z?`Ťukni na zemi: <b>${nazev(it)}</b>`:`Ťukni na město: <b>${nazev(it)}</b>`; Q.classList.remove('pop'); void Q.offsetWidth; Q.classList.add('pop'); };
+  ukaz();
+  svg.addEventListener('click',e=>{ if(!ziva(ja,k)||lock) return; const it=items[i]; const m=e.target.closest('.mesto'), z=e.target.closest('.z'); if(!m&&!z) return;
+    const ZEME_MESTA={praha:'cechy',viden:'dolni',budapest:'uhersko'};
+    const trefa=it.m?(!!m&&m.dataset.m===it.m):((!!z&&z.dataset.z===it.z)||(!!m&&ZEME_MESTA[m.dataset.m]===it.z));
+    if(trefa){ lock=true;
+      const el=it.m?m:svg.querySelector(`.z[data-z="${it.z}"]`); el.classList.add('ok'); Snd.ok(); jiskry(el,8);
+      fb('✓ '+(it.m?{praha:'Praha – hlavní město Čech.',viden:'Vídeň – hlavní město celé říše, sídlo císaře.',budapest:'Budapešť – hlavní město Uher.'}[it.m]:`${ZEME[it.z][0]} – ${ZEME[it.z][1]==='u'?'uherská':'rakouská'} část říše${CZ.includes(it.z)?', české země':''}.`),'good');
+      i++; $('#srBar').style.width=(i/N*100)+'%';
+      setTimeout(()=>{ if(!ziva(ja,k)) return; lock=false; svg.querySelectorAll('.ok').forEach(x=>x.classList.remove('ok')); if(i>=N) hotovo(esc(k.konec)); else { fb(''); ukaz(); } },1200); }
+    else { const kde=m?MESTA[m.dataset.m][0]:ZEME[z.dataset.z][0]; if(z&&!m){ z.classList.add('zle'); setTimeout(()=>z.classList.remove('zle'),700); }
+      chyba(`To je ${m?'město ':''}${kde}. ${it.m?'Hledej tečku města '+nazev(it)+'.':nazev(it)==='Čechy'?'Čechy jsou úplně nahoře vlevo.':nazev(it)==='Uhersko'?'Uhersko je ta velká země vpravo.':'Zkus to znovu.'}`); } });
+};
+/* zkoušení u tabule – odpověz nahlas, pak se ohodnoť */
+R.zkouseni=(k,c)=>{
+  const ja=st, otazky=shuffle(ZKOUSENI).slice(0,k.n), N=otazky.length; const fronta=otazky.map((q,j)=>({q,j,pokus:0})), body=[]; let hotove=0;
+  const mluv='speechSynthesis' in window;
+  const kresli=()=>{ const it=fronta[0], prvni=it.pokus===0;
+    c.innerHTML=`<div class="ukol">Pan učitel tě vyvolal k tabuli!<small>Odpověz nahlas celou větou (klidně mamince nebo tatínkovi). Pak se podívej na správnou odpověď a poctivě se ohodnoť.</small></div>
+      <div class="srTop"><span class="pocit">${hotove} / ${N}</span><div class="srBar"><i style="width:${hotove/N*100}%"></i></div></div>
+      <div class="tabule"><small>${prvni?`Otázka ${body.length+1} z ${N}`:'Ještě jednou – tohle si zopakuj'}</small><div class="zq">${esc(it.q[0])}</div>${mluv?`<button class="mluv" id="zMluv">${ikona('i:volume-2|🔊')} Přečíst otázku</button>`:''}</div>
+      <div id="zOdp"><div class="zBtns"><button class="dalsi" id="zUkaz">Ukázat správnou odpověď</button></div></div>${FOOT}`;
+    ikony();
+    if(mluv) $('#zMluv').addEventListener('click',()=>{ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(it.q[0]); u.lang='cs-CZ'; u.rate=.95; speechSynthesis.speak(u); }catch(e){} });
+    $('#zUkaz').addEventListener('click',()=>{ Snd.tick(); $('#zOdp').innerHTML=`<div class="zOdp">${it.q[1]}</div><div class="zBtns"><button class="zR u" data-r="1">Věděla jsem</button><button class="zR p" data-r=".5">Napůl</button><button class="zR n" data-r="0">Nevěděla jsem</button></div>`;
+      $$('#zOdp .zR').forEach(b=>b.addEventListener('click',()=>{ if(!ziva(ja,k)) return; const r=+b.dataset.r; fronta.shift();
+        if(prvni) body.push(r);
+        if(r<1&&it.pokus<2){ fronta.push({...it,pokus:it.pokus+1}); Snd.tick(); } else { hotove++; Snd.ok(); }
+        if(!fronta.length) konec(); else kresli(); })); });
+  };
+  const konec=()=>{ const s=body.reduce((a,b)=>a+b,0), p=s/N, z=p>=.9?1:p>=.75?2:p>=.5?3:p>=.25?4:5, sT=String(s).replace('.',',');
+    st.znamka=z; st.hvOverride=z===1?3:z===2?2:1; st.chyby=Math.round(N-s); st.vysledek=`věděla jsem ${sT} z ${N}`;
+    st.komentar=z===1?'Výborně – u tabule jako profesorka!':z===2?'Chvalitebně – skoro všechno!':'Zopakuj si tahák a zkus to znovu.';
+    c.innerHTML=`<div class="ukol">Zkoušení je u konce</div><div class="vysledek"><span class="velkaZn">${ZN_SVG(z)}</span><div><h3>Věděla jsi ${sT} z ${N}</h3><p>Známka <b>${z}</b> – ${ZN_SLOVY[z]}.${s<N?' Co jsi nevěděla, sis hned zopakovala.':''}</p></div></div>${FOOT}`;
+    Snd.zvonek(); hotovo(z<=2?'Pan učitel je spokojený!':'Nevadí – teď už to víš líp. Zkus to klidně znovu.',{bezOdmeny:true,tichy:true,cls:z<=2?'good':'bad'}); };
+  kresli();
+};
+/* kartičky k otočení (i s portréty) */
+R.fakta=(k,c)=>{
+  const N=k.karty.length, otevreno=new Set();
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div><div class="fakta${k.osoby?' osoby':''}">${k.karty.map(([q,a,ik,os,kdo,foto],j)=>{
+      const img=os?`<img class="fkImg" src="${OBRAZY[os].th}" alt="">`:foto?`<img class="fkImg" src="${OBRAZY[foto].th}" alt=""${OBRAZY[foto].pos?` style="object-position:${OBRAZY[foto].pos}"`:''}>`:`<span class="fkIk">${ikona(ik)}</span>`;
+      return `<button class="fk" data-j="${j}">${img}<span class="fkQ">${esc(q)}</span>${kdo?`<span class="kdo">${esc(kdo)}</span>`:''}<span class="fkTap">ťukni a otoč</span><span class="fkA">${a}</span></button>`; }).join('')}</div>${FOOT}`;
+  fb(`Otočeno 0 z ${N}`);
+  c.querySelectorAll('.fk').forEach(b=>b.addEventListener('click',()=>{ b.classList.toggle('otoc'); Snd.tick(); otevreno.add(b.dataset.j);
+    if(st.done) return; if(otevreno.size>=N) hotovo(esc(k.konec)); else fb(`Otočeno ${otevreno.size} z ${N}`); }));
+};
+R.chytej=(k,c)=>{
+  const CIL=k.cil||10;
+  c.innerHTML=`<div class="ukol">${k.zadani}<small>${k.pod}</small></div><div class="pocit" id="chN">0 / ${CIL}</div><div class="hriste" id="hr"></div>${FOOT}`;
+  const hr=$('#hr'); let n=0, konec=false, raf=0, last=0, odSpawnu=99, items=[];
+  cleanupFn=()=>{ konec=true; cancelAnimationFrame(raf); };
+  const spawn=()=>{ const ok=Math.random()<.55, d=ok?pick(k.dobre):pick(k.spatne);
+    const el=document.createElement('button'); el.className='pad'; el.dataset.ok=ok?1:0;
+    el.innerHTML=`<span class="pl">${esc(d[0])}</span>`;
+    hr.appendChild(el); const it={el,ok,d,x:Math.random()*Math.max(10,hr.clientWidth-el.offsetWidth),y:-el.offsetHeight-4,v:hr.clientHeight/(6.2-Math.min(2,n*.2))};
+    el.style.transform=`translate(${it.x}px,${it.y}px)`; items.push(it);
+    el.addEventListener('pointerdown',e=>{ e.preventDefault(); if(konec||it.hit) return; it.hit=true;
+      if(it.ok){ n++; el.classList.add('chycen'); Snd.ok(); jiskry(el,8); $('#chN').textContent=`${n} / ${CIL}`; fb('✓ '+esc(d[1]),'good');
+        if(n>=CIL){ konec=true; cancelAnimationFrame(raf); items.forEach(o=>{ if(!o.hit) o.el.classList.add('pryc'); }); setTimeout(()=>hotovo(esc(k.konec)),350); } }
+      else { el.classList.add('spatne'); shake(hr); chyba(esc(d[1])); }
+      setTimeout(()=>el.remove(),450); }); };
+  const loop=t=>{ if(konec) return; const dt=Math.min(.05,last?(t-last)/1000:0); last=t; odSpawnu+=dt;
+    if(odSpawnu>Math.max(.85,1.25-n*.03)){ odSpawnu=0; spawn(); }
+    const H=hr.clientHeight;
+    items=items.filter(it=>{ if(it.hit) return false; it.y+=it.v*dt; it.el.style.transform=`translate(${it.x}px,${it.y}px)`; if(it.y>H+10){ it.el.remove(); return false; } return true; });
+    raf=requestAnimationFrame(loop); };
+  raf=requestAnimationFrame(loop);
+};
+/* písemka: řádky s mezerami, odevzdat → oprava a známka */
+function znamka(ch,n){ const p=(n-ch)/n; return p>=.9?1:p>=.75?2:p>=.5?3:p>=.25?4:5; }
+const ZN_SLOVY={1:'výborně',2:'chvalitebně',3:'dobře',4:'dostatečně',5:'nedostatečně'};
+R.test=(k,c)=>{
+  const S2=[]; let html='';
+  k.casti.forEach((p,pi)=>{ html+=`<h4 class="tNad"><span class="tCis">${pi+1}</span><span>${p.nadpis}</span></h4>`;
+    html+='<ol class="tRad">'+p.sloty.map(s=>{ const j=S2.length; S2.push(s); return `<li>${esc(s.pred||'')}<button class="tSlot" data-s="${j}">&nbsp;</button>${esc(s.po||'')}</li>`; }).join('')+'</ol>'; });
+  const N=S2.length; let cur=0, odevzdano=false;
+  c.innerHTML=`<div class="ukol">Písemka – jako ve škole<small>Nápovědy tu nejsou. Ťukni na prázdné místo a vyber odpověď dole. Když se spleteš, ťukni na místo znovu a změň to.</small></div>
+    <div class="papir"><div class="pHead"><span>${k.zahlavi}</span><span>Jméno: <span class="ruka">Lada</span></span></div>${html}</div>
+    <div class="banka" id="banka"></div>
+    <div class="pStav"><span id="pN">Hotovo 0 z ${N}</span><button class="dalsi" id="odevzdat" hidden>Odevzdat písemku</button></div>
+    <div id="pV"></div>${FOOT}`;
+  S2.forEach((s,j)=>{ s.el=c.querySelector(`.tSlot[data-s="${j}"]`); s.v=null; });
+  const oks=s=>[].concat(s.ok);
+  const mark=()=>{ S2.forEach((s,j)=>s.el.classList.toggle('cur',j===cur));
+    const b=$('#banka'); if(cur<0||odevzdano){ b.hidden=true; return; } b.hidden=false;
+    b.innerHTML=`<span class="bT">Vyber, co patří do žlutého místa:</span><div class="chips">${S2[cur].opts.map(o=>`<button class="chip${S2[cur].v===o?' vybrano':''}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; };
+  const stav=()=>{ const v=S2.filter(s=>s.v).length; $('#pN').textContent=v<N?`Hotovo ${v} z ${N}`:'Všechno vyplněné – zkontroluj si to a odevzdej.'; $('#odevzdat').hidden=v<N; };
+  const zapis=(j,v)=>{ S2[j].v=v; S2[j].el.textContent=v; };
+  S2.forEach((s,j)=>s.el.addEventListener('click',()=>{ if(odevzdano) return; cur=j; mark(); Snd.tick(); }));
+  $('#banka').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b||odevzdano||cur<0) return; zapis(cur,b.dataset.v); Snd.tick();
+    let nx=-1; for(let s=1;s<=N;s++){ const j=(cur+s)%N; if(!S2[j].v){ nx=j; break; } } cur=nx; mark(); stav();
+    if(cur>=0&&!DEMO) S2[cur].el.scrollIntoView({behavior:'smooth',block:'center'}); });
+  mark();
+  $('#odevzdat').addEventListener('click',()=>{ if(odevzdano) return; odevzdano=true; cur=-1; mark(); $('#odevzdat').hidden=true; $('#pN').textContent='';
+    const chyby=[]; S2.forEach((s,j)=>{ s.el.classList.remove('cur'); const dobre=oks(s).includes(s.v);
+      if(dobre){ s.el.classList.add('spr'); return; }
+      chyby.push(j); s.el.classList.add('spatne'); s.el.innerHTML=`<s>${esc(s.v)}</s><span class="opr">${esc(oks(s)[0])}</span>`; });
+    const ch=chyby.length, z=znamka(ch,N); st.chyby=ch; st.ck=ch; st.znamka=z; st.hvOverride=z===1?3:z===2?2:1; st.vysledek=`chyb: ${ch} z ${N}`;
+    $('#pV').innerHTML=`<div class="vysledek"><span class="velkaZn">${ZN_SVG(z)}</span><div><h3>${ch===0?'Bez jediné chyby!':`Chyb: ${ch} z ${N}`}</h3><p>Známka <b>${z}</b> – ${ZN_SLOVY[z]}.${ch?' Červeně je opravené, co mělo být jinak:':''}</p>${ch?`<ol class="pChyby">${chyby.map(j=>`<li>${esc(S2[j].proc)}</li>`).join('')}</ol>`:''}</div></div>`;
+    Snd.zvonek(); Snd.pero();
+    hotovo(ch===0?'Paráda – celá písemka bez jediné chyby!':z<=2?'Skoro bez chyb! Projdi si červené opravy.':'Projdi si červené opravy a tahák – a zkus to znovu.',{bezOdmeny:true,tichy:true,cls:z<=2?'good':'bad'});
+    if(!DEMO) $('#pV').scrollIntoView({behavior:'smooth',block:'nearest'}); });
+};
+
+/* ---------- finále: žákovská knížka ---------- */
+function finale(){
+  cleanup(); const ex=st.ex, ch=st.chyby, idx=st.idx; let h=ch<=1?3:ch<=4?2:1; if(st.hvOverride) h=st.hvOverride;
+  const zn=st.znamka||({3:1,2:2,1:3})[h];
+  store.hv[ex.id]=Math.max(store.hv[ex.id]||0,h); if(st.znamka) store.zn[ex.id]=Math.min(store.zn[ex.id]||5,st.znamka); save(); updateHvezdy();
+  const dalsiEx=EX[idx+1], d=new Date(), datum=`${d.getDate()}. ${d.getMonth()+1}.`;
+  const kom=st.komentar||(zn===1?(ch===0?'Výborně, bez jediné chyby!':'Výborně, Lado!'):zn===2?'Chvalitebně – jen pár chybiček.':zn===3?'Dobře. Ještě to potrénuj!':'Nevadí – projdi si tahák a zkus to znovu.');
+  $('#finale').innerHTML=`<div class="fcard zk"><div class="zkHead">Žákovská knížka · Vlastivěda</div>
+    <h2>Lada</h2><p class="fsub">${ex.akuz?`zvládla <b>${esc(ex.akuz)}</b>`:`zvládla oddíl <b>${esc(ex.title)}</b>`}</p>
+    <table class="zkTab"><tr><th>Datum</th><th>Co</th><th>Známka</th></tr><tr><td>${datum}</td><td>${esc(ex.title)}${st.vysledek?`<br><small>${esc(st.vysledek)}</small>`:''}</td><td class="zkZn">${zn}</td></tr></table>
+    <div class="fhv">${[0,1,2].map(i=>`<span class="${i<h?'on':''}" style="animation-delay:${.3+i*.3}s">★</span>`).join('')}</div>
+    <p class="fch">${kom}</p>
+    <div class="fbtns">${dalsiEx?`<button class="dalsi" data-f="next">Další oddíl →</button>`:''}<button class="sek" data-f="again">Znovu</button><button class="sek" data-f="home">Domů</button></div></div>`;
+  $('#finale').hidden=false; Snd.fanfare(); if(zn<=2) FW.start(4500);
+}
+function zavriFinale(){ if($('#finale').hidden) return; $('#finale').hidden=true; FW.stop(); }
+$('#finale').addEventListener('click',e=>{ const b=e.target.closest('[data-f]'); if(!b) return; const f=b.dataset.f, idx=st?st.idx:0;
+  zavriFinale(); if(f==='next') startEx(idx+1); else if(f==='again') startEx(idx); else renderHome(); });
+
+/* ---------- tahák ---------- */
+function renderTahak(){
+  $('#tahakC').innerHTML=`<button class="zavri" id="tahakX" aria-label="Zavřít">✕</button><h2>Tahák – národní obrození</h2>
+    <p class="pozn" style="margin-top:0;color:var(--ink);font-size:17px">Kolem roku <b>1800</b> se v Čechách na úřadech a vyšších školách mluvilo <b>německy</b> – Čechy patřily do habsburské monarchie. <b>Obrozenci</b> (buditelé, vlastenci) se rozhodli <b>obrodit češtinu</b> – a s ní se probudil celý český národ: <b>národní obrození</b>.</p>
+    <h3>Obrozenci</h3><table class="vs">${[...OBROZENCI].map(o=>`<tr><td><img src="${OBRAZY[o].th}" alt="">${OSOBY[o].jm}</td><td><i>${OSOBY[o].kdo}</i> – ${OSOBY[o].text}</td></tr>`).join('')}</table>
+    <h3>Nová slova</h3><table class="vs"><tr><td>ujala se</td><td>leden, únor, březen… prosinec, hvězdárna, zeměpis, dolina, ohromný</td></tr><tr><td>neujala se</td><td>${SLOVA_NE.map(s=>`${s[0]} (${s[1]})`).join(', ')} – tvořená podle němčiny</td></tr></table>
+    <h3>Na venkově sbírali</h3><p class="pozn" style="color:var(--ink);font-size:17px">pořekadla, pohádky, pověsti a přísloví · Staré pověsti české: O praotci Čechovi, O Libuši, O Bivojovi, O Přemyslu Oráčovi, O Horymírovi</p>
+    <h3>Národní divadlo</h3><table class="vs"><tr><td>„národní“</td><td>Národní muzeum (1818), Národní divadlo (1881)</td></tr><tr><td>stavba</td><td>celonárodní <b>sbírka</b> – každý přispěl, jak mohl</td></tr><tr><td>kameny</td><td>Říp, Blaník, Vyšehrad, Svatobor u Sušice, Trocnov… mramorová deska od krajanů z <b>Chicaga</b></td></tr><tr><td>nápis</td><td><b>„Národ sobě“</b> – národ si ho postavil sám</td></tr></table>
+    <h3>Průmyslová revoluce</h3><table class="vs"><tr><td>co to je</td><td>ruční práci v dílnách nahradily <b>stroje v továrnách</b></td></tr>${PREDPO.map(p=>`<tr><td>${p[0]}</td><td>→ ${p[2]}</td></tr>`).join('')}
+      ${TAB.map(t=>`<tr><td>${t[1]}</td><td>${t[0]} · <b>${t[2]}</b></td></tr>`).join('')}<tr><td>česká výroba</td><td><b>ocel, stroje, sklo, cukr</b> (i zápalky, kostkový cukr, tužky)</td></tr><tr><td>ze světa</td><td>železnice a lokomotivy, elektrické osvětlení, telegraf</td></tr></table>
+    <h3>Telegraf</h3><p class="pozn" style="color:var(--ink);font-size:17px"><b>Samuel Morse</b> (Američan) – telegraf a <b>Morseova abeceda</b> z teček a čárek. SOS = ··· ––– ···</p>
+    <h3>Politika a Rakousko-Uhersko</h3><table class="vs"><tr><td>politika</td><td>řízení státu</td></tr><tr><td>1867</td><td>František Josef rozdělil říši → <b>Rakousko-Uhersko</b>. Čechy samostatnost nezískaly.</td></tr><tr><td>zaměření</td><td>české země = <b>průmysl</b>, Uhersko = <b>zemědělství</b> (potraviny)</td></tr><tr><td>1918</td><td>o 50 let později samostatnost (Československo)</td></tr></table>
+    <p class="pozn">Podle Ladiny učebnice vlastivědy, kapitola O životě Čechů v 19. století (str. 18–23).</p>`;
+  $('#tahakX').addEventListener('click',()=>{ $('#tahak').hidden=true; });
+}
+
+/* ---------- ovládání ---------- */
+$('#home').addEventListener('click',e=>{ const b=e.target.closest('.exCard'); if(b) startEx(+b.dataset.i); if(e.target.closest('#tipTahak')) $('#tahak').hidden=false; if(e.target.closest('#tipGal')) $('#galerie').hidden=false; });
+$('#back').addEventListener('click',()=>{ zavriFinale(); renderHome(); });
+$('#mute').addEventListener('click',()=>{ store.muted=!store.muted; Snd.muted=store.muted; save(); updateMute(); if(!store.muted){ Snd.init(); Snd.ok(); } });
+$('#tahakB').addEventListener('click',()=>{ $('#tahak').hidden=false; });
+$('#tahak').addEventListener('click',e=>{ if(e.target.id==='tahak') $('#tahak').hidden=true; });
+$('#galB').addEventListener('click',()=>{ $('#galerie').hidden=false; });
+$('#galX').addEventListener('click',()=>{ $('#galerie').hidden=true; });
+$('#galerie').addEventListener('click',e=>{ if(e.target.id==='galerie') $('#galerie').hidden=true; });
+$('#lbX').addEventListener('click',()=>{ $('#lightbox').hidden=true; });
+$('#lightbox').addEventListener('click',e=>{ if(e.target.id==='lightbox') $('#lightbox').hidden=true; });
+let rT=0; addEventListener('resize',()=>{ clearTimeout(rT); rT=setTimeout(()=>{ if(FW.raf) FW.fit(); },150); });
+load(); updateMute(); renderTahak(); renderGalerie(); renderHome();
+addEventListener('load',ikony);
+
+/* ---------- test: ?test&demo=… ukáže konkrétní obrazovku ---------- */
+if(TEST){ const demo=new URLSearchParams(location.search).get('demo');
+  if(demo){ const s=document.createElement('style'); s.textContent='*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}'; document.head.appendChild(s); }
+  const ix=id=>EX.findIndex(e=>e.id===id), jdi=(id,i)=>{ startEx(ix(id)); if(i){ st.i=i; renderKrok(); } };
+  const vyplnTest=(spatne=[])=>{ const k=st.kroky[st.i]; let j=0; k.casti.forEach(p=>p.sloty.forEach(s=>{ $$(`#card [data-s="${j}"]`)[0].dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      const ok=[].concat(s.ok)[0], v=spatne.includes(j)?s.opts.find(o=>o!==ok):ok; [...$$('#banka .chip')].find(b=>b.dataset.v===v).click(); j++; })); };
+  setTimeout(()=>{
+    const D={uvod:['a'],nemcina:['a',1],obrozenci:['a',2],pravda:['a',3],scena:['b'],ukaz:['b',1],slova:['b',2],vety:['b',3],osoby:['c'],mmapa:['c',1],kdo:['c',2],dila:['c',3],
+      noveslova:['d'],rozlusti:['d',1],ujalo:['d',2],dilna:['d',3],venkov:['e'],prislovi:['e',1],povesti:['e',5],palacky:['e',6],ales:['e',7],kopecky:['e',8],
+      narodni:['f'],sbirka:['f',1],kameny:['f',2],noviny:['f',3],predpo:['g'],prumysl:['g',1],zackon:['g',2],tab:['g',3],vyrobky:['g',4],odkud:['g',5],chytej:['g',6],
+      morse0:['h'],morse:['h',1],klic:['h',2],sos:['h',3],politika:['i'],r1867:['i',1],ru:['i',2],cruh:['i',3],r1918:['i',4],osa:['i',5],zkouseni:['j'],zkusebni:['k'],pisemka:['l'],fakta:['m']};
+    if(D[demo]) jdi(...D[demo]);
+    if(demo==='scena2'){ jdi('b'); ['cylindr','paraplicko','lucerna'].forEach(w=>$(`#card .hs[data-w="${w}"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))); }
+    if(demo==='mmapa2'){ jdi('c',1); [0,2,4].forEach(j=>{ const t=MM[Math.floor(j/2)].s[j%2]; [...$$('#card .chip')].find(b=>b.textContent===t).click(); }); }
+    if(demo==='dilna2'){ jdi('d',3); [['kapso','mluv']].forEach(([a,b])=>{ $(`#card [data-a="${a}"]`).click(); $(`#card [data-b="${b}"]`).click(); $('#dZap').click(); }); $(`#card [data-a="počto"]`).click(); }
+    if(demo==='kameny2'){ jdi('f',2); ['Říp','Blaník','Vyšehrad','Svatobor u Sušice','Trocnov','Chicago (deska)'].forEach(t=>[...$$('#card .chip')].find(b=>b.textContent===t).click()); }
+    if(demo==='tab3'){ jdi('g',3); TAB.forEach(r=>{ [r[1],r[2]].forEach(v=>[...$$('#tBank .chip')].find(b=>b.dataset.v===v).click()); }); }
+    if(demo==='tab2'){ jdi('g',3); TAB.slice(0,3).forEach(r=>{ [r[1],r[2]].forEach(v=>[...$$('#tBank .chip')].find(b=>b.dataset.v===v).click()); }); }
+    if(demo==='osa2'){ jdi('i',5); OSA.slice(0,4).forEach(x=>[...$$('#card .chip')].find(b=>b.textContent===x[1]).click()); }
+    if(demo==='morse2'){ jdi('h',1); const w=st.kroky[st.i].slova[0]; [...w].slice(0,2).forEach(p=>$(`#abc [data-p="${p}"]`).click()); }
+    if(demo==='zkouseni2'){ jdi('j'); $('#zUkaz').click(); }
+    if(demo==='opraveno'){ jdi('l'); vyplnTest([1,6,9,16]); $('#odevzdat').click(); }
+    if(demo==='knizka'){ jdi('l'); vyplnTest([9]); $('#odevzdat').click(); finale(); }
+    if(demo==='tahak') $('#tahak').hidden=false;
+    if(demo==='galerie') $('#galerie').hidden=false;
+    if(demo==='lightbox') ukazFoto('zizka');
+  },300);
+  window.__cp={st:()=>st,startEx,dalsi,finale,renderKrok,R,EX,vyplnTest,HS,SLOVA19,MM,OSA,TAB,MORSE,KAMENY_OK,DILNA,PREDPO,ZEME,MESTA};
+}
+</script>
+</body>
+</html>
