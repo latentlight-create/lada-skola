@@ -47,12 +47,14 @@ myšlenková mapa jako v učebnici, kdo jsem, dílo → autor), Slova, která se
 vlastní slova), Pohádky, pověsti, přísloví (Němcová, Palacký, Aleš, Kopecký), Národ sobě (sbírka, základní kameny do základů divadla,
 noviny z let 1868 a 1881), Stroje místo rukou (začátek × konec století, tabulka stroje – průmysl – město s mapkou, česká výroba,
 chytání novinek), Telegraf pana Morse (rozlušti telegramy, telegrafní klíč – odvysílej SOS), Rakousko-Uhersko (mapa říše, 1867, 1918,
-časová osa), Zkoušení u tabule (otázky čte hlas, Lada odpovídá nahlas a sama se ohodnotí), Zkušební písemka, Písemka (oprava červenou
+časová osa), Zkoušení u tabule (otázky čte nahraný hlas z `obrozeni/hlas/`, Lada odpovídá nahlas a sama se ohodnotí), Zkušební písemka, Písemka (oprava červenou
 propiskou a známka) a Zajímavosti navíc. Obrazárna se skutečnými obrazy a fotkami z Wikimedia Commons, mapa podle volné mapy
 Rakouska-Uherska z Commons. Vzhled: krémový papír, vínová a zlatá, písma Playfair Display, Nunito a Caveat, ikony Lucide,
 žákovská knížka na konci. Tahák se všemi obrozenci a pojmy.
 `?test&demo=uvod|scena|scena2|ukaz|osoby|mmapa|mmapa2|kdo|dilna|dilna2|prislovi|kameny|kameny2|noviny|predpo|tab|tab2|tab3|chytej|morse|morse2|klic|politika|ru|osa|osa2|zkouseni|zkouseni2|zkusebni|pisemka|opraveno|knizka|fakta|tahak|galerie|lightbox`
 otevře danou obrazovku (a další podle oddílů), `?test` zpřístupní `window.__cp`.
+Nahrávky otázek (hlas Zuzana z macOS, soubor = hash textu otázky) vyrobí `src/obrozeni-hlas/gen.mjs` – po změně otázek je pusť znovu;
+chybějící nahrávku stránka nahradí hlasem prohlížeče (ten ale ve Firefoxu na Macu na konci prská).
 
 ## Marie Terezie (`marie-terezie/`)
 

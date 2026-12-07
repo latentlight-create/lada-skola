@@ -1030,7 +1030,15 @@ let store={hv:{},zn:{},muted:false};
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&typeof s==='object') store=Object.assign(store,s); }catch(e){} if(!store.hv||typeof store.hv!=='object') store.hv={}; if(!store.zn||typeof store.zn!=='object') store.zn={}; Snd.muted=!!store.muted; }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
 let st=null, cleanupFn=null;
-function cleanup(){ if(cleanupFn){ const f=cleanupFn; cleanupFn=null; f(); } try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} Snd.vypnout(); }
+/* předčítání otázek: nahrané soubory hlas/<hash>.m4a (Firefox na Macu na konci syntézy prská), hlas prohlížeče jen jako záloha */
+const hlasHash=s=>{ let x=5381; for(const ch of s) x=((x*33)^ch.codePointAt(0))>>>0; return x.toString(36); };
+let hlasA=null;
+function hlasStop(){ if(hlasA){ hlasA.onerror=null; hlasA.pause(); hlasA=null; } try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} }
+function prectiOtazku(t){ hlasStop(); let zaloha=false;
+  const tts=()=>{ if(zaloha||hlasA!==a) return; zaloha=true; hlasA=null; try{ const u=new SpeechSynthesisUtterance(t); u.lang='cs-CZ'; u.rate=.95; speechSynthesis.speak(u); }catch(e){} };
+  const a=new Audio('hlas/'+hlasHash(t)+'.m4a'); hlasA=a; a.onerror=tts;
+  try{ const p=a.play(); if(p&&p.catch) p.catch(e=>{ if(e&&e.name!=='AbortError') tts(); }); }catch(e){ tts(); } }
+function cleanup(){ if(cleanupFn){ const f=cleanupFn; cleanupFn=null; f(); } hlasStop(); Snd.vypnout(); }
 function updateHvezdy(){ $('#hvezdy').textContent=EX.reduce((a,e)=>a+(+store.hv[e.id]||0),0); }
 function updateMute(){ $('#mute').innerHTML=ikona(store.muted?'i:volume-x|🔇':'i:volume-2|🔊'); ikony(); }
 function show(id){ cleanup(); $('#home').hidden=id!=='home'; $('#ex').hidden=id!=='ex'; $('#back').hidden=id==='home'; window.scrollTo(0,0); }
@@ -1318,14 +1326,14 @@ R.ru=(k,c)=>{
 /* zkoušení u tabule – odpověz nahlas, pak se ohodnoť */
 R.zkouseni=(k,c)=>{
   const ja=st, otazky=shuffle(ZKOUSENI).slice(0,k.n), N=otazky.length; const fronta=otazky.map((q,j)=>({q,j,pokus:0})), body=[]; let hotove=0;
-  const mluv='speechSynthesis' in window;
-  const kresli=()=>{ const it=fronta[0], prvni=it.pokus===0;
+  const mluv=typeof Audio!=='undefined'||'speechSynthesis' in window;
+  const kresli=()=>{ const it=fronta[0], prvni=it.pokus===0; hlasStop();
     c.innerHTML=`<div class="ukol">Pan učitel tě vyvolal k tabuli!<small>Odpověz nahlas celou větou (klidně mamince nebo tatínkovi). Pak se podívej na správnou odpověď a poctivě se ohodnoť.</small></div>
       <div class="srTop"><span class="pocit">${hotove} / ${N}</span><div class="srBar"><i style="width:${hotove/N*100}%"></i></div></div>
       <div class="tabule"><small>${prvni?`Otázka ${body.length+1} z ${N}`:'Ještě jednou – tohle si zopakuj'}</small><div class="zq">${esc(it.q[0])}</div>${mluv?`<button class="mluv" id="zMluv">${ikona('i:volume-2|🔊')} Přečíst otázku</button>`:''}</div>
       <div id="zOdp"><div class="zBtns"><button class="dalsi" id="zUkaz">Ukázat správnou odpověď</button></div></div>${FOOT}`;
     ikony();
-    if(mluv) $('#zMluv').addEventListener('click',()=>{ try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(it.q[0]); u.lang='cs-CZ'; u.rate=.95; speechSynthesis.speak(u); }catch(e){} });
+    if(mluv) $('#zMluv').addEventListener('click',()=>prectiOtazku(it.q[0]));
     $('#zUkaz').addEventListener('click',()=>{ Snd.tick(); $('#zOdp').innerHTML=`<div class="zOdp">${it.q[1]}</div><div class="zBtns"><button class="zR u" data-r="1">Věděla jsem</button><button class="zR p" data-r=".5">Napůl</button><button class="zR n" data-r="0">Nevěděla jsem</button></div>`;
       $$('#zOdp .zR').forEach(b=>b.addEventListener('click',()=>{ if(!ziva(ja,k)) return; const r=+b.dataset.r; fronta.shift();
         if(prvni) body.push(r);
